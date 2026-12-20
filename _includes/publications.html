@@ -1,0 +1,68 @@
+<div class="research-publications">
+  <nav class="research-index" id="publication-index" aria-label="Publication research areas">
+    <p class="research-index-label">Research directions</p>
+    <ul>
+      {% for area in site.data.topics %}<li><a href="#{{ area.id }}"><span>{{ area.short | escape }}</span></a></li>{% endfor %}
+    </ul>
+    <div class="publication-legend">
+      <p class="research-index-key"><span aria-hidden="true"></span> First / Co-First / Corresponding Authors</p>
+      <p class="research-index-key intern-key"><span aria-hidden="true"></span> Mentored Work</p>
+    </div>
+  </nav>
+  <div class="research-sections">
+    <div class="publication-note"><p><sup>*</sup> Equal contribution. <span class="intern-description">Mentored Work</span> indicates papers whose first authors I mentored.</p></div>
+    {% assign ccf_ranks = 'A,B' | split: ',' %}
+    {% for area in site.data.topics %}
+    {% assign papers = site.data.papers | where: 'group', area.id %}
+    {% assign selected_count = 3 %}
+    {% if area.selected %}
+      {% assign selected_count = papers | where_exp: 'paper', 'area.selected contains paper.id' | size %}
+      {% assign ordered_ids = area.selected %}
+      {% if area.full_order %}{% assign ordered_ids = ordered_ids | concat: area.full_order %}{% endif %}
+      {% assign ordered = '' | split: ',' %}
+      {% for paper_id in ordered_ids %}
+        {% assign match = papers | where: 'id', paper_id %}
+        {% assign ordered = ordered | concat: match %}
+      {% endfor %}
+      {% comment %}Keep unlisted and newly added papers at the end of Full.{% endcomment %}
+      {% assign papers = ordered | concat: papers | uniq %}
+    {% endif %}
+    <section class="research-area" id="{{ area.id }}" aria-labelledby="{{ area.id }}-title" data-selected-count="{{ selected_count }}">
+      <header class="research-area-header">
+        <div class="research-area-kicker"><span aria-hidden="true">0{{ forloop.index }}</span> {{ area.short | escape }}</div>
+        <div class="research-area-heading"><h3 id="{{ area.id }}-title">{{ area.name | escape }}</h3></div>
+        <p>{{ area.intro | escape }}</p>
+        <div class="publication-toolbar">
+          <div class="publication-view" role="group" aria-label="{{ area.short | escape }} publications" hidden>
+            <button type="button" data-view="selected" aria-controls="{{ area.id }}-papers" aria-pressed="true">Selected</button>
+            <button type="button" data-view="full" aria-controls="{{ area.id }}-papers" aria-pressed="false">Full</button>
+          </div>
+          <div class="research-area-count" title="Full list · CCF 7th edition (2026)">
+            {% for rank in ccf_ranks %}
+              {% assign ranked = papers | where: 'ccf', rank %}
+              {% if ranked.size == 0 %}{% continue %}{% endif %}
+              {% assign first_count = 0 %}
+              {% for work in ranked %}
+                {% assign first_name = work.authors | split: ',' | first | remove: '*' | strip %}
+                {% if first_name == 'Jiarui Jin' %}
+                  {% assign first_count = first_count | plus: 1 %}
+                {% endif %}
+              {% endfor %}
+              <span class="ccf-rank"><strong>{{ ranked.size }}</strong> CCF-{{ rank }}
+                {% if first_count > 0 %}<span aria-hidden="true">/</span> <strong>{{ first_count }}</strong> First-Authored CCF-{{ rank }}{% endif %}
+              </span>
+            {% endfor %}
+          </div>
+        </div>
+      </header>
+      <div class="publication-card-list" id="{{ area.id }}-papers">
+        {% for paper in papers %}{% include paper.html %}{% endfor %}
+      </div>
+      <button type="button" class="publication-toggle" aria-controls="{{ area.id }}-papers" aria-expanded="false" hidden>
+        <span>Show full list</span> <span aria-hidden="true">↓</span>
+      </button>
+    </section>
+    {% endfor %}
+  </div>
+</div>
+<script defer src="{{ '/assets/publication-views.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

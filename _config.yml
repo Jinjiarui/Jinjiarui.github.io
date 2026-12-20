@@ -1,2 +1,5 @@
-name: Jiarui Jin
-markdown: Kramdown
+title: Jiarui Jin
+description: Jiarui Jin, RedStar Research Engineer at Xiaohongshu. Research on language models, intelligent agents, recommendation, and search.
+url: ""
+baseurl: ""
+exclude: [vendor, Gemfile, Gemfile.lock, README.md]

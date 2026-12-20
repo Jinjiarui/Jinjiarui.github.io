@@ -1,0 +1,58 @@
+{% assign current = site.data.navigation | where: 'url', page.url | first %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.url != '/' %}{{ current.title | escape }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/jin-seal-32.png' | relative_url }}">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="{{ '/assets/jin-seal.svg' | relative_url }}">
+  {% assign styles = 'bootstrap.min,mdb.min,css/academicons.min,css/main,local' | split: ',' %}
+  {% for style in styles %}<link rel="stylesheet" href="{{ site.baseurl }}/assets/{{ style }}.css{% if style == 'local' %}?v={{ site.time | date: '%s' }}{% endif %}">
+  {% endfor %}
+  <script defer src="{{ '/assets/home.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  {% if page.url == '/publications/' %}<script defer src="{{ '/assets/publication-preview.js' | relative_url }}"></script>{% endif %}
+</head>
+<body id="about" class="fixed-top-nav sticky-bottom-footer" data-home="{{ '/' | relative_url }}">
+<header>
+  <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" aria-label="Main navigation">
+    <div class="container">
+      {% unless page.url == '/' %}<a class="navbar-brand" href="{{ '/' | relative_url }}"><strong>Jiarui</strong> Jin</a>{% endunless %}
+      <button class="navbar-toggler collapsed ml-auto" type="button" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="icon-bar top-bar"></span><span class="icon-bar middle-bar"></span><span class="icon-bar bottom-bar"></span>
+      </button>
+      <div class="collapse navbar-collapse text-right" id="navbarNav">
+        <ul class="navbar-nav ml-auto flex-nowrap">
+          {% for item in site.data.navigation %}
+          <li class="nav-item{% if page.url == item.url %} active{% endif %}">
+            <a class="nav-link" href="{{ item.url | relative_url }}" title="{{ item.title | escape }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a>
+          </li>
+          {% endfor %}
+          <li class="toggle-container">
+            <button id="light-toggle" title="Change theme" aria-label="Change theme">
+              <i class="fa-half-sun-moon" id="light-toggle-system"></i>
+              <i class="fa-solid fa-moon" id="light-toggle-dark"></i>
+              <i class="fa-solid fa-sun" id="light-toggle-light"></i>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <progress id="progress" aria-label="Reading progress" value="0"></progress>
+</header>
+<main class="container mt-5">
+  <div class="post">
+    {% if current.icon %}
+    <h1 class="section-heading page-title"><span class="section-heading-icon" aria-hidden="true"><i class="fa-solid fa-{{ current.icon }}"></i></span>{{ current.title | escape }}</h1>
+    {% endif %}
+    {{ content }}
+  </div>
+</main>
+<footer class="sticky-bottom mt-5" role="contentinfo"><div class="container">© {{ 'now' | date: '%Y' }} Jiarui Jin. Layout by <a href="https://zkangning.github.io/">Kangning Zhang</a>, based on <a href="https://github.com/alshedivat/al-folio">al-folio</a> and <a href="https://jekyllrb.com/">Jekyll</a>.</div></footer>
+
+{% include search.html %}
+<a class="back-top" href="#about" aria-label="Back to top" hidden>↑</a>
+</body>
+</html>

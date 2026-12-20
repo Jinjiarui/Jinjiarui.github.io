@@ -1,0 +1,24 @@
+- id: agents
+  short: Models & Agents
+  name: Foundation Models & Intelligent Agents
+  selected: [2, 8, 14, 12, 6, 7, 22, 11]
+  full_order: [4, 3, 5, 1]
+  intro: How can language models choose useful examples, use tools, and carry out open-ended research?
+- id: search
+  short: Recommendation & Search
+  name: Recommender Systems & Search
+  selected: [19, 10, 17, 37, 29, 38, 30, 20, 16, 28, 23]
+  full_order: [9, 15, 18, 24, 25, 26]
+  intro: How can we learn what people want from their queries, conversations, and past choices?
+- id: graphs
+  short: Graph Learning
+  name: Graph & Structured Representation Learning
+  selected: [32, 34, 39, 35, 33]
+  full_order: [31, 27]
+  intro: How do patterns in graphs and tables help predict relationships we haven’t observed?
+- id: rl
+  short: Decision-Making & RL
+  name: Sequential Decision-Making & Reinforcement Learning
+  selected: [36, 40]
+  full_order: [21, 41]
+  intro: How can agents plan ahead when each decision changes the options available next?

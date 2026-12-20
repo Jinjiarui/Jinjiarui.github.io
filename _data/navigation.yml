@@ -1,0 +1,15 @@
+- label: About
+  url: /
+  title: Jiarui Jin
+- label: Papers
+  url: /publications/
+  title: Technical Reports & Publications
+  icon: book-open
+- label: Experience
+  url: /experience/
+  title: Experience
+  icon: building
+- label: Deadlines
+  url: /deadline/
+  title: Conference Deadlines
+  icon: clipboard-check

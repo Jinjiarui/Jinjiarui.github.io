@@ -1,0 +1,17 @@
+---
+layout: null
+permalink: /news/
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>News · {{ site.title | escape }}</title>
+  <script>
+    const anchor = location.hash.startsWith('#news-') ? location.hash : '#news';
+    location.replace({{ '/' | relative_url | jsonify }} + anchor);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url={{ '/' | relative_url }}#news"></noscript>
+</head>
+<body><a href="{{ '/' | relative_url }}#news">News</a></body>
+</html>

@@ -1,0 +1,20 @@
+- name: AWS Shanghai AI Labs
+  role: Applied Scientist Intern
+  focus: Graph learning and representation learning.
+  logo: aws
+  url: https://www.amazonaws.cn/en/ailab/
+- name: Taobao Live
+  role: Research Intern
+  focus: Live stream recommendation and user behavior modeling.
+  logo: live
+  url: https://taolive.taobao.com/
+- name: Alimama
+  role: Research Intern
+  focus: Unbiased learning to rank.
+  logo: alimama
+  url: https://www.alimama.com/index.htm
+- name: DiDi AI Labs
+  role: Research Intern
+  focus: Multi-agent reinforcement learning for ride-hailing.
+  logo: didi
+  url: http://www.didi-labs.com/

@@ -1,0 +1,52 @@
+{% assign authors = paper.authors | split: ',' %}
+{% assign first = authors | first | remove: '*' | strip %}
+{% assign label = '' %}
+{% assign role = '' %}
+{% if first == 'Jiarui Jin' %}
+  {% assign label = 'First Author' %}
+  {% assign role = 'first-author' %}
+{% elsif paper.authors contains 'Jiarui Jin*' %}
+  {% assign label = 'Co-First Author' %}
+  {% assign role = 'first-author' %}
+{% elsif paper.corresponding_author == true %}
+  {% assign role = 'first-author' %}
+{% elsif paper.mentored_first_author == true and first != 'Jiarui Jin' %}
+  {% assign role = 'mentored-work' %}
+{% endif %}
+<article class="publication-card{% if role != '' %} {{ role }}{% endif %}" id="work-{{ paper.id }}">
+  {% if paper.preview %}
+  <div class="publication-card-media wide">
+    <img class="publication-card-preview" src="{{ site.baseurl }}/assets/papers/{{ paper.preview }}" {% if paper.preview_width %}width="{{ paper.preview_width }}" height="{{ paper.preview_height }}"{% endif %} alt="{{ paper.title | escape }} preview" loading="lazy" decoding="async" data-preview-title="{{ paper.title | escape }}">
+    <button class="publication-preview-zoom" type="button" aria-label="Open preview for {{ paper.title | escape }}" title="Open full-size preview"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
+  </div>
+  {% endif %}
+  <div class="publication-card-body"{% unless paper.preview %} style="grid-column: 1 / -1"{% endunless %}>
+    <div class="publication-card-meta">
+      <span class="publication-venue-label">{{ paper.venue | escape }}</span>
+      {% if label != '' %}<span class="publication-author-label">{{ label }}</span>{% endif %}
+      {% if paper.corresponding_author == true %}<span class="publication-author-label">Corresponding Author</span>{% endif %}
+      {% if paper.mentored_first_author == true and first != 'Jiarui Jin' %}<span class="publication-author-label mentored-label" title="I mentored the first author of this paper.">Mentored Work</span>{% endif %}
+    </div>
+    <div class="publication-card-heading"><h4 class="publication-card-title">
+      {% if paper.url %}<a href="{{ paper.url | relative_url | escape }}" target="_blank" rel="noopener">{% endif %}{{ paper.title | escape }}{% if paper.url %}</a>{% endif %}
+    </h4></div>
+    <p class="publication-card-authors">{{ paper.authors | escape | replace: 'Jiarui Jin', '<strong>Jiarui Jin</strong>' | replace: '*', '<sup>*</sup>' }}</p>
+    <p class="publication-card-venue"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>{{ paper.venue | escape }}{% if paper.org %} · {{ site.data.organizations[paper.org] }}{% endif %}</p>
+    {% if paper.highlight %}<div class="publication-card-summary"><p>{{ paper.highlight | escape }}</p></div>{% endif %}
+    {% if paper.awards %}
+    <ul class="publication-awards" aria-label="Awards">
+      {% for award in paper.awards %}
+      <li><i class="fa-solid fa-trophy" aria-hidden="true"></i><a href="{{ award.url | escape }}" target="_blank" rel="noopener">{{ award.name | escape }}</a></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    <div class="publication-card-links">
+      {% if paper.url %}<a class="publication-action" href="{{ paper.url | relative_url | escape }}" target="_blank" rel="noopener"><i class="fa-regular fa-file-lines" aria-hidden="true"></i><span>{% if paper.venue contains 'Thesis' %}Thesis{% elsif paper.url contains 'scholar.google' %}Scholar{% else %}Paper{% endif %}</span></a>{% endif %}
+      {% for link in paper.links %}
+      <a class="publication-action{% if link[0] == 'Code' %} publication-action-code{% endif %}" href="{{ link[1] | relative_url | escape }}" target="_blank" rel="noopener">
+        <i class="{% if link[0] == 'Code' %}fa-brands fa-github{% elsif link[0] == 'Award' %}fa-solid fa-trophy{% else %}fa-solid fa-link{% endif %}" aria-hidden="true"></i><span>{{ link[0] }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</article>

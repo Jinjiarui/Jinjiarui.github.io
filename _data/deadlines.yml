@@ -1,0 +1,358 @@
+# CCF 7th edition (2026) · https://www.ccf.org.cn/Academic_Evaluation/By_category/
+- id: ai-ml
+  short: "AI & Machine Learning"
+  title: "Artificial Intelligence and Machine Learning"
+  conferences:
+    - id: aaai-2027
+      edition: "AAAI 2027"
+      ccf: "A"
+      name: "AAAI Conference on Artificial Intelligence"
+      url: "https://aaai.org/conference/aaai/aaai-27/"
+      submissions:
+        - label: "Abstract"
+          at: "2026-07-21T23:59:59-12:00"
+          zone: AoE
+          timer: aaai_abstract_dt
+        - label: "Full Paper"
+          at: "2026-07-28T23:59:59-12:00"
+          zone: AoE
+          timer: aaai_full_dt
+      notifications: "November 30, 2026"
+      rates: "17.6%, 23.40%, 23.75% (2026-2024)"
+
+    - id: iclr-2027
+      edition: "ICLR 2027"
+      ccf: "A"
+      name: "International Conference on Learning Representations"
+      url: "https://iclr.cc/Conferences/2027/CallForPapers"
+      submissions:
+        - label: "Abstract"
+          at: "2026-09-18T23:59:59-12:00"
+          zone: AoE
+          timer: iclr_abstract_dt
+        - label: "Full Paper"
+          at: "2026-09-25T23:59:59-12:00"
+          zone: AoE
+          timer: iclr_full_dt
+      notifications: "December 16, 2026"
+      rates: "27.4%, 31.75%, 30.81% (2026-2024)"
+
+    - id: neurips-2026
+      edition: "NeurIPS 2026"
+      ccf: "A"
+      name: "Conference on Neural Information Processing Systems"
+      url: "https://neurips.cc/Conferences/2026/CallForPapers"
+      submissions:
+        - label: "Abstract"
+          at: "2026-05-04T23:59:59-12:00"
+          zone: AoE
+          timer: nips_abstract_dt
+        - label: "Full Paper"
+          at: "2026-05-06T23:59:59-12:00"
+          zone: AoE
+          timer: nips_full_dt
+      notifications: "September 24, 2026"
+      rates: "25.7%, 24.5%, 25.8% (2026-2024)"
+
+    - id: aistats-2027
+      edition: "AISTATS 2027"
+      ccf: "C"
+      name: "International Conference on Artificial Intelligence and Statistics"
+      url: "https://virtual.aistats.org/Conferences/2027/CallForPapers"
+      submissions:
+        - label: "Abstract"
+          at: "2026-09-29T23:59:59-12:00"
+          zone: AoE
+          timer: aistats_abstract_dt
+        - label: "Full Paper"
+          at: "2026-10-06T23:59:59-12:00"
+          zone: AoE
+          timer: aistats_full_dt
+      notifications: "January 20, 2027"
+      rates: "28.1%, 31.3%, 27.6% (2026-2024)"
+
+    - id: ijcai-2027
+      edition: "IJCAI 2027"
+      ccf: "B"
+      name: "International Joint Conference on Artificial Intelligence"
+      url: "https://2027.ijcai.org/ijcai-2027-call-for-papers-main-track/"
+      submissions:
+        - label: "Abstract"
+          at: "2027-01-04T23:59:59-12:00"
+          zone: AoE
+          timer: ijcai_abstract_dt
+        - label: "Full Paper"
+          at: "2027-01-11T23:59:59-12:00"
+          zone: AoE
+          timer: ijcai_full_dt
+      notifications: "April 21, 2027"
+      rates: "13.6%, 19.0%, 14.0% (2026-2024)"
+
+    - id: icml-2027
+      edition: "ICML 2027"
+      ccf: "A"
+      name: "International Conference on Machine Learning"
+      url: "https://icml.cc/Conferences/2027/CallForPapers"
+      submissions:
+        - label: "Abstract"
+          at: "2027-01-14T23:59:59-12:00"
+          zone: AoE
+          timer: icml_abstract_dt
+        - label: "Full Paper"
+          at: "2027-01-22T23:59:59-12:00"
+          zone: AoE
+          timer: icml_full_dt
+      notifications: "May 3, 2027"
+      rates: "26.6%, 26.9%, 27.5% (2026-2024)"
+
+    - id: uai-2026
+      edition: "UAI 2026"
+      ccf: "B"
+      name: "Conference on Uncertainty in Artificial Intelligence"
+      url: "https://auai.org/uai2026/important_dates"
+      submissions:
+        - label: "Full Paper"
+          at: "2026-02-25T23:59:59-12:00"
+          zone: AoE
+          timer: uai_abstract_dt
+      notifications: "June 1, 2026"
+      rates: "30.5%, 30.7%, 26.9% (2026-2024)"
+
+- id: data-mining
+  short: "Data Mining & IR"
+  title: "Data Mining and Information Retrieval"
+  conferences:
+    - id: kdd-2027
+      edition: "KDD 2027 · Cycle 2"
+      ccf: "A"
+      name: "SIGKDD Conference on Knowledge Discovery and Data Mining"
+      url: "https://kdd2027.kdd.org/research-track-call-for-papers/"
+      submissions:
+        - label: "Abstract"
+          at: "2027-01-18T23:59:59-12:00"
+          zone: AoE
+          timer: kdd_cycle2_abstract_dt
+        - label: "Full Paper"
+          at: "2027-01-25T23:59:59-12:00"
+          zone: AoE
+          timer: kdd_cycle2_full_dt
+      notifications: "May 3, 2027"
+      rates: "18.5%, 18.7%, 20.1% (2026-2024)"
+
+    - id: kdd-2027-cycle-1
+      edition: "KDD 2027 · Cycle 1"
+      ccf: "A"
+      name: "SIGKDD Conference on Knowledge Discovery and Data Mining"
+      url: "https://kdd2027.kdd.org/research-track-call-for-papers/"
+      submissions:
+        - label: "Abstract"
+          at: "2026-07-19T23:59:59-12:00"
+          zone: AoE
+          timer: kdd_abstract_dt
+        - label: "Full Paper"
+          at: "2026-07-26T23:59:59-12:00"
+          zone: AoE
+          timer: kdd_cycle1_full_dt
+      notifications: "November 14, 2026"
+      rates: "18.5%, 18.7%, 20.1% (2026-2024)"
+
+    - id: cikm-2026
+      edition: "CIKM 2026"
+      ccf: "B"
+      name: "International Conference on Information and Knowledge Management"
+      url: "https://cikm2026.diag.uniroma1.it/"
+      submissions:
+        - label: "Abstract"
+          at: "2026-05-16T23:59:59-12:00"
+          zone: AoE
+          timer: cikm_abstract_dt
+        - label: "Full Paper"
+          at: "2026-05-23T23:59:59-12:00"
+          zone: AoE
+          timer: cikm_full_dt
+      notifications: "August 7, 2026"
+      rates: "26.9%, 27.2%, 23.2% (2026-2024)"
+
+    - id: icdm-2026
+      edition: "ICDM 2026"
+      ccf: "B"
+      name: "International Conference on Data Mining"
+      url: "https://icdm2026.neu.edu.cn/"
+      submissions:
+        - label: "Full Paper"
+          at: "2026-06-06T23:59:59-12:00"
+          zone: AoE
+          timer: icdm_full_dt
+      notifications: "August 16, 2026"
+      rates: "23.3%, 19.9%, 21.6% (2025-2023)"
+
+    - id: wsdm-2027
+      edition: "WSDM 2027"
+      ccf: "B"
+      name: "International Conference on Web Search and Data Mining"
+      url: "https://www.wsdm-conference.org/2027/"
+      submissions:
+        - label: "Full Paper"
+          at: "2026-11-30T23:59:59-12:00"
+          zone: AoE
+          timer: wsdm_full_dt
+      notifications: "December 21, 2026"
+      rates: "16.3%, 17.5%, 17.7% (2026-2024)"
+
+    - id: www-2027
+      edition: "WWW 2027"
+      ccf: "A"
+      name: "The Web Conference"
+      url: "https://www2027.thewebconf.org/"
+      submissions:
+        - label: "Abstract"
+          at: "2026-10-18T23:59:59-12:00"
+          zone: AoE
+          timer: www_abstract_dt
+        - label: "Full Paper"
+          at: "2026-10-25T23:59:59-12:00"
+          zone: AoE
+          timer: www_full_dt
+      notifications: "January 4, 2027"
+      rates: "20.1%, 19.8%, 20.2% (2026-2024)"
+
+    - id: sigir-2027
+      edition: "SIGIR 2027"
+      ccf: "A"
+      name: "SIGIR Conference on Research and Development in Information Retrieval"
+      url: "https://sigir2027.org/pages/submit-full.html"
+      submissions:
+        - label: "Abstract"
+          at: "2027-01-14T23:59:59-12:00"
+          zone: AoE
+          timer: ir_abstract_dt
+        - label: "Full Paper"
+          at: "2027-01-21T23:59:59-12:00"
+          zone: AoE
+          timer: ir_full_dt
+      notifications: "April 5, 2027"
+      rates: "18.3%, 22.3%, 20.2% (2026-2024)"
+
+- id: vision
+  short: "Computer Vision"
+  title: "Computer Vision"
+  conferences:
+    - id: cvpr-2027
+      edition: "CVPR 2027"
+      ccf: "A"
+      name: "Conference on Computer Vision and Pattern Recognition"
+      url: "https://cvpr.thecvf.com/Conferences/2027/CallForPapers"
+      submissions:
+        - label: "Full Paper"
+          at: "2026-11-16T23:59:59-12:00"
+          zone: AoE
+          timer: cvpr_full_dt
+      notifications: "February 25, 2027"
+      rates: "25.3%, 22.1%, 23.6% (2026-2024)"
+
+    - id: iccv-2025
+      edition: "ICCV 2025"
+      ccf: "A"
+      name: "International Conference on Computer Vision"
+      url: "https://iccv.thecvf.com/Conferences/2025"
+      submissions:
+        - label: "Full Paper"
+          at: "2025-03-07T23:59:59-10:00"
+          zone: HST
+          timer: iccv_full_dt
+      notifications: "June 25, 2025"
+      rates: "24.0%, 26.7%, 25.9% (2025, 2023, 2021)"
+
+    - id: mm-2026
+      edition: "MM 2026"
+      ccf: "A"
+      name: "International Conference on Multimedia"
+      url: "https://2026.acmmm.org/site/cfp-guidelines.html"
+      submissions:
+        - label: "Abstract"
+          at: "2026-03-25T23:59:59-12:00"
+          zone: AoE
+          timer: mm_abstract_dt
+        - label: "Full Paper"
+          at: "2026-04-01T23:59:59-12:00"
+          zone: AoE
+          timer: mm_full_dt
+      notifications: "July 9, 2026"
+      rates: "23.98%, 23.45%, 26.20% (2026-2024)"
+
+    - id: eccv-2026
+      edition: "ECCV 2026"
+      ccf: "B"
+      name: "European Conference on Computer Vision"
+      url: "https://eccv.ecva.net/Conferences/2026"
+      submissions:
+        - label: "Full Paper"
+          at: "2026-03-05T22:00:00Z"
+          zone: AoE
+          timer: eccv_full_dt
+      notifications: "June 17, 2026"
+      rates: "27.5%, 27.8%, 28.3% (2026, 2024, 2022)"
+
+- id: nlp
+  short: "NLP"
+  title: "Natural Language Processing"
+  conferences:
+    - id: naacl-2027
+      edition: "NAACL 2027"
+      ccf: "B"
+      name: "Annual Conference of the North American Chapter of the Association for Computational Linguistics"
+      url: "https://2027.naacl.org/calls/main_conference_papers/"
+      submissions:
+        - label: "Full Paper"
+          at: "2026-10-12T23:59:59-12:00"
+          zone: AoE
+          timer: naacl_full_dt
+      notifications: "February 10, 2027"
+      rates: "23.2%, 23.2%, 21.0% (2025, 2024, 2022)"
+
+    - id: coling-2027
+      edition: "COLING 2027"
+      ccf: "B"
+      name: "International Conference on Computational Linguistics"
+      url: "https://2027.coling-iccl.org/"
+      submissions:
+        - label: "Full Paper"
+          at: "2026-10-12T23:59:59-12:00"
+          zone: AoE
+          timer: coling_full_dt
+      notifications: "February 10, 2027"
+      rates: "31.7%, 33.4%, 33.4% (2025, 2022, 2020)"
+
+    - id: emnlp-2026
+      edition: "EMNLP 2026"
+      ccf: "B"
+      name: "Conference on Empirical Methods in Natural Language Processing"
+      url: "https://2026.emnlp.org/calls/main_conference_papers/"
+      submissions:
+        - label: "ARR Submission"
+          at: "2026-05-25T23:59:59-12:00"
+          zone: AoE
+          timer: emnlp_abstract_dt
+        - label: "Full Paper"
+          at: "2026-05-25T23:59:59-12:00"
+          zone: AoE
+          timer: emnlp_full_dt
+      notifications: "August 20, 2026"
+      rates: "15.4%, 22.16%, 20.82% (2026-2024)"
+
+    - id: acl-2027
+      edition: "ACL 2027"
+      ccf: "A"
+      name: "Annual Meeting of the Association for Computational Linguistics"
+      url: "https://2027.aclweb.org/calls/main/"
+      submissions:
+        - label: "ARR Submission"
+          at: "2027-01-04T23:59:59-12:00"
+          zone: AoE
+          timer: acl_abstract_dt
+        - label: "Full Paper"
+          at: "2027-01-04T23:59:59-12:00"
+          zone: AoE
+          timer: acl_full_dt
+      notifications: "To be announced"
+      rates: "18.9%, 20.3%, 21.4% (2026-2024)"

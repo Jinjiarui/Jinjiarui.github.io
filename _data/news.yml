@@ -1,0 +1,104 @@
+# Newest first, by notification month. Hidden preprints stay out of News and search.
+- month: Dec 2026
+  id: agentdisco
+  paper_ids: [2]
+- month: Oct 2026
+  id: fleetpilot
+  hidden: true
+  text: '<a href="https://arxiv.org/abs/2610.14970">FleetPilot</a> explores how to personalize language models from a user’s evolving preferences.'
+- month: Sep 2026
+  id: agent2world
+  paper_ids: [11]
+- month: Sep 2026
+  id: lark
+  hidden: true
+  text: '<a href="https://arxiv.org/abs/2609.04645">LARK</a> keeps visual details in focus during multi-step reasoning for recommendation.'
+- month: May 2026
+  id: motor
+  paper_ids: [9]
+- month: Mar 2026
+  id: museagent
+  hidden: true
+  text: '<a href="https://arxiv.org/abs/2603.27813">MuSEAgent</a> is on arXiv. It turns past interactions into reusable experience for multimodal agents.'
+- month: Feb 2026
+  id: synthetic-curriculum
+  paper_ids: [7]
+- month: Jan 2026
+  id: deepagent
+  paper_ids: [8]
+
+- month: Aug 2025
+  id: recsys-earl-2025
+  paper_ids: [15]
+  venue: "RecSys 2025 EARL Workshop"
+- month: Aug 2025
+  id: dream
+  paper_ids: [18]
+- month: May 2025
+  id: syndata4cv-cvpr-2025
+  paper_ids: [13]
+  venue: "CVPR 2025 SynData4CV Workshop"
+- month: May 2025
+  id: feeder
+  paper_ids: [14]
+- month: Nov 2024
+  id: magus
+  paper_ids: [16]
+- month: Jul 2024
+  id: alignrec
+  paper_ids: [17]
+- month: May 2024
+  id: kdd-2024
+  paper_ids: [21]
+- month: Jan 2024
+  id: inforank
+  paper_ids: [20]
+- month: Sep 2023
+  id: core
+  paper_ids: [22]
+- month: Aug 2023
+  id: cikm-2023
+  paper_ids: [23]
+- month: Jun 2023
+  id: tors-2023
+  paper_ids: [25]
+  venue: "TORS"
+- month: Jan 2023
+  id: tois-2023
+  paper_ids: [26]
+  venue: "TOIS"
+- month: Nov 2022
+  id: aaai-2023
+  paper_ids: [24]
+- month: Sep 2022
+  id: neurips-2022
+  paper_ids: [31]
+- month: Aug 2022
+  id: cikm-2022
+  paper_ids: [28]
+- month: Jan 2022
+  id: iclr-2022
+  paper_ids: [32, 33]
+- month: Jan 2022
+  id: www-2022
+  paper_ids: [29, 30]
+- month: Aug 2021
+  id: dlg-kdd-2021-best-paper
+  paper_ids: [35]
+  award: Best Paper Award
+- month: Jun 2021
+  id: tois-2021
+  paper_ids: [34]
+  venue: "TOIS"
+- month: Jun 2021
+  id: dlg-kdd-2021
+  paper_ids: [35]
+- month: May 2020
+  id: kdd-2020
+  paper_ids: [39]
+- month: May 2020
+  id: sigir-2020
+  paper_ids: [37, 38]
+- month: Aug 2019
+  id: cikm-2019
+  paper_ids: [40, 41]

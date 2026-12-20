@@ -1,0 +1,61 @@
+---
+layout: homepage
+permalink: /experience/
+description: Jiarui Jin’s education, visiting research, current role at Xiaohongshu and research internships.
+---
+<section aria-labelledby="education">
+<h2 class="experience-heading" id="education">Education</h2>
+<div class="education-list">
+  <article class="education-item" id="sjtu">
+    <div class="education-item-icon" aria-hidden="true"><i class="fa-solid fa-user-graduate"></i></div>
+    <div class="education-item-body">
+      <h3><a href="https://en.sjtu.edu.cn/">Shanghai Jiao Tong University</a></h3>
+      <p class="education-degree">Ph.D. · APEX Data and Knowledge Management Lab</p>
+      <p>Advised by <a href="http://apex.sjtu.edu.cn/members/yyu">Yong Yu</a>, <a href="https://wnzhang.net/">Weinan Zhang</a> and <a href="http://web4.cs.ucl.ac.uk/staff/jun.wang/blog/">Jun Wang</a>.</p>
+      {% assign thesis = site.data.papers | where_exp: 'entry', "entry.venue contains 'Thesis'" | first %}
+      {% if thesis %}<p>Dissertation · <a href="{{ thesis.url | relative_url }}">{{ thesis.title | escape }}</a> · <a href="{{ thesis.links.Slides | relative_url }}">Slides</a></p>{% endif %}
+    </div>
+    <span class="education-time">2024</span>
+  </article>
+  <article class="education-item" id="ucl">
+    <div class="education-item-icon" aria-hidden="true"><i class="fa-solid fa-globe"></i></div>
+    <div class="education-item-body">
+      <h3><a href="https://www.ucl.ac.uk/">University College London</a></h3>
+      <p class="education-degree">Visiting Student Researcher</p>
+      <p><a href="https://www.ucl.ac.uk/ai-centre/">UCL Centre for Artificial Intelligence</a></p>
+    </div>
+  </article>
+  <article class="education-item" id="uestc">
+    <div class="education-item-icon" aria-hidden="true"><i class="fa-solid fa-laptop-code"></i></div>
+    <div class="education-item-body">
+      <h3><a href="https://www.uestc.edu.cn/">University of Electronic Science and Technology of China</a></h3>
+      <p class="education-degree">B.Eng.</p>
+      <p>Yingcai Honor Class</p>
+    </div>
+    <span class="education-time">2019</span>
+  </article>
+</div>
+</section>
+<section aria-labelledby="employment">
+<h2 class="experience-heading" id="employment">Employment &amp; Internships</h2>
+<article class="internship-card" id="xiaohongshu">
+  <div class="internship-card-body">
+    <h3>Xiaohongshu</h3>
+    <p class="internship-card-role"><a href="https://job.xiaohongshu.com/campus/redstar">RedStar</a> Research Engineer</p>
+    <p>I work on adaptive thinking and personal agents for <a href="https://apps.apple.com/cn/app/id6529536122">DianDian</a> (Dots → AllSpark).</p>
+  </div>
+  <a class="internship-card-logo" href="https://www.xiaohongshu.com/en"><img src="{{ '/assets/organizations/xiaohongshu.png' | relative_url }}" alt="Xiaohongshu"></a>
+</article>
+  <div class="internship-card-list" id="internships">
+    {% for job in site.data.internships %}
+    <article class="internship-card" id="{{ job.logo }}">
+      <div class="internship-card-body">
+        <h3>{{ job.name }}</h3>
+        <p class="internship-card-role">{{ job.role }}</p>
+        <p>{{ job.focus }}</p>
+      </div>
+      <a class="internship-card-logo" href="{{ job.url }}"><img src="{{ site.baseurl }}/assets/organizations/{{ job.logo }}.png" alt="{{ job.name }}" loading="lazy"></a>
+    </article>
+    {% endfor %}
+  </div>
+</section>

@@ -1,0 +1,15 @@
+- id: feeder
+  name: FEEDER
+  text: Let a language model pick the demonstrations that help it answer a question.
+  link: https://arxiv.org/abs/2506.06033
+  code: https://github.com/GUNDAM-Labet/GUNDAM
+- id: core
+  name: CORE
+  text: Connect a conversational agent to a recommender so it can ask about user preferences.
+  link: https://arxiv.org/abs/2310.04230
+  code: https://github.com/CORE-Labet/CORE
+- id: graph
+  name: GraphANGEL
+  text: Infer missing links by finding similar structures elsewhere in a graph.
+  link: https://openreview.net/forum?id=PTRo58zPt3P
+  code: https://github.com/Jinjiarui/GraphANGEL

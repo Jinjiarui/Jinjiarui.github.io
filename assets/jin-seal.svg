@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64">
+  <title>晋</title>
+  <rect width="64" height="64" rx="11" fill="#991b18"/>
+  <g fill="none" stroke="#fff9ec" stroke-width="2.85" stroke-linecap="round" stroke-linejoin="round">
+    <g id="top">
+      <path d="M7 7h6q2 0 4 3l2 2q1 1 4 1v6H13v-6q3 0 4-1l2-2q2-3 4-3h6"/>
+      <path d="M7 13v11h8v11H7v-5h4M29 13v11h-8v11h8v-5h-4M18 19v5"/>
+    </g>
+    <use href="#top" x="28"/>
+    <rect x="7" y="41" width="50" height="16" rx="2.5"/>
+    <path d="M7 49h50"/>
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+<div class="news">
+  <div class="news-panel news-scroll" role="region" aria-labelledby="news" tabindex="0">
+    <ol class="news-list">
+      {% for entry in site.data.news %}
+      {% if entry.hidden %}{% continue %}{% endif %}
+      {% assign date = entry.month | split: ' ' %}
+      {% if entry.award %}{% assign type = 'award' %}{% assign icon = 'award' %}
+      {% elsif entry.paper_ids %}{% assign type = 'acceptance' %}{% assign icon = 'trophy' %}
+      {% else %}{% assign type = 'release' %}{% assign icon = 'paper-plane' %}{% endif %}
+      <li id="news-{{ entry.id }}" class="news-item news-item-{{ type }}">
+        <div class="news-icon" aria-hidden="true"><i class="fa-solid fa-{{ icon }}"></i></div>
+        <div class="news-date"><time><span>{{ date.first }}</span> {{ date.last }}</time></div>
+        <div class="news-content"><div class="news-text">{% include news-text.html item=entry %}</div></div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</div>

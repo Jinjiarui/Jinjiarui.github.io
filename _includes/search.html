@@ -1,0 +1,33 @@
+<dialog id="site-search" aria-label="Search website">
+  <form method="dialog">
+    <input type="search" aria-label="Search" placeholder="Search papers, news and experience" autofocus>
+    <button aria-label="Close search">×</button>
+  </form>
+  <div class="results"></div>
+</dialog>
+<template id="search-index">
+  {% for item in site.data.navigation %}
+  <a href="{{ item.url | relative_url }}" data-keywords="{{ item.label }}{% if item.url == '/' %} 晋嘉睿{% endif %}{% if item.url == '/deadline/' %} DDL{% endif %}">{{ item.title | escape }}</a>
+  {% endfor %}
+  {% for area in site.data.topics %}
+  <a href="{{ '/publications/' | relative_url }}#{{ area.id }}" data-keywords="{{ area.short | escape }}">{{ area.name | escape }}</a>
+  {% endfor %}
+  {% for paper in site.data.papers %}
+  <a href="{{ '/publications/' | relative_url }}#work-{{ paper.id }}" data-keywords="{{ paper.authors | escape }} {{ paper.venue | escape }} {{ paper.highlight | escape }} {{ site.data.organizations[paper.org] | escape }}">{{ paper.title | escape }}</a>
+  {% endfor %}
+  <a href="{{ '/' | relative_url }}#news">News</a>
+  {% for entry in site.data.news %}
+  {% if entry.hidden %}{% continue %}{% endif %}
+  {% capture news_text %}{% include news-text.html item=entry %}{% endcapture %}
+  <a href="{{ '/' | relative_url }}#news-{{ entry.id }}" data-keywords="{{ entry.id }}">{{ entry.month }} · {{ news_text | strip_html | strip | normalize_whitespace }}</a>
+  {% endfor %}
+  <a href="{{ '/experience/' | relative_url }}#education">Education</a>
+  <a href="{{ '/experience/' | relative_url }}#employment">Employment &amp; Internships</a>
+  <a href="{{ '/experience/' | relative_url }}#sjtu" data-keywords="SJTU APEX Ph.D. thesis Yong Yu Weinan Zhang Jun Wang">Shanghai Jiao Tong University</a>
+  <a href="{{ '/experience/' | relative_url }}#ucl" data-keywords="UCL visiting student researcher">University College London</a>
+  <a href="{{ '/experience/' | relative_url }}#uestc" data-keywords="UESTC Yingcai B.Eng.">University of Electronic Science and Technology of China</a>
+  <a href="{{ '/experience/' | relative_url }}#xiaohongshu" data-keywords="DianDian AllSpark Dots">RedStar Research Engineer at Xiaohongshu</a>
+  {% for job in site.data.internships %}
+  <a href="{{ '/experience/' | relative_url }}#{{ job.logo }}" data-keywords="{{ job.focus | escape }}">{{ job.name | escape }} · {{ job.role | escape }}</a>
+  {% endfor %}
+</template>

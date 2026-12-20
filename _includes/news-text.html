@@ -1,0 +1,12 @@
+{% if include.item.paper_ids %}
+  {% for paper_id in include.item.paper_ids %}
+    {% assign work = site.data.papers | where: 'id', paper_id | first %}
+    {% if forloop.first %}
+      {% assign venue = include.item.venue | default: work.venue %}
+      <span class="news-venue">{% if include.item.award %}{{ include.item.award | escape }} at{% elsif venue == 'TOIS' or venue == 'TORS' %}Accepted for publication in{% else %}Accepted at{% endif %} {{ venue | escape }}</span>
+    {% endif %}
+    <a class="news-paper" href="{{ work.url | escape }}">{{ work.title | escape }}</a>
+  {% endfor %}
+{% else %}
+  {{ include.item.text }}
+{% endif %}

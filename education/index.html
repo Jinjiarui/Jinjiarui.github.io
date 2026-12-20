@@ -1,0 +1,17 @@
+---
+permalink: /education/
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Education · Jiarui Jin</title>
+  <link rel="canonical" href="{{ '/experience/' | relative_url }}">
+  <script>
+    const section = ['#sjtu', '#ucl', '#uestc'].includes(location.hash) ? location.hash : '#education';
+    location.replace({{ '/experience/' | relative_url | jsonify }} + section);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0;url={{ '/experience/' | relative_url }}#education"></noscript>
+</head>
+<body><a href="{{ '/experience/' | relative_url }}#education">Education</a></body>
+</html>

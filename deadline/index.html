@@ -1,542 +1,75 @@
 ---
-layout: default
-title: Jiarui Jin
-home: passive
-publication: passive
-project: passive
-misc: passive
-deadline: active
+layout: homepage
+permalink: /deadline/
+description: Conference deadlines and recent acceptance rates for AI, machine learning, information retrieval, computer vision and NLP.
 ---
-<script type="text/javascript">
-
-    function countDown(data, fn) {
-        var timer = setInterval(function () {
-            target = new Date(data); //"month/day/year"
-            today = new Date();
-            time_distance = (target.getTime() - today.getTime())
-            if (parseInt(time_distance) > 0) {
-                int_day = Math.floor(time_distance / 86400000);
-                int_hour = Math.floor((time_distance - int_day * 86400000) / 3600000);
-                int_minute = Math.floor((time_distance - int_hour * 3600000 - int_day * 86400000) / 60000);
-                int_second = Math.floor((time_distance - int_minute * 60000 - int_hour * 3600000 - int_day * 86400000) / 1000);
-                if (int_hour < 10)
-                    int_hour = "0" + int_hour;
-                if (int_minute < 10)
-                    int_minute = "0" + int_minute;
-                if (int_second < 10)
-                    int_second = "0" + int_second;
-                msg = "(" + int_day + "days" + " " + int_hour + "hours" + " " + int_minute + "minutes" + " " + int_second + "seconds" + ")";
-                fn(msg);
-            } else {
-                msg = "(" + "0days" + " " + "0hours" + " " + "0minutes" + " " + "0seconds" + ")";
-                fn(msg);
-            }
-            time_distance = time_distance - 1000;
-        }, 1000);
-    }
-</script>
-
-<div class="Home">
-    <span style="font-size: 20px; color:#A22900">
-        <center><b>All deadlines are shown in Asia/Shanghai time.</b></center>
-    </span>
+<div class="research-publications conference-deadlines">
+  <nav class="research-index" id="deadline-index" aria-label="Conference research areas">
+    <p class="research-index-label">Research areas</p>
+    <ul>
+      {% for area in site.data.deadlines %}
+      <li><a href="#{{ area.id }}">{{ area.short | escape }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+  <div class="research-sections">
+    <div class="publication-note"><p>Dates use the time zones shown. Hover over a countdown for Shanghai time.</p></div>
+    {% for area in site.data.deadlines %}
+    <section class="research-area" id="{{ area.id }}" aria-labelledby="{{ area.id }}-title">
+      <header class="research-area-header">
+        <div class="research-area-kicker"><span aria-hidden="true">0{{ forloop.index }}</span> {{ area.short | escape }}</div>
+        <div class="research-area-heading">
+          <h2 id="{{ area.id }}-title">{{ area.title | escape }}</h2>
+          <span class="research-area-count">{{ area.conferences | map: 'name' | uniq | size }} conferences</span>
+        </div>
+      </header>
+      <ul id="{{ area.id }}-deadlines" class="deadline-list">
+        {% for conf in area.conferences %}
+        <li>
+          <details id="{{ conf.id }}" class="details" data-deadline="{{ conf.submissions.first.at }}">
+            <summary>
+              <span class="deadline-edition">{{ conf.edition | escape }}</span>
+              <span class="deadline-status"></span>
+              <span class="deadline-name">
+                <span>{{ conf.name | escape }}</span>
+                {% if conf.ccf %}<span class="deadline-ccf" title="CCF 7th edition (2026)">CCF-{{ conf.ccf | escape }}</span>{% endif %}
+              </span>
+            </summary>
+            <dl class="deadline-dates">
+              {% for submission in conf.submissions %}
+              <div>
+                <dt>{{ submission.label | escape }}</dt>
+                <dd>
+                  {% if submission.at %}
+                  <time datetime="{{ submission.at }}">{{ submission.at | slice: 0, 10 | date: "%b %-d, %Y" }} ({{ submission.zone }})</time>
+                  <span id="{{ submission.timer }}" data-countdown="{{ submission.at }}"></span>
+                  {% else %}
+                  {{ submission.text | escape }}
+                  {% endif %}
+                </dd>
+              </div>
+              {% endfor %}
+              <div><dt>Notifications</dt><dd>{{ conf.notifications | escape }}</dd></div>
+              <div><dt>Recent Acceptance Rate</dt><dd>{{ conf.rates | escape }}</dd></div>
+            </dl>
+          </details>
+          <a class="deadline-site" href="{{ conf.url | escape }}" aria-label="{{ conf.edition | escape }} official website">Website <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+        </li>
+        {% endfor %}
+      </ul>
+      <a class="research-back-link" href="#deadline-index">Back to research areas <span aria-hidden="true">↑</span></a>
+    </section>
+    {% endfor %}
+    <footer class="deadline-credits">
+      <h2 class="experience-heading">Acknowledgements</h2>
+      <div>
+        <img src="./images/coffee.jpg" alt="Buy Jerry a coffee via WeChat" width="110" loading="lazy">
+        <div>
+          <p>Thanks to <a href="https://aideadlin.es/?sub=NLP,ML,RO,SP,CV,DM">Abhishek Das</a> and <a href="https://github.com/lixin4ever/Conference-Acceptance-Rate">Xin Li</a> for the deadline and acceptance rate resources.</p>
+          <p>For suggestions or corrections, email <a href="mailto:jinjiarui97@gmail.com">Jiarui</a>. If you find this page useful, you can buy Jerry a coffee via WeChat.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
 </div>
-
-<div class="main_cell">
-
-    <h3>Artificial Intelligence and Machine Learning Area</h3>
-    <ul id="ai-ml-deadlines" class="deadline-list">
-
-        <li>
-            <details class="details" data-deadline="2026-07-21T23:59:59-12:00">
-                <summary>
-                    <span style="color:navy">AAAI Conference on Artificial Intelligence (AAAI 2027)</span>
-                    <a href="https://aaai.org/conference/aaai/aaai-27/"><b>&#9758 Link</b></a>
-                </summary>
-                Abstract: July 21, 2026 (AoE) <span id="aaai_abstract_dt" style="color:#A22900"
-                    mce_style="color:#A22900"></span>
-                <script
-                    type="text/javascript">	countDown("2026-07-21T23:59:59-12:00", function (msg) { document.getElementById('aaai_abstract_dt').innerHTML = msg; }); </script>
-                <br />
-                Full Paper: July 28, 2026 (AoE) <span id="aaai_full_dt" style="color:#A22900"
-                    mce_style="color:#A22900"></span>
-                <script
-                    type="text/javascript">	countDown("2026-07-28T23:59:59-12:00", function (msg) { document.getElementById('aaai_full_dt').innerHTML = msg; }); </script>
-                <br />
-                Notifications: November 30, 2026. <br />
-                Recent Acceptance Rate: 17.6%, 23.40%, 23.75% (2026-2024)
-            </details>
-        </li>
-
-        <li>
-            <details class="details" data-deadline="2026-09-18T23:59:59-12:00">
-                <summary>
-                    <span style="color:navy">International Conference on Learning Representations (ICLR 2027)</span>
-                    <a href="https://iclr.cc/Conferences/2027/CallForPapers"><b>&#9758 Link</b></a>
-                </summary>
-                Abstract: September 18, 2026 (AoE) <span id="iclr_abstract_dt" style="color:#A22900"
-                    mce_style="color:#A22900"></span>
-                <script
-                    type="text/javascript">	countDown("2026-09-18T23:59:59-12:00", function (msg) { document.getElementById('iclr_abstract_dt').innerHTML = msg; }); </script>
-                <br />
-                Full Paper: September 25, 2026 (AoE) <span id="iclr_full_dt" style="color:#A22900"
-                    mce_style="color:#A22900"></span>
-                <script
-                    type="text/javascript">	countDown("2026-09-25T23:59:59-12:00", function (msg) { document.getElementById('iclr_full_dt').innerHTML = msg; }); </script>
-                <br />
-                Notifications: December 16, 2026. <br />
-                Recent Acceptance Rate: 27.4%, 31.75%, 30.81% (2026-2024)
-            </details>
-        </li>
-
-        <li>
-            <details class="details" data-deadline="2026-05-04T23:59:59-12:00">
-                <summary>
-                    <span style="color: navy">Conference on Neural Information Processing Systems (NeurIPS 2026)</span>
-                    <a href="https://neurips.cc/Conferences/2026/CallForPapers"><b>&#9758 Link</b></a>
-                </summary>
-                Abstract: May 4, 2026 (AoE) <span id="nips_abstract_dt" style="color:#A22900"
-                    mce_style="color:#A22900"></span>
-                <script
-                    type="text/javascript">	countDown("2026-05-04T23:59:59-12:00", function (msg) { document.getElementById('nips_abstract_dt').innerHTML = msg; }); </script>
-                <br />
-                Full Paper: May 6, 2026 (AoE) <span id="nips_full_dt" style="color:#A22900" mce_style="color:#A22900"></span>
-                <script
-                    type="text/javascript">	countDown("2026-05-06T23:59:59-12:00", function (msg) { document.getElementById('nips_full_dt').innerHTML = msg; }); </script>
-                <br />
-                Notifications: September 24, 2026.<br />
-                Recent Acceptance Rate: 25.7%, 24.5%, 25.8% (2026-2024)
-            </details>
-        </li>
-
-        <li>
-            <details class="details" data-deadline="2026-09-29T23:59:59-12:00">
-                <summary>
-                    <span style="color:navy">International Conference on Artificial Intelligence and Statistics (AISTATS
-                        2027)</span>
-                    <a href="https://virtual.aistats.org/Conferences/2027/CallForPapers"><b>&#9758 Link</b></a>
-                </summary>
-                Abstract: September 29, 2026 (AoE) <span id="aistats_abstract_dt" style="color:#A22900"
-                    mce_style="color:#A22900"></span>
-                <script
-                    type="text/javascript">	countDown("2026-09-29T23:59:59-12:00", function (msg) { document.getElementById('aistats_abstract_dt').innerHTML = msg; }); </script>
-                <br />
-                Full Paper: October 6, 2026 (AoE) <span id="aistats_full_dt" style="color:#A22900"
-                    mce_style="color:#A22900"></span>
-                <script
-                    type="text/javascript">	countDown("2026-10-06T23:59:59-12:00", function (msg) { document.getElementById('aistats_full_dt').innerHTML = msg; }); </script>
-                <br />
-                Notifications: January 20, 2027. <br />
-                Recent Acceptance Rate: 28.1%, 31.3%, 27.6% (2026-2024)
-            </details>
-        </li>
-
-        <li>
-            <details class="details" data-deadline="2027-01-04T23:59:59-12:00">
-                <summary>
-                    <span style="color:navy">International Joint Conference on Artificial Intelligence (IJCAI
-                        2027)</span>
-                    <a href="https://2027.ijcai.org/ijcai-2027-call-for-papers-main-track/"><b>&#9758 Link</b></a>
-                </summary>
-                Abstract: January 4, 2027 (AoE) <span id="ijcai_abstract_dt" style="color:#A22900"
-                    mce_style="color:#A22900"></span>
-                <script
-                    type="text/javascript">	countDown("2027-01-04T23:59:59-12:00", function (msg) { document.getElementById('ijcai_abstract_dt').innerHTML = msg; }); </script>
-                <br />
-                Full Paper: January 11, 2027 (AoE) <span id="ijcai_full_dt" style="color:#A22900"
-                    mce_style="color:#A22900"></span>
-                <script
-                    type="text/javascript">	countDown("2027-01-11T23:59:59-12:00", function (msg) { document.getElementById('ijcai_full_dt').innerHTML = msg; }); </script>
-                <br />
-                Notifications: April 21, 2027. <br />
-                Recent Acceptance Rate: 13.6%, 19.0%, 14.0% (2026-2024)
-            </details>
-        </li>
-
-        <li>
-            <details class="details" data-deadline="2027-01-14T23:59:59-12:00">
-                <summary>
-                    <span style="color:navy">International Conference on Machine Learning (ICML 2027)</span>
-                    <a href="https://icml.cc/Conferences/2027/CallForPapers"><b>&#9758 Link</b></a>
-                </summary>
-                Abstract: January 14, 2027 (AoE) <span id="icml_abstract_dt" style="color:#A22900"
-                    mce_style="color:#A22900"></span>
-                <script
-                    type="text/javascript">	countDown("2027-01-14T23:59:59-12:00", function (msg) { document.getElementById('icml_abstract_dt').innerHTML = msg; }); </script>
-                <br />
-                Full Paper: January 22, 2027 (AoE) <span id="icml_full_dt" style="color:#A22900"
-                    mce_style="color:#A22900"></span>
-                <script
-                    type="text/javascript">	countDown("2027-01-22T23:59:59-12:00", function (msg) { document.getElementById('icml_full_dt').innerHTML = msg; }); </script>
-                <br />
-                Notifications: May 3, 2027.<br />
-                Recent Acceptance Rate: 26.6%, 26.9%, 27.5% (2026-2024)
-            </details>
-        </li>
-
-        <li>
-            <details class="details" data-deadline="2026-02-25T23:59:59-12:00">
-                <summary>
-                    <span style="color:navy">Conference on Uncertainty in Artificial Intelligence (UAI 2026)</span>
-                    <a href="https://auai.org/uai2026/important_dates"><b>&#9758 Link</b></a>
-                </summary>
-                Full Paper: February 25, 2026 (AoE) <span id="uai_abstract_dt" style="color:#A22900"
-                    mce_style="color:#A22900"></span>
-                <script
-                    type="text/javascript">	countDown("2026-02-25T23:59:59-12:00", function (msg) { document.getElementById('uai_abstract_dt').innerHTML = msg; }); </script>
-                <br />
-                Notifications: June 1, 2026.<br />
-                Recent Acceptance Rate: 30.5%, 30.7%, 26.9% (2026-2024)
-            </details>
-        </li>
-
-
-        <a></a>
-    </ul>
-
-    <script type="text/javascript">
-        document.addEventListener("DOMContentLoaded", function () {
-            var now = new Date();
-            document.querySelectorAll("ul.deadline-list").forEach(function (list) {
-                var items = Array.prototype.slice.call(list.querySelectorAll(":scope > li"));
-                items.sort(function (a, b) {
-                    var aDetails = a.querySelector("details[data-deadline]");
-                    var bDetails = b.querySelector("details[data-deadline]");
-                    if (!aDetails || !bDetails) return aDetails ? -1 : 1;
-                    var aDate = new Date(aDetails.dataset.deadline);
-                    var bDate = new Date(bDetails.dataset.deadline);
-                    var aUpcoming = aDate >= now;
-                    var bUpcoming = bDate >= now;
-                    if (aUpcoming !== bUpcoming) return aUpcoming ? -1 : 1;
-                    return aDate - bDate;
-                });
-                items.forEach(function (item) { list.appendChild(item); });
-                list.querySelectorAll("details[data-deadline]").forEach(function (details) {
-                    details.open = new Date(details.dataset.deadline) >= now;
-                });
-            });
-        });
-    </script>
-
-
-    <h3>Data Mining and Information Retrieval Area</h3>
-    <ul class="deadline-list">
-
-        <li>
-            <details class="details" data-deadline="2026-07-20T23:59:59-12:00">
-                <summary>
-                    <span style="color: navy">SIGKDD Conference on Knowledge Discovery and Data Mining (KDD 2027)</span>
-                    <a href="https://kdd2027.kdd.org/"><b>&#9758 Link</b></a>
-                </summary>
-                Abstract: July 20, 2026 (AoE) <span id="kdd_abstract_dt" style="color:#A22900"
-                    mce_style="color:#A22900"></span>
-                <script
-                    type="text/javascript">	countDown("2026-07-20T23:59:59-12:00", function (msg) { document.getElementById('kdd_abstract_dt').innerHTML = msg; }); </script>
-                <br />
-                Full Paper: July 27, 2026 (AoE).<br />
-                Notifications: November 14, 2026.<br />
-                Recent Acceptance Rate: 18.5%, 18.7%, 20.1% (2026-2024)
-            </details>
-        </li>
-
-        <li>
-            <details class="details" data-deadline="2026-05-16T23:59:59-12:00">
-                <summary>
-                    <span style="color: navy">International Conference on Information and Knowledge Management (CIKM
-                        2026)</span>
-                    <a href="https://cikm2026.diag.uniroma1.it/"><b>&#9758 Link</b></a>
-                </summary>
-                Abstract: May 16, 2026 (AoE) <span id="cikm_abstract_dt" style="color:#A22900"
-                    mce_style="color:#A22900"></span>
-                <script
-                    type="text/javascript">	countDown("2026-05-16T23:59:59-12:00", function (msg) { document.getElementById('cikm_abstract_dt').innerHTML = msg; }); </script>
-                <br />
-                Full Paper: May 23, 2026 (AoE) <span id="cikm_full_dt" style="color:#A22900" mce_style="color:#A22900"></span>
-                <script
-                    type="text/javascript">	countDown("2026-05-23T23:59:59-12:00", function (msg) { document.getElementById('cikm_full_dt').innerHTML = msg; }); </script>
-                <br />
-                Notifications: August 7, 2026.<br />
-                Recent Acceptance Rate: 26.9%, 27.2%, 23.2% (2026-2024)
-            </details>
-        </li>
-
-        <li>
-            <details class="details" data-deadline="2026-06-06T23:59:59-12:00">
-                <summary>
-                    <span style="color: navy">International Conference on Data Mining (ICDM 2026)</span>
-                    <a href="https://icdm2026.neu.edu.cn/"><b>&#9758 Link</b></a>
-                </summary>
-                Full Paper: June 6, 2026 (AoE) <span id="icdm_full_dt" style="color:#A22900"
-                    mce_style="color:#A22900"></span>
-                <script
-                    type="text/javascript">	countDown("2026-06-06T23:59:59-12:00", function (msg) { document.getElementById('icdm_full_dt').innerHTML = msg; }); </script>
-                <br />
-                Notifications: August 16, 2026.<br />
-                Recent Acceptance Rate: 23.3%, 19.9%, 21.6% (2025-2023)
-            </details>
-        </li>
-        
-        <li>
-            <details class="details" data-deadline="2026-11-30T23:59:59-12:00">
-                <summary>
-                    <span style="color: navy">International Conference on Web Search and Data Mining (WSDM 2027)</span>
-                    <a href="https://www.wsdm-conference.org/2027/"><b>&#9758 Link</b></a>
-                </summary>
-                Full Paper: November 30, 2026 (AoE) <span id="wsdm_full_dt" style="color:#A22900"
-                    mce_style="color:#A22900"></span>
-                <script
-                    type="text/javascript">	countDown("2026-11-30T23:59:59-12:00", function (msg) { document.getElementById('wsdm_full_dt').innerHTML = msg; }); </script>
-                <br />
-                Notifications: December 21, 2026.<br />
-                Recent Acceptance Rate: 16.3%, 17.5%, 17.7% (2026-2024)
-            </details>
-        </li>
-
-        <li>
-            <details class="details" data-deadline="2026-10-18T23:59:59-12:00">
-                <summary>
-                    <span style="color: navy">The Web Conference (WWW 2027)</span>
-                    <a href="https://www2027.thewebconf.org/"><b>&#9758 Link</b></a>
-                </summary>
-                Abstract: October 18, 2026 (AoE) <span id="www_abstract_dt" style="color:#A22900"
-                    mce_style="color:#A22900"></span>
-                <script
-                    type="text/javascript">	countDown("2026-10-18T23:59:59-12:00", function (msg) { document.getElementById('www_abstract_dt').innerHTML = msg; }); </script>
-                <br />
-                Full Paper: October 25, 2026 (AoE) <span id="www_full_dt" style="color:#A22900"
-                    mce_style="color:#A22900"></span>
-                <script
-                    type="text/javascript">	countDown("2026-10-25T23:59:59-12:00", function (msg) { document.getElementById('www_full_dt').innerHTML = msg; }); </script>
-                <br />
-                Notifications: January 4, 2027.<br />
-                Recent Acceptance Rate: 20.1%, 19.8%, 20.2% (2026-2024)
-            </details>
-        </li>
-
-
-        <li>
-            <details class="details" data-deadline="2027-01-14T23:59:59-12:00">
-                <summary>
-                    <span style="color: navy">SIGIR Conference on Research and Development in Information Retrieval
-                        (SIGIR 2027)</span>
-                    <a href="https://sigir2027.org/pages/submit-full.html"><b>&#9758 Link</b></a>
-                </summary>
-                Abstract: January 14, 2027 (AoE) <span id="ir_abstract_dt" style="color:#A22900"
-                    mce_style="color:#A22900"></span>
-                <script
-                    type="text/javascript">	countDown("2027-01-14T23:59:59-12:00", function (msg) { document.getElementById('ir_abstract_dt').innerHTML = msg; }); </script>
-                <br />
-                Full Paper: January 21, 2027 (AoE) <span id="ir_full_dt" style="color:#A22900"
-                    mce_style="color:#A22900"></span>
-                <script
-                    type="text/javascript">	countDown("2027-01-21T23:59:59-12:00", function (msg) { document.getElementById('ir_full_dt').innerHTML = msg; }); </script>
-                <br />
-                Notifications: April 5, 2027.<br />
-                Recent Acceptance Rate: 18.3%, 22.3%, 20.2% (2026-2024)
-            </details>
-        </li>
-
-        <a></a>
-    </ul>
-
-
-    <h3>Computer Vision Area</h3>
-    <ul class="deadline-list">
-
-        <li>
-            <details class="details" data-deadline="2026-11-16T23:59:59-12:00">
-                <summary>
-                    <span style="color: navy">Conference on Computer Vision and Pattern Recognition (CVPR 2027)</span>
-                    <a href="https://cvpr.thecvf.com/Conferences/2027/CallForPapers"><b>&#9758 Link</b></a>
-                </summary>
-                <!-- Abstract: November 12, 2022 <span id="cvpr_abstract_dt" style="color:#A22900"
-                    mce_style="color:#A22900"></span>
-                <script
-                    type="text/javascript">	countDown("11/12/2022 15:59:59", function (msg) { document.getElementById('cvpr_abstract_dt').innerHTML = msg; }); </script>
-                <br /> -->
-                Full Paper: November 16, 2026 (AoE) <span id="cvpr_full_dt" style="color:#A22900"
-                    mce_style="color:#A22900"></span>
-                <script
-                    type="text/javascript">	countDown("2026-11-16T23:59:59-12:00", function (msg) { document.getElementById('cvpr_full_dt').innerHTML = msg; }); </script>
-                <br />
-                Notifications: February 25, 2027.<br />
-                Recent Acceptance Rate: 25.3%, 22.1%, 23.6% (2026-2024)
-            </details>
-        </li>
-
-
-        <li>
-            <!-- <details class="details" open> -->
-            <details class="details" data-deadline="2025-03-07T23:59:59-10:00">
-                <summary>
-                    <span style="color: navy">International Conference on Computer Vision (ICCV 2025)</span>
-                    <a href="https://iccv.thecvf.com/Conferences/2025"><b>&#9758 Link</b></a>
-                </summary>
-                <!-- Abstract: March 11, 2021 <span id="iccv_abstract_dt" style="color:#A22900"
-                    mce_style="color:#A22900"></span>
-                <script
-                    type="text/javascript">	countDown("03/11/2021 15:59:59", function (msg) { document.getElementById('iccv_abstract_dt').innerHTML = msg; }); </script>
-                <br /> -->
-                Full Paper: March 7, 2025 (HST) <span id="iccv_full_dt" style="color:#A22900"></span>
-                <script
-                    type="text/javascript">	countDown("2025-03-07T23:59:59-10:00", function (msg) { document.getElementById('iccv_full_dt').innerHTML = msg; }); </script>
-                <br />
-                Notifications: June 25, 2025.<br />
-                Recent Acceptance Rate: 24.0%, 26.7%, 25.9% (2025, 2023, 2021)
-            </details>
-        </li>
-
-        <li>
-            <details class="details" data-deadline="2026-03-25T23:59:59-12:00">
-                <summary>
-                    <span style="color: navy">International Conference on Multimedia (MM 2026)</span>
-                    <a href="https://2026.acmmm.org/site/cfp-guidelines.html"><b>&#9758 Link</b></a>
-                </summary>
-                Abstract: March 25, 2026 (AoE) <span id="mm_abstract_dt" style="color:#A22900"></span>
-                <script
-                    type="text/javascript">	countDown("2026-03-25T23:59:59-12:00", function (msg) { document.getElementById('mm_abstract_dt').innerHTML = msg; }); </script>
-                <br />
-                Full Paper: April 1, 2026 (AoE) <span id="mm_full_dt" style="color:#A22900"></span>
-                <script
-                    type="text/javascript">	countDown("2026-04-01T23:59:59-12:00", function (msg) { document.getElementById('mm_full_dt').innerHTML = msg; }); </script>
-                <br />
-                Notifications: July 9, 2026.<br />
-                Recent Acceptance Rate: 23.98%, 23.45%, 26.20% (2026-2024)
-            </details>
-        </li>
-
-        <li>
-            <details class="details" data-deadline="2026-03-05T22:00:00Z">
-                <summary>
-                    <span style="color: navy">European Conference on Computer Vision (ECCV 2026)</span>
-                    <a href="https://eccv.ecva.net/Conferences/2026"><b>&#9758 Link</b></a>
-                </summary>
-                Full Paper: March 5, 2026 (AoE) <span id="eccv_full_dt" style="color:#A22900"
-                    mce_style="color:#A22900"></span>
-                <script
-                    type="text/javascript">	countDown("2026-03-05T22:00:00Z", function (msg) { document.getElementById('eccv_full_dt').innerHTML = msg; }); </script>
-                <br />
-                Notifications: June 17, 2026.<br />
-                Recent Acceptance Rate: 27.5%, 27.8%, 28.3% (2026, 2024, 2022)
-            </details>
-        </li>
-
-        <a></a>
-    </ul>
-
-
-    <h3>Natural Language Processing Area</h3>
-    <ul class="deadline-list">
-
-        <li>
-            <details class="details" data-deadline="2026-10-12T23:59:59-12:00">
-                <summary>
-                    <span style="color: navy">Annual Conference of the North American Chapter of the Association for
-                        Computational Linguistics (NAACL 2027)</span>
-                    <a href="https://2027.naacl.org/calls/main_conference_papers/"><b>&#9758 Link</b></a>
-                </summary>
-                Full Paper: October 12, 2026 (AoE) <span id="naacl_full_dt" style="color:#A22900"
-                    mce_style="color:#A22900"></span>
-                <script
-                    type="text/javascript">	countDown("2026-10-12T23:59:59-12:00", function (msg) { document.getElementById('naacl_full_dt').innerHTML = msg; }); </script>
-                <br />
-                Notifications: February 10, 2027.<br />
-                Recent Acceptance Rate: 23.2%, 23.2%, 21.0% (2025, 2024, 2022)
-            </details>
-        </li>
-
-        <li>
-            <details class="details" data-deadline="2026-10-12T23:59:59-12:00">
-                <summary>
-                    <span style="color: navy">International Conference on Computational Linguistics (COLING 2027)</span>
-                    <a href="https://2027.coling-iccl.org/"><b>&#9758 Link</b></a>
-                </summary>
-                Full Paper: October 12, 2026 (AoE) <span id="coling_full_dt" style="color:rgb(162, 41, 0)"
-                    mce_style="color:#A22900"></span>
-                <script
-                    type="text/javascript">	countDown("2026-10-12T23:59:59-12:00", function (msg) { document.getElementById('coling_full_dt').innerHTML = msg; }); </script>
-                <br />
-                Notifications: February 10, 2027.<br />
-                Recent Acceptance Rate: 31.7%, 33.4%, 33.4% (2025, 2022, 2020)
-            </details>
-        </li>
-
-        <li>
-            <details class="details" data-deadline="2026-05-25T23:59:59-12:00">
-                <summary>
-                    <span style="color: navy">Conference on Empirical Methods in Natural Language Processing (EMNLP
-                        2026)</span>
-                    <a href="https://2026.emnlp.org/calls/main_conference_papers/"><b>&#9758 Link</b></a>
-                </summary>
-                ARR Submission: May 25, 2026 (AoE) <span id="emnlp_abstract_dt" style="color:#A22900"
-                    mce_style="color:#A22900"></span>
-                <script
-                    type="text/javascript">	countDown("2026-05-25T23:59:59-12:00", function (msg) { document.getElementById('emnlp_abstract_dt').innerHTML = msg; }); </script>
-                <br />
-                Full Paper: May 25, 2026 (AoE) <span id="emnlp_full_dt" style="color:#A22900"
-                    mce_style="color:#A22900"></span>
-                <script
-                    type="text/javascript">	countDown("2026-05-25T23:59:59-12:00", function (msg) { document.getElementById('emnlp_full_dt').innerHTML = msg; }); </script>
-                <br />
-                Notifications: August 20, 2026.<br />
-                Recent Acceptance Rate: 15.4%, 22.16%, 20.82% (2026-2024)
-            </details>
-        </li>
-
-        <li>
-            <details class="details" data-deadline="2027-01-04T23:59:59-12:00">
-                <summary>
-                    <span style="color: navy">Annual Meeting of the Association for Computational Linguistics (ACL
-                        2027)</span>
-                    <a href="https://2027.aclweb.org/calls/main/"><b>&#9758 Link</b></a>
-                </summary>
-                ARR Submission: January 4, 2027 (AoE) <span id="acl_abstract_dt" style="color:#A22900"
-                    mce_style="color:#A22900"></span>
-                <script
-                    type="text/javascript">	countDown("2027-01-04T23:59:59-12:00", function (msg) { document.getElementById('acl_abstract_dt').innerHTML = msg; }); </script>
-                <br />
-                Full Paper: January 4, 2027 (AoE) <span id="acl_full_dt" style="color:#A22900"
-                    mce_style="color:#A22900"></span>
-                <script
-                    type="text/javascript">	countDown("2027-01-04T23:59:59-12:00", function (msg) { document.getElementById('acl_full_dt').innerHTML = msg; }); </script>
-                <br/>
-                Notifications: To be announced.<br />
-                Recent Acceptance Rate: 18.9%, 20.3%, 21.4% (2026-2024)
-            </details>
-        </li>
-
-
-        <a></a>
-    </ul>
-
-
-    <h3>Acknowledgement</h3>
-    <table style="width:100%" cellspacing="20" valign="top">
-        <tr>
-            <td><img src="./images/coffee.jpg" border="0" width="110"></td>
-            <td valign="top" align='left'>
-                <span>
-                    <p></p>
-                    <center><b>If you find it useful, consider buying Jerry a coffee via Wechat :) (Thanks BOSS !!!)</b>
-                    </center>
-                </span>
-                Jiarui thanks <a href="https://aideadlin.es/?sub=NLP,ML,RO,SP,CV,DM">Abhishek Das</a> and <a
-                    href="https://github.com/lixin4ever/Conference-Acceptance-Rate?utm_source=wechat_session&utm_medium=social&utm_oi=698628813000548352">Xin
-                    Li</a> for userful Information.<br>
-                Anyone who has any suggestion or wants to support this website together is more than welcome. Please
-                feel free to contact <a href="https://jinjiarui.github.io/">Jiarui</a> (Email: jinjiarui97@gmail.com).
-            </td>
-    </table>
-
-
-    <div id="footer">
-        <div id="footer-text"></div>
-    </div>
-    </a>
-</div><a>
-
-
-</a></body>
-
-</html>
-</div>
+<script defer src="{{ '/assets/deadlines.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

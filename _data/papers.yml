@@ -1,0 +1,520 @@
+# CCF 7th edition (2026), full conference papers and journal articles only.
+# https://www.ccf.org.cn/Academic_Evaluation/By_category/
+# Set mentored_first_author: true on papers whose first author I mentored.
+# Set corresponding_author: true only when Jiarui Jin is a corresponding author.
+- group: "agents"
+  id: 1
+  mentored_first_author: true
+  preview: "1.png"
+  preview_width: 1101
+  preview_height: 466
+  title: "FleetPilot: Fine-Grained Steering Empowers Real-World LLM Personalization"
+  authors: "Kounianhua Du, Jianxing Liu, Kangning Zhang, Wenxiang Jiao, Yuan Lu, Jiarui Jin, Jianghao Lin, Weiwen Liu, Yong Yu, Weinan Zhang"
+  venue: "Preprint 2026"
+  url: "https://arxiv.org/abs/2610.14970"
+  org: "xiaohongshu"
+
+- group: "agents"
+  id: 2
+  preview: "2.png"
+  preview_width: 1101
+  preview_height: 527
+  title: "AgentDisCo: Towards Disentanglement and Collaboration in Open-ended Deep Research Agents"
+  authors: "Jiarui Jin, Zexuan Yan, Shijian Wang, Wenxiang Jiao, Yuan Lu"
+  venue: "ICLR 2027"
+  ccf: "A"
+  url: "https://arxiv.org/abs/2605.11732"
+  org: "xiaohongshu"
+  highlight: "A critic refines the search questions while a second agent gathers evidence and revises the outline for a research report."
+
+- group: "agents"
+  id: 3
+  mentored_first_author: true
+  preview: "3.png"
+  preview_width: 1710
+  preview_height: 1152
+  title: "MuSEAgent: A Multimodal Reasoning Agent with Stateful Experiences"
+  authors: "Shijian Wang, Jiarui Jin, Runhao Fu, Zexuan Yan, Xingjian Wang, Mengkang Hu, Eric Wang, Xiaoxi Li, Kangning Zhang, Li Yao, Wenxiang Jiao, Xuelian Cheng, Yuan Lu, Zongyuan Ge"
+  venue: "Preprint 2026"
+  url: "https://arxiv.org/abs/2603.27813"
+  org: "xiaohongshu"
+
+- group: "agents"
+  id: 4
+  mentored_first_author: true
+  preview: "4.png"
+  preview_width: 1101
+  preview_height: 775
+  title: "GlyphBanana: Advancing Precise Text Rendering Through Agentic Workflows"
+  authors: "Zexuan Yan, Jiarui Jin, Yue Ma, Shijian Wang, Jiahui Hu, Wenxiang Jiao, Yuan Lu, Linfeng Zhang"
+  venue: "Preprint 2026"
+  url: "https://arxiv.org/abs/2603.12155"
+  org: "xiaohongshu"
+
+- group: "agents"
+  id: 5
+  mentored_first_author: true
+  preview: "5.png"
+  preview_width: 1101
+  preview_height: 469
+  title: "Tool-Genesis: A Task-Driven Tool Creation Benchmark for Self-Evolving Language Agent"
+  authors: "Bowei Xia, Mengkang Hu, Shijian Wang, Jiarui Jin, Wenxiang Jiao, Yuan Lu, Kexin Li, Ping Luo"
+  venue: "Preprint 2026"
+  url: "https://arxiv.org/abs/2603.05578"
+  org: "xiaohongshu"
+
+- group: "agents"
+  id: 6
+  mentored_first_author: true
+  preview: "6.png"
+  preview_width: 1101
+  preview_height: 359
+  title: "OmniGAIA: Towards Native Omni-Modal AI Agents"
+  authors: "Xiaoxi Li, Wenxiang Jiao, Jiarui Jin, Haoxuan Li, Hao Wang, Shijian Wang, Guanting Dong, Jiajie Jin, Yinuo Wang, Yuan Lu, Ji-Rong Wen, Zhicheng Dou, Zhouchen Lin"
+  venue: "Preprint 2026"
+  url: "https://arxiv.org/abs/2602.22897"
+  org: "xiaohongshu"
+
+- group: "agents"
+  id: 7
+  mentored_first_author: true
+  corresponding_author: true
+  preview: "7.png"
+  preview_width: 1101
+  preview_height: 702
+  title: "Synthetic Curriculum Reinforces Compositional Text-to-Image Generation"
+  authors: "Shijian Wang, Runhao Fu, Siyi Zhao, Qingqin Zhan, Xingjian Wang, Jiarui Jin, Yuan Lu, Hanqian Wu, Cunjian Chen"
+  venue: "CVPR 2026"
+  ccf: "A"
+  url: "https://arxiv.org/abs/2511.18378"
+  org: "xiaohongshu"
+
+- group: "agents"
+  id: 8
+  mentored_first_author: true
+  preview: "8.png"
+  preview_width: 1101
+  preview_height: 456
+  title: "DeepAgent: A General Reasoning Agent with Scalable Toolsets"
+  authors: "Xiaoxi Li, Wenxiang Jiao, Jiarui Jin, Guanting Dong, Jiajie Jin, Yinuo Wang, Hao Wang, Yutao Zhu, Ji-Rong Wen, Yuan Lu, Zhicheng Dou"
+  venue: "WWW 2026"
+  ccf: "A"
+  url: "https://arxiv.org/abs/2510.21618"
+  org: "xiaohongshu"
+  links: {"Code":"https://github.com/RUC-NLPIR/DeepAgent"}
+
+- group: "search"
+  id: 9
+  mentored_first_author: true
+  preview: "9.png"
+  preview_width: 2434
+  preview_height: 1334
+  title: "MOTOR: Learning ID-Free Item Representation with Token Crossing for Embedding-Based Multimodal Recommendation"
+  authors: "Kangning Zhang, Jiarui Jin, Jianghao Lin, Yingjie Qin, Weinan Zhang, Yong Yu"
+  venue: "ECML-PKDD 2026"
+  ccf: "B"
+  url: "https://arxiv.org/abs/2410.19276"
+  org: "xiaohongshu"
+
+- group: "search"
+  id: 10
+  preview: "10.png"
+  preview_width: 1101
+  preview_height: 702
+  title: "Latent-Aligned Reasoning for Multimodal Recommendation"
+  authors: "Jiarui Jin, Anyang Ji"
+  venue: "Preprint 2026"
+  url: "https://arxiv.org/abs/2609.04645"
+  org: "xiaohongshu"
+  highlight: "LARK uses visual checkpoints to keep image details available as a model reasons through a recommendation."
+
+- group: "agents"
+  id: 11
+  mentored_first_author: true
+  preview: "11.png"
+  preview_width: 1101
+  preview_height: 582
+  title: "Agent2World: Learning to Generate Symbolic World Models via Adaptive Multi-Agent Feedback"
+  authors: "Mengkang Hu, Bowei Xia, Yuran Wu, Ailing Yu, Yude Zou, Qiguang Chen, Shijian Wang, Jiarui Jin, Kexin Li, Wenxiang Jiao, Yuan Lu, Ping Luo"
+  venue: "NeurIPS 2026"
+  ccf: "A"
+  url: "https://arxiv.org/abs/2512.22336"
+  org: "xiaohongshu"
+
+- group: "agents"
+  id: 12
+  mentored_first_author: true
+  preview: "12.png"
+  preview_width: 1415
+  preview_height: 1070
+  title: "Video-thinker: Sparking “Thinking with Videos” via Reinforcement Learning"
+  authors: "Shijian Wang*, Jiarui Jin*, Xingjian Wang, Linxin Song, Runhao Fu, Hao Wang, Zongyuan Ge, Yuan Lu, Xiaodan Cheng"
+  venue: "Preprint 2025"
+  url: "https://arxiv.org/abs/2510.23473"
+  org: "xiaohongshu"
+
+- group: "agents"
+  id: 13
+  mentored_first_author: true
+  preview: "13-figure2.png"
+  preview_width: 1380
+  preview_height: 336
+  title: "Investigating the Scaling Effect of Instruction Templates for Training Multimodal Language Model"
+  authors: "Shijian Wang, Linxin Song, Jieyu Zhang, Ryotaro Shimizu, Jiarui Jin, Ao Luo, Yuan Lu, Li Yao, Cunjian Chen, Julian McAuley, Wentao Zhang, Hanqian Wu"
+  venue: "SynData4CV-CVPR 2025"
+  url: "https://arxiv.org/abs/2412.08307"
+
+- group: "agents"
+  id: 14
+  preview: "14.png"
+  preview_width: 1101
+  preview_height: 281
+  title: "Large Language Models are Demonstration Pre-Selectors for Themselves"
+  authors: "Jiarui Jin*, Yuwei Wu*, Haoxuan Li, Xiaoting He, Weinan Zhang, Yiming Yang, Yong Yu, Jun Wang, Mengyue Yang"
+  venue: "ICML 2025"
+  ccf: "A"
+  url: "https://arxiv.org/abs/2506.06033"
+  links: {"Code":"https://github.com/GUNDAM-Labet/GUNDAM"}
+  highlight: "FEEDER lets a language model choose which examples it needs for a task and which it can leave out."
+
+- group: "search"
+  id: 15
+  preview: "15.png"
+  preview_width: 1101
+  preview_height: 461
+  title: "A Metric for MLLM Alignment in Large-scale Recommendation"
+  authors: "Yubin Zhang, Yanhua Huang, Haiming Xu, Mingliang Qi, Chang Wang, Jiarui Jin, Xiangyuan Ren, Xiaodan Wang, Ruiwen Xu"
+  venue: "RecSys Workshop 2025"
+  url: "https://arxiv.org/abs/2508.04963"
+  org: "xiaohongshu"
+
+- group: "search"
+  id: 16
+  preview: "16.png"
+  preview_width: 1101
+  preview_height: 329
+  title: "Why Not Together? A Multiple-Round Recommender System for Queries and Items"
+  authors: "Jiarui Jin, Xianyu Chen, Weinan Zhang, Yong Yu, Jun Wang"
+  venue: "KDD 2025"
+  ccf: "A"
+  url: "https://arxiv.org/abs/2412.10787"
+  links: {"Slides":"/publication/files/kdd25_oral.pdf","Code":"https://github.com/CORE-Labet/CORE"}
+  highlight: "MAGUS recommends search queries and items together, updating its suggestions after each round of feedback."
+
+- group: "search"
+  id: 17
+  mentored_first_author: true
+  preview: "17.png"
+  preview_width: 2914
+  preview_height: 1048
+  title: "AlignRec: Aligning and Training in Multimodal Recommendations"
+  authors: "Yifan Liu*, Kangning Zhang*, Xiangyuan Ren, Yanhua Huang, Jiarui Jin, Yingjie Qin, Ruilong Su, Ruiwen Xu, Weinan Zhang"
+  venue: "CIKM 2024"
+  ccf: "B"
+  url: "https://arxiv.org/abs/2403.12384"
+
+- group: "search"
+  id: 18
+  mentored_first_author: true
+  preview: "18.png"
+  preview_width: 1101
+  preview_height: 764
+  title: "DREAM: A Dual Representation Learning Model for Multimodal Recommendation"
+  authors: "Kangning Zhang, Yingjie Qin, Jiarui Jin, Yifan Liu, Ruilong Su, Weinan Zhang, Yong Yu"
+  venue: "PRICAI 2025"
+  ccf: "C"
+  url: "https://arxiv.org/abs/2404.11119"
+  org: "xiaohongshu"
+
+- group: "search"
+  id: 19
+  preview: "19.png"
+  preview_width: 1100
+  preview_height: 619
+  title: "Empowering Recommender Systems with Sequences"
+  authors: "Jiarui Jin"
+  venue: "Ph.D. Thesis 2024"
+  url: "/thesis/thesis.pdf"
+  awards:
+    - name: Shanghai CCF Outstanding Dissertation Award
+      url: https://mp.weixin.qq.com/s/TEJA8zNfZautgPuosAxYAw
+    - name: CIPS Excellent Doctoral Thesis
+      url: https://mp.weixin.qq.com/s/diuUF88ua2UDdMjC2ndDXw
+  links: {"Slides":"/thesis/thesis_oral.pdf"}
+
+- group: "search"
+  id: 20
+  preview: "20.png"
+  preview_width: 1101
+  preview_height: 628
+  title: "InfoRank: Unbiased Learning-to-Rank via Conditional Mutual Information Minimization"
+  authors: "Jiarui Jin*, Zexue He*, Mengyue Yang, Weinan Zhang, Yong Yu, Jun Wang, Julian McAuley"
+  venue: "WWW 2024"
+  ccf: "A"
+  url: "https://arxiv.org/abs/2401.12553"
+  links: {"Slides":"/publication/files/www24_oral.pdf","Poster":"/publication/files/www24_poster.pdf","Code":"https://github.com/ZexueHe/FAiR"}
+
+- group: "rl"
+  id: 21
+  preview: "21-pksd-figure2.png"
+  preview_width: 1425
+  preview_height: 876
+  title: "Privileged Knowledge State Distillation for Reinforcement Learning-based Educational Path Recommendation"
+  authors: "Qingyao Li, Wei Xia, Liang Yin, Jiarui Jin, Yong Yu"
+  venue: "KDD 2024"
+  ccf: "A"
+  url: "https://openreview.net/forum?id=iLWEYVavf5"
+
+- group: "agents"
+  id: 22
+  preview: "22.png"
+  preview_width: 1101
+  preview_height: 509
+  title: "Lending Interaction Wings to Recommender Systems with Conversational Agents"
+  authors: "Jiarui Jin, Xianyu Chen, Fanghua Ye, Mengyue Yang, Yue Feng, Weinan Zhang, Yong Yu, Jun Wang"
+  venue: "NeurIPS 2023"
+  ccf: "A"
+  url: "https://arxiv.org/abs/2310.04230"
+  links: {"Poster":"/publication/files/neurips23_poster.pdf","Code":"https://github.com/CORE-Labet/CORE","Slides":"/publication/files/neurips23_slides.pdf"}
+
+- group: "search"
+  id: 23
+  preview: "23.png"
+  preview_width: 1101
+  preview_height: 589
+  title: "Replace Sorting with Arrangement: A Contextual Set-to-Arrangement Framework for Learning-to-Rank"
+  authors: "Jiarui Jin*, Xianyu Chen*, Weinan Zhang, Mengyue Yang, Yang Wang, Yali Du, Yong Yu, Jun Wang"
+  venue: "CIKM 2023"
+  ccf: "B"
+  url: "https://arxiv.org/abs/2308.02860"
+  links: {"Slides":"/publication/files/cikm23_oral.pdf","Code":"https://github.com/Jinjiarui/STARank"}
+
+- group: "search"
+  id: 24
+  mentored_first_author: true
+  preview: "24.png"
+  preview_width: 1101
+  preview_height: 432
+  title: "Set-to-Sequence Ranking-based Concept-aware Learning Path Recommendation"
+  authors: "Xianyu Chen, Jian Shen, Wei Xia, Jiarui Jin, Yakun Song, Weinan Zhang, Weiwen Liu, Menghui Zhu, Ruiming Tang, Kai Dong, Dingyin Xia, Yong Yu"
+  venue: "AAAI 2023"
+  ccf: "A"
+  url: "https://arxiv.org/abs/2306.04234"
+  links: {"Code":"https://gitee.com/mindspore/models/tree/master/research/recommend/SRC"}
+
+- group: "search"
+  id: 25
+  preview: "25-stage-figure2.jpg"
+  preview_width: 500
+  preview_height: 335
+  title: "Search-based Time-aware Graph-enhanced Recommendation with Sequential Behavior Data"
+  authors: "Lei Zheng, Huacan Chai, Xianyu Chen, Jiarui Jin, Weinan Zhang, Yong Yu, Xiaodong Guo, Can Ge, Ziming Feng"
+  venue: "TORS 2023"
+  url: "https://dl.acm.org/doi/10.1145/3605356"
+  org: "cmb"
+  links: {"Code":"https://github.com/Jinjiarui/STARec"}
+
+- group: "search"
+  id: 26
+  preview: "26.png"
+  preview_width: 1101
+  preview_height: 410
+  title: "Debiased Recommendation with User Feature Balancing"
+  authors: "Mengyue Yang, Guohao Cai, Furui Liu, Jiarui Jin, Zhenhua Dong, Xiuqiang He, Jianye Hao, Weiqi Shao, Jun Wang, Xu Chen"
+  venue: "TOIS 2023"
+  ccf: "A"
+  url: "https://dl.acm.org/doi/full/10.1145/3580594"
+
+- group: "graphs"
+  id: 27
+  preview: "27-empire-figure2.png"
+  preview_width: 1650
+  preview_height: 466
+  title: "Are Edges Topology or Supervision: Edge-aware Message Passing for Graph based Recommendation"
+  authors: "Jiarui Jin, Yangkun Wang, Weinan Zhang, Quan Gan, Xiang Song, Yong Yu, Zheng Zhang, David Wipf"
+  venue: "Preprint 2023"
+  url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=unCPHQEAAAAJ&cstart=20&pagesize=80&sortby=pubdate&citation_for_view=unCPHQEAAAAJ:9ZlFYXVOiuMC"
+  org: "aws"
+
+- group: "search"
+  id: 28
+  preview: "28.png"
+  preview_width: 1101
+  preview_height: 637
+  title: "Multi-Scale User Behavior Network for Entire Space Multi-Task Learning"
+  authors: "Jiarui Jin, Xianyu Chen, Weinan Zhang, Yuanbo Chen, Zaifan Jiang, Zekun Zhu, Zhewen Su, Yong Yu"
+  venue: "CIKM 2022"
+  ccf: "B"
+  url: "https://arxiv.org/abs/2208.01889"
+  org: "live"
+  links: {"Slides":"/publication/files/cikm22_oral.pdf","Code":"https://github.com/Jinjiarui/HEROES"}
+
+- group: "search"
+  id: 29
+  preview: "29.png"
+  preview_width: 1101
+  preview_height: 564
+  title: "Learn over Past, Evolve for Future: Search-based Time-aware Recommendation with Sequential Behavior Data"
+  authors: "Jiarui Jin*, Xianyu Chen*, Weinan Zhang, Junjie Huang, Ziming Feng, Yong Yu"
+  venue: "WWW 2022"
+  ccf: "A"
+  url: "https://arxiv.org/abs/2202.03097"
+  org: "cmb"
+  links: {"Slides":"/publication/files/www22a_oral.pdf","Code":"https://github.com/Jinjiarui/STARec","Deployment":"https://arxiv.org/pdf/2202.03097.pdf"}
+
+- group: "search"
+  id: 30
+  preview: "30.png"
+  preview_width: 1101
+  preview_height: 721
+  title: "Who to Watch Next: Two-side Interactive Networks for Live Broadcast Recommendation"
+  authors: "Jiarui Jin*, Xianyu Chen*, Yuanbo Chen*, Weinan Zhang, Renting Rui, Zaifan Jiang, Zhewen Su, Yong Yu"
+  venue: "WWW 2022"
+  ccf: "A"
+  url: "https://arxiv.org/abs/2202.04333"
+  org: "live"
+  links: {"Slides":"/publication/files/www22b_oral.pdf","Code":"https://github.com/Jinjiarui/TWINS","Deployment":"https://arxiv.org/pdf/2202.04333.pdf"}
+
+- group: "graphs"
+  id: 31
+  mentored_first_author: true
+  preview: "31.png"
+  preview_width: 1101
+  preview_height: 444
+  title: "Learning Enhanced Representations for Tabular Data via Neighborhood Propagation"
+  authors: "Kounianhua Du, Weinan Zhang, Ruiwen Zhou, Yangkun Wang, Xilong Zhao, Jiarui Jin, Quan Gan, Zheng Zhang, David Wipf"
+  venue: "NeurIPS 2022"
+  ccf: "A"
+  url: "https://arxiv.org/abs/2206.06587"
+  org: "aws"
+  links: {"Code":"https://github.com/KounianhuaDu/PET"}
+
+- group: "graphs"
+  id: 32
+  preview: "32-graphangel-framework.png"
+  preview_width: 1420
+  preview_height: 590
+  title: "Inductive Relation Prediction Using Analogy Subgraph Embeddings"
+  authors: "Jiarui Jin, Yangkun Wang, Kounianhua Du, Weinan Zhang, Quan Gan, Zheng Zhang, Yong Yu, David Wipf"
+  venue: "ICLR 2022"
+  ccf: "A"
+  url: "https://openreview.net/forum?id=PTRo58zPt3P"
+  org: "aws"
+  links: {"Poster":"/publication/files/iclr22a_poster.pdf","Code":"https://github.com/Jinjiarui/GraphANGEL","Slides":"/publication/files/iclr22a_slides.pdf"}
+  highlight: "GraphANGEL predicts a missing relation by comparing its neighborhood with similar patterns in other subgraphs."
+
+- group: "graphs"
+  id: 33
+  mentored_first_author: true
+  preview: "33-decompose-objective.png"
+  preview_width: 1700
+  preview_height: 796
+  title: "Why Propagate Alone? Parallel Use of Labels and Features on Graphs"
+  authors: "Yangkun Wang, Jiarui Jin, Weinan Zhang, Yongyi Yang, Jiuhai Chen, Quan Gan, Yong Yu, Zheng Zhang, Zengfeng Huang, David Wipf"
+  venue: "ICLR 2022"
+  ccf: "A"
+  url: "https://openreview.net/forum?id=VTNjxbFRKly"
+  org: "aws"
+  links: {"Poster":"/publication/files/iclr22b_poster.pdf","Code":"https://github.com/Jinjiarui/LabelTrick","Slides":"/publication/files/iclr22b_slides.pdf"}
+
+- group: "graphs"
+  id: 34
+  preview: "34.png"
+  preview_width: 1101
+  preview_height: 412
+  title: "GraphHINGE: Learning Interaction Models of Structured Neighborhood on Heterogeneous Information Network"
+  authors: "Jiarui Jin, Kounianhua Du, Weinan Zhang, Jiarui Qin, Yuchen Fang, Yong Yu, Zheng Zhang, Alexander J. Smola"
+  venue: "TOIS 2022"
+  ccf: "A"
+  url: "https://arxiv.org/abs/2011.12683"
+  org: "aws"
+  links: {"Code":"https://github.com/Jinjiarui/GraphHINGE"}
+
+- group: "graphs"
+  id: 35
+  mentored_first_author: true
+  preview: "35.png"
+  preview_width: 1100
+  preview_height: 455
+  title: "Bag of Tricks for Node Classification with Graph Neural Networks"
+  authors: "Yangkun Wang, Jiarui Jin, Weinan Zhang, Yong Yu, Zheng Zhang, David Wipf"
+  venue: "DLG-KDD 2021"
+  url: "https://arxiv.org/abs/2103.13355"
+  org: "aws"
+  links: {"Slides":"/publication/files/dlg21_oral.pdf","Spotlight":"/publication/files/dlg21_spotlight.pdf","Code":"https://github.com/Espylapiza/Bag-of-Tricks-for-Node-Classification-with-Graph-Neural-Networks","Award":"/publication/files/dlg_best.pdf"}
+
+- group: "rl"
+  id: 36
+  preview: "36-g2rl-figure1.png"
+  preview_width: 1518
+  preview_height: 774
+  title: "Graph-Enhanced Exploration for Goal-oriented Reinforcement Learning"
+  authors: "Jiarui Jin, Sijin Zhou, Weinan Zhang, Tong He, Yong Yu, Rasool Fakoor"
+  venue: "Preprint 2021"
+  url: "https://openreview.net/forum?id=rlYiXFdSy70"
+  org: "aws"
+
+- group: "search"
+  id: 37
+  preview: "37.png"
+  preview_width: 1101
+  preview_height: 324
+  title: "A Deep Recurrent Survival Model for Unbiased Ranking"
+  authors: "Jiarui Jin, Yuchen Fang, Weinan Zhang, Kan Ren, Guorui Zhou, Jian Xu, Yong Yu, Jun Wang, Xiaoqiang Zhu, Kun Gai"
+  venue: "SIGIR 2020"
+  ccf: "A"
+  url: "https://arxiv.org/abs/2004.14714"
+  org: "alimama"
+  links: {"Slides":"/publication/files/sigir20a_oral.pdf","Code":"https://github.com/Jinjiarui/DRSR"}
+
+- group: "search"
+  id: 38
+  preview: "38.png"
+  preview_width: 1101
+  preview_height: 380
+  title: "User Behavior Retrieval for Click-Through Rate Prediction"
+  authors: "Jiarui Qin, Weinan Zhang, Xin Wu, Jiarui Jin, Yuchen Fang, Yong Yu"
+  venue: "SIGIR 2020"
+  ccf: "A"
+  url: "https://arxiv.org/abs/2005.14171"
+  links: {"Slides":"/publication/files/sigir20b_oral.pdf","Code":"https://github.com/qinjr/UBR4CTR"}
+
+- group: "graphs"
+  id: 39
+  preview: "39.png"
+  preview_width: 1101
+  preview_height: 379
+  title: "An Efficient Neighborhood-based Interaction Model for Recommendation on Heterogeneous Graph"
+  authors: "Jiarui Jin, Jiarui Qin, Yuchen Fang, Kounianhua Du, Weinan Zhang, Yong Yu, Zheng Zhang, Alexander J. Smola"
+  venue: "KDD 2020"
+  ccf: "A"
+  url: "https://arxiv.org/abs/2007.00216"
+  org: "aws"
+  links: {"Slides":"/publication/files/kdd20_oral.pdf","Poster":"/publication/files/kdd20_poster.pdf","Code":"https://github.com/Jinjiarui/GraphHINGE","Award":"https://www.amazon.science/research-awards/program-updates/aws-machine-learning-research-awards-recipients-announced"}
+
+- group: "rl"
+  id: 40
+  preview: "40.png"
+  preview_width: 1101
+  preview_height: 909
+  title: "CoRide: Joint Order Dispatching and Fleet Management for Multi-Scale Ride-Hailing Platforms"
+  authors: "Jiarui Jin, Ming Zhou, Weinan Zhang, Minne Li, Zilong Guo, Zhiwei Qin, Yan Jiao, Xiaocheng Tang, Chenxi Wang, Jun Wang, Guobin Wu, Jieping Ye"
+  venue: "CIKM 2019"
+  ccf: "B"
+  url: "https://arxiv.org/abs/1905.11353"
+  org: "didi"
+  links: {"Slides":"/publication/files/cikm19a_oral.pdf","Poster":"/publication/files/cikm19a_poster.pdf","Code":"https://github.com/Jinjiarui/CoRide","Award":"https://jhc.sjtu.edu.cn/research/areas/artificial-intelligence/news/2019/1019/96.html"}
+  highlight: "CoRide coordinates ride requests and fleet movements across neighborhoods and across the city."
+
+- group: "rl"
+  id: 41
+  preview: "41.png"
+  preview_width: 1101
+  preview_height: 636
+  title: "Multi-Agent Reinforcement Learning for Order Dispatching via Order-Vehicle Distribution Matching"
+  authors: "Ming Zhou, Jiarui Jin, Weinan Zhang, Zhiwei Qin, Chenxi Wang, Yong Yu, Guobin Wu, Jieping Ye"
+  venue: "CIKM 2019"
+  ccf: "B"
+  url: "https://arxiv.org/abs/1910.02591"
+  org: "didi"
+  links: {"Slides":"/publication/files/cikm19b_oral.pdf","Poster":"/publication/files/cikm19b_poster.pdf","Code":"https://github.com/Jinjiarui/CoRide"}
