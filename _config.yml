@@ -2,4 +2,5 @@ title: Jiarui Jin
 description: Jiarui Jin, RedStar Research Engineer at Xiaohongshu. Research on language models, intelligent agents, recommendation, and search.
 url: ""
 baseurl: ""
+timezone: Asia/Shanghai
 exclude: [vendor, Gemfile, Gemfile.lock, README.md]

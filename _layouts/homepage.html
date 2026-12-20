@@ -50,7 +50,7 @@
     {{ content }}
   </div>
 </main>
-<footer class="sticky-bottom mt-5" role="contentinfo"><div class="container">© {{ 'now' | date: '%Y' }} Jiarui Jin. Layout by <a href="https://zkangning.github.io/">Kangning Zhang</a>, based on <a href="https://github.com/alshedivat/al-folio">al-folio</a> and <a href="https://jekyllrb.com/">Jekyll</a>.</div></footer>
+<footer class="sticky-bottom mt-5" role="contentinfo"><div class="container">© {{ site.time | date: '%Y' }} Jiarui Jin Updated <time datetime="{{ site.time | date: '%Y-%m-%d' }}">{{ site.time | date: '%Y-%m-%d' }}</time></div></footer>
 
 {% include search.html %}
 <a class="back-top" href="#about" aria-label="Back to top" hidden>↑</a>
