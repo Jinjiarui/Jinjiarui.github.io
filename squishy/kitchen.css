@@ -54,7 +54,7 @@ button:active { transform:translateY(2px) scale(.97) }
 @media(max-width:620px) {
  body { padding: max(20px,env(safe-area-inset-top)) 12px max(29px,env(safe-area-inset-bottom)); background-size:auto,40px 40px,40px 40px }
  .controls { gap:10px }
- .brand { gap:5px }
+ .brand { gap:5px; font-size:clamp(15px,4.8vw,20px) }
  .round { width:38px }
  .table { margin:clamp(16px,3.8svh,45px) 0 }
  #plate { width:min(84vw,47svh) }

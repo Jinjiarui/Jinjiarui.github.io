@@ -33,11 +33,12 @@ function position() {
   const zoom=Math.min(1+stage*.49,(w-pad*2)/yes.offsetWidth,1+(up+row.top-intro.offsetTop-intro.offsetHeight-7)*2/bh,1+Math.max(0,h-row.bottom-40)*1.4/bh);
   const half=yes.offsetWidth*zoom/2, radius=no.offsetWidth/2;
   const max=halfway-pad-radius;
-  const x=Math.max(-offset,pad+half-halfway);
+  const last=count===replies.length-1;
+  const x=last?0:Math.max(-offset,pad+half-halfway);
   const min=x+half+radius+17;
-  if(min<=max && count<=5 && (count===1 || offset+50*(count-1)<max)){
+  if(min<=max && (last || count===1 || offset+50*(count-1)<max)){
     place(yes,x,0,zoom);
-    place(no,Math.min(max,Math.max(min,offset+50*count)),0);
+    place(no,Math.min(max,Math.max(min+(last?60:0),offset+50*count)),0);
   }else{
     const bottom=h-row.bottom-49;
     const y=Math.min(bottom,Math.max(0,(zoom-1)*bh/2)+bh+23);
@@ -46,6 +47,8 @@ function position() {
     place(yes,0,shift,size);
     place(no,max*[.94,-.92,.41,-.36,.84,-.73][(count-1)%6],y);
   }
+  // The final "yes" is centered, but short screens may shift it upward.
+  if(last) no.style.setProperty('--target-y',yes.style.getPropertyValue('--y'));
 }
 no.onclick=()=>{
   count++;
@@ -53,6 +56,10 @@ no.onclick=()=>{
   no.classList.add('long');
   no.textContent=replies[n];
   frame(n);position();
+  if(count===replies.length-1){
+    no.disabled=true;
+    no.classList.add('retreat');
+  }
 };
 yes.onclick=()=>{
   done=true;
@@ -71,7 +78,7 @@ yes.onclick=()=>{
 again.onclick=()=>{
   clearInterval(loop);count=0;done=false;
   document.body.classList.remove('done');
-  no.classList.remove('long');no.textContent=replies[0];
+  no.classList.remove('long','retreat');no.disabled=false;no.textContent=replies[0];
   question.textContent='啃啃老大，可以不生气了嘛？';
   again.hidden=true;yes.hidden=no.hidden=false;
   frame(0);position();yes.focus({preventScroll:true});
