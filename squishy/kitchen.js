@@ -403,8 +403,10 @@ function change(index,animate=true){
   document.querySelector('h1').textContent=name;
   document.documentElement.style.setProperty('--accent',accent);document.documentElement.style.setProperty('--tint',tint);
   $('texture').textContent=texture;
+  $('texture').dataset.count=(selected+1)+' / '+recipes.length;
   toy.setAttribute('aria-label','揉捏'+name+'，按住空格键或在点心上拖动');
   Array.from(menu.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===selected));
+  if(animate)menu.children[selected].scrollIntoView({block:'nearest',inline:'center',behavior:reduced.matches?'instant':'smooth'});
   base=cache[selected] ||= makeFood(selected,640);
   pixels.clearRect(0,0,N,N);pixels.drawImage(base,0,0,N,N);
   source=pixels.getImageData(0,0,N,N).data;
@@ -431,7 +433,7 @@ window.addEventListener('keydown',e=>{
   if(e.key==='ArrowRight')change(selected+1);
 });
 recipes.forEach(([name],i)=>{
-  const button=document.createElement('button'), mini=makeFood(i,148);
+  const button=document.createElement('button'), mini=makeFood(i,112);
   mini.setAttribute('aria-hidden','true');button.append(mini,name);button.onclick=()=>change(i);menu.append(button);
 });
 change(0,false);
