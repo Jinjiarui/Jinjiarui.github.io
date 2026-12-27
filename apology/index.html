@@ -1,22 +1,32 @@
-<!DOCTYPE html>
+---
+layout: null
+---
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>啃啃老大可以不生气了嘛</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffdee2">
+  <meta name="robots" content="noindex">
+  <title>啃啃老大，可以不生气了嘛？</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 29C-13 12 7-3 16 8C25-3 45 12 16 29Z' fill='%23fc8d96' stroke='%23744844' stroke-width='2'/%3E%3C/svg%3E">
+  <style>{% include_relative tiger-bunny/story.css %}</style>
 </head>
 <body>
-    <div class="container">
-        <img id="mainImage" src="image/1.png"alt=爱心">
-        <h1 id="question">啃啃老大，可以不生气了嘛</h1>
-        <div class="buttons">
-            <button id="yes">可以</button>
-            <button id="no">不要</button>
-        </div>
+  <div class="decor" aria-hidden="true"></div>
+  <button id="swap" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l-4-4M20 15H4l4 4"/></svg><span>换成兔兔</span></button>
+  <main>
+    <div class="intro">
+      <div class="illustration"><div id="mascot" role="img" aria-label="虎虎歪头眨眼"></div></div>
+      <h1 id="question" aria-live="polite">啃啃老大，可以不生气了嘛？</h1>
     </div>
-
-    <script src="script.js"></script>
+    <div class="answers">
+      <button id="yes">可以</button>
+      <button id="no">不要</button>
+      <button id="again" hidden>再来一次</button>
+    </div>
+  </main>
+  <script>{% include_relative tiger-bunny/story.js %}</script>
+  <style>{% include_relative tiger-bunny/sprites.css %}</style>
 </body>
-
 </html>

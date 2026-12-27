@@ -3,13 +3,34 @@ const yes = $('yes'), no = $('no'), again = $('again'), mascot = $('mascot');
 const intro = document.querySelector('.intro'), question = $('question');
 const softMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const replies = ['不要','我知道错啦，宝贝','我知道错啦，宝贝','以后都听你的qaq','以后都听你的qaq','下次不这样了T^T'];
-const poses = ['小虎歪头眨眼','小虎张开双手','小虎举起两颗爱心','小虎递上红包','小虎送飞吻','小虎趴在地上哭','小虎开心地抱着爱心','小虎用力抱紧爱心','小虎开心地跳起来'];
-let count=0, done=false, loop, bunny=false, pose=0;
+const characters = ['虎虎','兔兔','狗狗'];
+const poses = ['歪头眨眼','张开双手','举起两颗爱心','递上红包','送飞吻','趴在地上哭','开心地抱着爱心','用力抱紧爱心','开心地跳起来'];
+const dogPoses = ['送爱心','惊讶','思考','生气','委屈','大哭','开心地拥抱'];
+let count=0, done=false, loop, character=0, pose=0;
+// The original seven files are animated GIFs despite their .png extensions.
+const dogFrames=dogPoses.map((_,i)=>{
+  const img=new Image();
+  img.alt='';
+  img.decoding='async';
+  img.fetchPriority='low';
+  img.src='image/'+(i+1)+'.png';
+  return img;
+});
 function frame(n,animate=true) {
-  mascot.style.backgroundPosition = (n%3)*50+'% '+Math.floor(n/3)*50+'%';
   pose=n;
-  mascot.classList.toggle('low', n===4 || n===5);
-  mascot.setAttribute('aria-label',bunny ? poses[n].replace('小虎','兔兔') : poses[n]);
+  const dog=character===2;
+  mascot.classList.toggle('bunny',character===1);
+  mascot.classList.toggle('dog',dog);
+  mascot.classList.toggle('low', !dog && (n===4 || n===5));
+  if(dog){
+    const i=Math.min(n,dogFrames.length-1);
+    if(mascot.firstChild!==dogFrames[i]) mascot.replaceChildren(dogFrames[i]);
+    mascot.setAttribute('aria-label',characters[character]+dogPoses[i]);
+  }else{
+    if(mascot.firstChild) mascot.replaceChildren();
+    mascot.style.backgroundPosition = (n%3)*50+'% '+Math.floor(n/3)*50+'%';
+    mascot.setAttribute('aria-label',characters[character]+poses[n]);
+  }
   if(animate && !softMotion.matches && mascot.animate) mascot.animate([
     {scale:'.86',rotate:'-6deg'},{scale:'1.045',rotate:'3deg'},{scale:'1',rotate:'0deg'}
   ],{duration:220,easing:'ease-out'});
@@ -69,12 +90,16 @@ yes.onclick=()=>{
   again.hidden=false;
   question.textContent='最爱啃啃辽！！( >᎑< )♡';
   frame(6);
-  if(!softMotion.matches){
+  animateEnding();
+  again.focus({preventScroll:true});
+};
+function animateEnding(){
+  clearInterval(loop);
+  if(character!==2 && !softMotion.matches){
     let i=0;
     loop=setInterval(()=>frame([7,6,8,6][i++%4],false),850);
   }
-  again.focus({preventScroll:true});
-};
+}
 again.onclick=()=>{
   clearInterval(loop);count=0;done=false;
   document.body.classList.remove('done');
@@ -95,8 +120,8 @@ for(const [i,[x,y]] of [[7,14],[18,32],[71,10],[87,24],[93,62],[10,73],[24,89],[
 position();
 
 $('swap').onclick=()=>{
-  bunny=!bunny;
-  mascot.classList.toggle('bunny',bunny);
-  $('swap').querySelector('span').textContent=bunny?'换成小虎':'换成兔兔';
-  frame(pose);
+  character=(character+1)%characters.length;
+  $('swap').querySelector('span').textContent='换成'+characters[(character+1)%characters.length];
+  frame(done?6:pose);
+  if(done) animateEnding();
 };
