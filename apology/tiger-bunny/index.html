@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="zh-CN">
 <head>
@@ -7,10 +10,7 @@
   <meta name="robots" content="noindex">
   <title>啃啃老大，可以不生气了嘛？</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 29C-13 12 7-3 16 8C25-3 45 12 16 29Z' fill='%23fc8d96' stroke='%23744844' stroke-width='2'/%3E%3C/svg%3E">
-  <link rel="preload" href="tiger.png" as="image">
-  <link rel="preload" href="bunny.png" as="image">
-  <link rel="stylesheet" href="story.css?v=4">
-  <script src="story.js?v=3" defer></script>
+  <style>{% include_relative story.css %}</style>
 </head>
 <body>
   <div class="decor" aria-hidden="true"></div>
@@ -26,5 +26,7 @@
       <button id="again" hidden>再来一次</button>
     </div>
   </main>
+  <script>{% include_relative story.js %}</script>
+  <style>{% include_relative sprites.css %}</style>
 </body>
 </html>

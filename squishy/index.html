@@ -1,0 +1,54 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff6df">
+<title>捏捏食堂 · 选一份小点心</title>
+<link rel="icon" href="mochi.svg">
+<style>{% include_relative kitchen.css %}</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="mochi.svg" alt="" width="48" height="48">捏捏食堂</div>
+  <div class="controls">
+    <button id="sound" class="round" aria-label="音效" aria-pressed="true" title="关闭音效">
+      <svg viewBox="0 0 24 24"><path d="M4 8h3l5-4v16l-5-4H4Q3 16 3 15V9Q3 8 4 8Z"/>
+      <path class="on" d="M16 9q3 3 0 6m3-10q6 7 0 14"/><path class="off" d="M16 9l6 6m0-6-6 6"/></svg>
+    </button>
+    <button id="reset" class="round" title="恢复原状" aria-label="恢复原状"><svg viewBox="0 0 24 24"><path d="M3 10A9 9 0 1 1 5.2 18M3 4v6h6"/></svg></button>
+  </div>
+</header>
+<main>
+  <div class="title">
+    <h1 aria-live="polite">抹茶大福</h1>
+    <div class="flavor"><i></i><span id="texture">软糯慢回弹</span><i></i></div>
+  </div>
+  <div class="table">
+    <button class="round arrow" id="prev" aria-label="上一份"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div id="plate">
+      <div class="dish"><div class="ring"></div></div>
+      <div id="shadow"></div>
+      <canvas width="640" height="640" id="toy" role="button" tabindex="0" aria-label="揉捏抹茶大福，按住空格键或在点心上拖动"></canvas>
+      <svg class="shine" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M16 11Q16 18 21 18Q16 19 16 25Q15 19 11 18Q15 17 16 11" />
+        <path d="M9 24Q9 28 12 28Q9 29 9 32Q8 29 6 28Q8 28 9 24"/>
+        <path d="M89 70Q89 76 94 76Q89 77 89 83Q88 77 84 76Q88 75 89 70"/>
+      </svg>
+    </div>
+    <button class="round arrow" id="next" aria-label="下一份"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="modes" role="group" aria-label="选择外皮">
+    <button id="soft" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 15C3 6 11 3 16 6Q22 9 21 16Q20 20 12 20T3 15ZM7 12Q8 9 11 9"/></svg>软捏</button>
+    <button id="crisp" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 15A9 9 0 1 1 21 15Q20 20 12 20T3 15ZM13 4l-3 7 5-1-4 6"/></svg>脆壳</button>
+  </div>
+  <div class="hint"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M5 10a6 6 0 1 1 11-1M9 16V7q1-3 3 0v6-2q2-2 3 1v1q2-3 3 0v1q3-2 3 1v3q0 4-3 6H11Q9 23 4 16q-1-4 2-3l3 3Z"/></svg><span id="help">长按捏一捏，拖动揉一揉</span></div>
+</main>
+<nav id="menu" aria-label="挑选点心"></nav>
+<script>{% include_relative food.js %}</script>
+<script>{% include_relative kitchen.js %}</script>
+</body>
+</html>

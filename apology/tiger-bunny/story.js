@@ -10,9 +10,9 @@ function frame(n,animate=true) {
   pose=n;
   mascot.classList.toggle('low', n===4 || n===5);
   mascot.setAttribute('aria-label',bunny ? poses[n].replace('小虎','兔兔') : poses[n]);
-  if(animate && !softMotion.matches) mascot.animate([
+  if(animate && !softMotion.matches && mascot.animate) mascot.animate([
     {scale:'.86',rotate:'-6deg'},{scale:'1.045',rotate:'3deg'},{scale:'1',rotate:'0deg'}
-  ],{duration:360,easing:'ease-out'});
+  ],{duration:220,easing:'ease-out'});
 }
 function place(el,x,y,zoom=1) {
   el.style.setProperty('--x',x+'px');
@@ -36,11 +36,11 @@ function position() {
   const x=Math.max(-offset,pad+half-halfway);
   const min=x+half+radius+17;
   if(min<=max && count<=5 && (count===1 || offset+50*(count-1)<max)){
-    place(yes,x,0);
+    place(yes,x,0,zoom);
     place(no,Math.min(max,Math.max(min,offset+50*count)),0);
   }else{
     const bottom=h-row.bottom-49;
-    const y=Math.min(bottom,Math.max(0,(zoom-1)*bh/2)+bh+15);
+    const y=Math.min(bottom,Math.max(0,(zoom-1)*bh/2)+bh+23);
     const shift=Math.min(0,y-(zoom*bh+bh)/2-21);
     const size=Math.max(1,Math.min(zoom,1+2*(up+row.top-intro.offsetTop-intro.offsetHeight+shift-7)/bh));
     place(yes,0,shift,size);
