@@ -4,15 +4,75 @@ const N=448, G=57, area=G*G, spacing=N/(G-1);
 const surface=canvasOf(N), pixels=surface.getContext('2d'), frame=pixels.createImageData(N,N);
 const depth=new Float32Array(area), velocity=new Float32Array(area), target=new Float32Array(area);
 const touches=new Map(), cache=[], menu=$('menu');
-let selected=0, base, source, hard=false, sounds=true, audio, last=0, raf=0, particles=[], baked;
+let selected=0, base, source, hard=false, last=0, raf=0, particles=[], baked;
 let spring=0, springSpeed=0;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 
-// Very short synthesized touch, release and brittle fracture sounds.
+// User preference and browser playback permission are separate on mobile.
+const speaker=$('sound'), AudioEngine=window.AudioContext || window.webkitAudioContext;
+let sounds=true, audio, pendingSound;
+function syncSpeaker(){
+  const active=sounds && audio?.state==='running';
+  speaker.setAttribute('aria-pressed',String(active));
+  speaker.title=active?'关闭音效':'开启音效';
+  if(active && pendingSound){
+    const {kind,time}=pendingSound;
+    pendingSound=null;
+    if(performance.now()-time<500) playEffect(kind);
+  }
+}
+function resumeAudio(){
+  if(!sounds || !AudioEngine || document.hidden) return;
+  try {
+    if(!audio || audio.state==='closed'){
+      audio=new AudioEngine();
+      audio.onstatechange=syncSpeaker;
+    }
+    // Safari may report "interrupted" after backgrounding or a phone call.
+    if(audio.state!=='running') audio.resume().then(syncSpeaker,syncSpeaker);
+    syncSpeaker();
+  } catch {
+    syncSpeaker();
+  }
+}
+// Touch activation can arrive after pointerdown. Retry inside the actual
+// user gesture, even if the first resume() promise is still pending.
+for(const event of ['pointerup','touchend','click']){
+  document.addEventListener(event,e=>{
+    if(!speaker.contains(e.target) && audio && audio.state!=='running') resumeAudio();
+  },{capture:true,passive:true});
+}
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)pendingSound=null;
+  else if(audio)resumeAudio();
+});
+// Only an explicit speaker tap opts into media playback on supported phones.
+// Ordinary game touches keep the browser's default audio session.
+function mediaSession(enable){
+  try{
+    if(navigator.audioSession)navigator.audioSession.type=enable?'playback':'auto';
+  }catch{ /* Some embedded browsers expose a read-only session. */ }
+}
+speaker.onclick=()=>{
+  if(sounds && audio?.state==='running'){
+    sounds=false;
+    pendingSound=null;
+    mediaSession(false);
+    syncSpeaker();
+  }else{
+    sounds=true;
+    mediaSession(true);
+    sound('release');
+  }
+};
 function sound(kind) {
-  if(!sounds || !window.AudioContext) return;
-  audio ||= new AudioContext();
-  if(audio.state==='suspended') audio.resume();
+  if(!sounds || document.hidden || !AudioEngine)return;
+  if(audio?.state==='running')return playEffect(kind);
+  // Don't replay a backlog of cracks once permission is granted.
+  pendingSound={kind,time:performance.now()};
+  if(kind!=='crack')resumeAudio();
+}
+function playEffect(kind){
   const t=audio.currentTime, gain=audio.createGain();
   gain.connect(audio.destination);
   if(kind==='crack'){
@@ -21,15 +81,15 @@ function sound(kind) {
     for(let i=0;i<length;i++) samples[i]=(Math.random()*2-1)*Math.exp(-(i%615)/110);
     const src=audio.createBufferSource(),filter=audio.createBiquadFilter();
     src.buffer=noise;filter.type='highpass';filter.frequency.value=1400;
-    src.connect(filter).connect(gain);gain.gain.setValueAtTime(.19,t);
+    src.connect(filter).connect(gain);gain.gain.setValueAtTime(.29,t);
     gain.gain.exponentialRampToValueAtTime(.0001,t+.085);src.start();
   }else{
     const osc=audio.createOscillator(), pop=kind==='release';
-    osc.frequency.setValueAtTime(pop?150:265,t);
-    osc.frequency.exponentialRampToValueAtTime(pop?490:76,t+.095);
-    gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.105,t+.009);
-    gain.gain.exponentialRampToValueAtTime(.0001,t+.134);
-    osc.connect(gain);osc.start(t);osc.stop(t+.15);
+    osc.frequency.setValueAtTime(pop?275:420,t);
+    osc.frequency.exponentialRampToValueAtTime(pop?640:155,t+.105);
+    gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.22,t+.009);
+    gain.gain.exponentialRampToValueAtTime(.0001,t+.19);
+    osc.connect(gain);osc.start(t);osc.stop(t+.2);
   }
 }
 function solid(u,v) {
@@ -285,6 +345,7 @@ function change(index,animate=true){
   pixels.clearRect(0,0,N,N);pixels.drawImage(base,0,0,N,N);
   source=pixels.getImageData(0,0,N,N).data;
   reset();
+  if(animate)sound('press');
   if(animate&&!reduced.matches)toy.animate([{translate:'0 -12px',opacity:.4},{translate:'0 3px',opacity:1,offset:.67},{translate:'0 0'}],{duration:290});
 }
 function setMode(crisp){
@@ -295,10 +356,6 @@ function setMode(crisp){
 }
 $('soft').onclick=()=>setMode(false);
 $('crisp').onclick=()=>setMode(true);
-$('sound').onclick=()=>{
-  sounds=!sounds;$('sound').setAttribute('aria-pressed',sounds);$('sound').title=sounds?'关闭音效':'开启音效';
-  if(sounds)sound('release');
-};
 $('reset').onclick=()=>{
   reset();sound('release');
   if(!reduced.matches)$('reset').querySelector('svg').animate([{rotate:'0deg'},{rotate:'-360deg'}],{duration:360});
