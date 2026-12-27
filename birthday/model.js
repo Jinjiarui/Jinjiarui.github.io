@@ -1,0 +1,222 @@
+// This renderer shares the decoration coordinates and candle state with the SVG view.
+(()=>{
+ if(!window.THREE)return;
+ const T=window.THREE, canvas=$('model'), view=$('view');
+ let renderer;
+ try{renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'})}
+ catch{return}
+ const world=new T.Scene(),root=new T.Group(),camera=new T.OrthographicCamera(-220,220,175,-175,1,1800);
+ camera.position.set(0,497,905);camera.lookAt(0,84,0);camera.updateMatrixWorld();
+ renderer.setSize(880,700,false);
+ const ambient=new T.HemisphereLight(0xfff5ed,0xffcfcd,1.85);
+ world.add(root,ambient);
+ const key=new T.DirectionalLight(0xfff2de,2.05);
+ key.position.set(-300,600,370);world.add(key);
+ const rim=new T.DirectionalLight(0xffebee,1.2);rim.position.set(270,180,-340);world.add(rim);
+ const matte=new T.MeshStandardMaterial({roughness:.69}),flat=new T.MeshBasicMaterial();
+ const sphere=new T.SphereGeometry(1,20,14),peg=new T.CylinderGeometry(1,1,1,72);
+ const ring=new T.TorusGeometry(178,2.1,10,96);
+ function swirl(){
+   const g=new T.SphereGeometry(1,32,18),p=g.attributes.position;
+   for(let i=0;i<p.count;i++){
+     const t=(p.getY(i)+1)/2,phase=Math.atan2(p.getZ(i),p.getX(i));
+     const k=(1.24-.76*t)*(1+.19*Math.cos(6*phase-6*t));
+     p.setXYZ(i,p.getX(i)*k+t**6*.33,p.getY(i)+.38*t**6,p.getZ(i)*k);
+   }
+   g.computeVertexNormals();return g;
+ }
+ const cream=swirl();
+ const starPath=new T.Shape();
+ for(let j=0;j<10;j++){
+   const a=j*Math.PI/5,r=j%2?8:15;
+   starPath[j?'lineTo':'moveTo'](r*Math.sin(a),r*Math.cos(a));
+ }
+ starPath.closePath();
+ const star=new T.ExtrudeGeometry(starPath,{depth:4,bevelSize:2,bevelThickness:2,bevelSegments:3});
+ star.center();
+ const berry=new T.SphereGeometry(1,24,18);
+ const bp=berry.attributes.position;
+ for(let j=0;j<bp.count;j++){
+   const k=.9-.29*bp.getY(j);bp.setXYZ(j,bp.getX(j)*k,bp.getY(j),bp.getZ(j)*k);
+ }
+ berry.computeVertexNormals();
+ const icing=new T.SphereGeometry(1,128,26);
+ const positions=icing.attributes.position;
+ for(let j=0;j<positions.count;j++){
+   const x=positions.getX(j),y=positions.getY(j),z=positions.getZ(j);
+   const angle=Math.atan2(z,x),drop=1+Math.cos(angle*18);
+   const radius=163*Math.sqrt(Math.max(0,1-y*y))**.24;
+   positions.setXYZ(j,Math.cos(angle)*radius,111+14*y-(y<0?(10+6*Math.sin(7*angle))*drop*Math.sin(-y*Math.PI):0),Math.sin(angle)*radius);
+ }
+ icing.computeVertexNormals();
+ const batch=new Map(),helper=new T.Object3D();
+ let tag=null;
+ function put(geo,c,x,y,z,w,h,d,rx=0,ry=0,rz=0){
+   if(!batch.has(geo))batch.set(geo,[]);
+   helper.position.set(x,y,z);helper.scale.set(w,h,d);helper.rotation.set(rx,ry,rz);helper.updateMatrix();
+   batch.get(geo).push([helper.matrix.clone(),new T.Color(c),tag]);
+ }
+ const ball=(...args)=>put(sphere,...args);
+ function cakeBody(){
+   const [,top,base,sauce,crumb]=flavors[flavor];
+   put(peg,0xf3bba5,0,-9,0,194,10,194);
+   put(peg,0xfff6e4,0,-3,0,199,9,199);
+   put(ring,0xf9c980,0,2,0,1.06,1.06,1.06,Math.PI/2);
+   put(peg,crumb,0,56,0,156,108,156);
+   put(peg,top,0,57,0,157,24,157);
+   put(peg,base,0,105,0,159,22,159);
+   put(icing,base,0,0,0,1,1,1);
+   put(peg,top,0,124,0,147,3,147);
+   for(let j=0;j<32;j++){
+     const a=j*Math.PI/16,x=Math.cos(a),z=Math.sin(a);
+     ball(sauce,x*155,57,z*155,8,8,8);
+     put(cream,0xfff2da,x*158,12,z*158,15,12,15,0,-a);
+     if(j%2===1)put(cream,0xfff8e7,x*140,135,z*140,17,16,17,0,-a);
+   }
+   stickers.forEach(({x,y,i,a},j)=>{
+     tag={fruit:j};
+     const u=(x-220)*.94,v=(y-132)*2.32;
+     if(i===0){
+       put(berry,0xf4414b,u,144,v,19,22,19,.17,0,a*.006);
+       for(let k=0;k<5;k++){
+         const b=k*1.2566;
+         ball(0x69a64d,u+Math.cos(b)*7,163,v+Math.sin(b)*7,9,2.6,4,0,-b);
+       }
+       for(let k=0;k<15;k++){
+         const b=k*2.4,t=(k%3-1)*.47,r=19*(.9-.29*t)*Math.sqrt(1-t*t);
+         const dx=r*Math.cos(b),dy=t*22,dz=r*Math.sin(b),alpha=a*.006;
+         const xx=dx*Math.cos(alpha)-dy*Math.sin(alpha),yy=dy*Math.cos(alpha)+dx*Math.sin(alpha);
+         ball(0xffdf8b,u+xx,144+yy*.986-dz*.169,v+dz*.986+yy*.169,1.25,1.8,1.25);
+       }
+     }else if(i===1){
+       ball(0x5e65aa,u,140,v,16,15,16);ball(0x343964,u,154,v,6,2,6);
+     }else put(star,0xffc133,u,137,v,1,1,1,-1.08,0,a*.017);
+   });
+   tag=null;
+ }
+ let flames=[];
+ const fire=new T.SphereGeometry(1,16,12);
+ const fp=fire.attributes.position;
+ for(let i=0;i<fp.count;i++){
+   const scale=1-.48*fp.getY(i);
+   fp.setXYZ(i,fp.getX(i)*scale,fp.getY(i),fp.getZ(i)*scale);
+ }
+ const halo=document.createElement('canvas');halo.width=halo.height=96;
+ const brush=halo.getContext('2d'),fade=brush.createRadialGradient(48,48,0,48,48,48);
+ fade.addColorStop(0,'#fff3b0');fade.addColorStop(.23,'#ffbf5190');fade.addColorStop(1,'#ff8a1b00');
+ brush.fillStyle=fade;brush.fillRect(0,0,96,96);
+ const haloMat=new T.SpriteMaterial({map:new T.CanvasTexture(halo),transparent:true,blending:T.AdditiveBlending,depthWrite:false});
+ function candles(){
+   if(mode==='options')return;
+   for(let j=0;j<3;j++){
+     const x=(j-1)*56,z=j===1?-15:16,h=j===1?78:62,y=125+h;
+     tag={wick:j};
+     put(peg,[0xfb6378,0xfcae29,0x6aa0ed][j],x,125+h/2,z,7,h,7);
+     for(let k=9;k<h-3;k+=14)put(peg,0xfff5e6,x,125+k,z,7.25,5,7.25,0,0,-.35);
+     put(peg,0x633822,x,y+4,z,1.3,10,1.3);
+     if(lit[j]){
+       const light=new T.PointLight(0xffaf54,4800,135);
+       light.position.set(x,y+20,z);root.add(light);
+       const glow=new T.Sprite(haloMat);
+       glow.position.set(x,y+21,z+9);glow.scale.set(83,83,1);root.add(glow);
+       light.userData.slot=j;flames.push(light);
+       put(fire,0xff8c19,x,y+19,z,8,15,8);
+       put(fire,0xfff88c,x,y+17,z+4,6,10,6);
+     }
+     tag=null;
+   }
+ }
+ let spin=0,raf=0,last=0,active=true;
+ giftTarget=(x,y)=>{
+   spin=0;
+   const p=root.localToWorld(new T.Vector3((x-220)*.94,141,(y-132)*2.32)).project(camera);
+   return [(1+p.x)/2,(1-p.y)/2];
+ };
+ const cast=new T.Raycaster();
+ function render(now){
+   raf=0;
+   if(!active||$('bakery').hidden||document.hidden)return;
+   const dt=Math.min(.05,(now-last)/1000);last=now;
+   root.rotation.y+=spin*dt;spin*=Math.exp(-5*dt);
+   for(let j=0;j<flames.length;j++)flames[j].intensity=5300+1400*Math.sin(now*.01+j);
+   renderer.render(world,camera);
+   if(Math.abs(spin)>.01 || flames.length&&!matchMedia('(prefers-reduced-motion: reduce)').matches)wake();
+ }
+ function wake(){if(!raf)raf=requestAnimationFrame(render)}
+ function rebuild(){
+   if(!active)return;
+   ambient.intensity=mode==='wish'?1.02:1.85;
+   key.intensity=mode==='wish'? .82 : 2.05;
+   for(const obj of root.children)if(obj.isInstancedMesh)obj.dispose();
+   root.clear();batch.clear();flames=[];
+   cakeBody();candles();
+   for(const [geometry,instances] of batch){
+     const mesh=new T.InstancedMesh(geometry,geometry===fire?flat:matte,instances.length);
+     mesh.userData.targets=[];
+     instances.forEach(([m,c,id],k)=>{mesh.setMatrixAt(k,m);mesh.setColorAt(k,c);mesh.userData.targets.push(id)});
+     root.add(mesh);
+   }
+   wake();
+ }
+ function hit(e){
+   const rect=canvas.getBoundingClientRect();
+   cast.setFromCamera({x:(e.clientX-rect.left)*2/rect.width-1,y:1-(e.clientY-rect.top)*2/rect.height},camera);
+   const first=cast.intersectObjects(root.children.filter(m=>m.isInstancedMesh),false)[0];
+   const item=first?.object.userData.targets[first.instanceId];
+   if(mode==='wish'){
+     if(item?.wick!==undefined)blowOne(item.wick);
+     else{
+       for(const l of flames){
+         const p=l.getWorldPosition(new T.Vector3()).project(camera);
+         if(Math.hypot((p.x+1)*rect.width/2+rect.left-e.clientX,(1-p.y)*rect.height/2+rect.top-e.clientY)<22){
+           blowOne(l.userData.slot);break;
+         }
+       }
+     }
+   }else if(mode==='options'){
+     if(item?.fruit!==undefined){remember();stickers.splice(item.fruit,1);draw();return}
+     const p=cast.ray.intersectPlane(new T.Plane(new T.Vector3(0,1,0),-125),new T.Vector3());
+     if(p && Math.hypot(p.x,p.z)<154){
+       root.worldToLocal(p);add(p.x/.94+220,p.z/2.32+132);
+     }
+   }
+ }
+ let drag=null;
+ canvas.onpointerdown=e=>{
+   if(drag)return;
+   canvas.setPointerCapture(e.pointerId);spin=0;
+   drag={id:e.pointerId,x:e.clientX,y:e.clientY,rotation:root.rotation.y,lastX:e.clientX,last:e.timeStamp,moved:false};
+ };
+ canvas.onpointermove=e=>{
+   if(!drag||drag.id!==e.pointerId)return;
+   const dx=e.clientX-drag.x;
+   if(Math.hypot(dx,e.clientY-drag.y)>5)drag.moved=true;
+   if(!drag.moved)return;
+   const speed=5/canvas.clientWidth;
+   root.rotation.y=drag.rotation+dx*speed;
+   drag.velocity=(e.clientX-drag.lastX)*speed*1000/Math.max(10,e.timeStamp-drag.last);
+   drag.lastX=e.clientX;drag.last=e.timeStamp;wake();
+ };
+ canvas.onpointerup=e=>{
+   if(!drag||drag.id!==e.pointerId)return;
+   if(!drag.moved)hit(e);
+   else if(e.timeStamp-drag.last<90)spin=Math.min(4,Math.max(-4,drag.velocity));
+   drag=null;wake();
+ };
+ canvas.onpointercancel=canvas.onlostpointercapture=()=>drag=null;
+ canvas.onkeydown=e=>{
+   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();root.rotation.y+=e.key==='ArrowLeft'?-.4:.4;wake()}
+   if(e.key==='Enter'){if(mode==='options')add(220,132);else if(mode==='wish')blowOne(lit.indexOf(true))}
+ };
+ function toggle(on){
+   active=on;canvas.hidden=!on;$('cake').style.visibility=on?'hidden':'visible';
+   view.textContent=on?'切换 2D':'切换 3D';
+   if(mode==='options')$('hint').textContent=on?'左右滑动旋转蛋糕，轻点添加或取下装饰':'选好装饰，点蛋糕放上去，再点一下就能取下';
+   rebuild();
+ }
+ view.onclick=()=>toggle(!active);
+ canvas.onwebglcontextlost=()=>{toggle(false);view.hidden=true};
+ document.addEventListener('visibilitychange',wake);
+ try{toggle(true);view.hidden=false;render3D=rebuild}
+ catch{toggle(false);view.hidden=true}
+})();

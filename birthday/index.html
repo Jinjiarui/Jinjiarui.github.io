@@ -1,0 +1,91 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fff5df">
+<title>啃啃宝贝，生日快乐！</title>
+<style>{% include_relative friends.css %}
+{% include_relative party.css %}</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<div class="tablecloth" aria-hidden="true"></div>
+<div id="flags" aria-hidden="true"></div>
+<main>
+<nav aria-label="生日活动">
+  <button id="bakeTab" aria-pressed="true"><span>01</span>做蛋糕</button>
+  <i></i>
+  <button id="playTab" aria-pressed="false"><span>02</span>接爱心</button>
+</nav>
+<section id="bakery">
+  <h1 id="greeting">啃啃宝贝，<em>生日快乐！</em></h1>
+  <p id="hint">选个口味，点一下蛋糕放上喜欢的装饰</p>
+  <div class="scene">
+    <button id="tiger" class="friend tiger" aria-label="请虎虎帮忙"></button>
+    <button id="bunny" class="friend bunny" aria-label="请兔兔帮忙"></button>
+    <svg id="cake" viewBox="0 0 440 350" role="group" aria-label="生日蛋糕"></svg>
+    <canvas id="model" hidden aria-label="生日蛋糕，按左右方向键旋转，回车添加装饰" tabindex="0"></canvas>
+  </div>
+  <div id="tools"><button id="view" hidden>切换 2D</button><span id="tip" aria-live="polite"></span></div>
+  <div class="tray" id="options">
+    <div class="row" id="flavors"><b>口味</b></div>
+    <div class="row" id="toppings"><b>装饰</b></div>
+    <div class="actions">
+      <button id="undo" class="small" aria-label="撤销装饰" title="撤销装饰"><svg viewBox="0 0 24 24"><path d="M4 10L10 4M4 10l6 6M4 10h10a5 5 0 0 1 0 10h-3"/></svg></button>
+      <button class="primary" id="light">点亮蜡烛 <span>→</span></button>
+      <button id="clear" class="small" aria-label="清空装饰" title="清空装饰"><svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg></button>
+    </div>
+  </div>
+  <div class="tray center" id="wish" hidden>
+    <button id="blow" class="primary">长按吹蜡烛</button>
+    <button id="mic" class="plain">对着手机吹气</button>
+    <div id="micStatus" role="status"></div>
+    <button id="edit" class="sub">再装饰一下</button>
+  </div>
+  <div class="tray center" id="celebrate" hidden>
+    <strong>愿你许下的心愿，都慢慢实现。</strong>
+    <button class="primary" id="continue">去接爱心，赢红包 <span>→</span></button>
+    <button id="relight" class="sub">再许一次愿</button>
+  </div>
+</section>
+<section id="game" hidden>
+  <h1>接住<em>我的心！</em></h1>
+  <p id="rules"></p>
+  <div class="arena">
+    <div class="score"><span id="time"></span><b id="hearts"></b><span id="cash"></span></div>
+    <div id="field" tabindex="0" role="group" aria-label="左右拖动或用方向键接爱心">
+      <div id="drops"></div>
+      <div id="catcher"><div class="friend bunny" role="img" aria-label="兔兔"></div><div class="basket">♥</div></div>
+      <div id="start">
+        <h2>啃啃的生日红包</h2>
+        <div id="players" role="group" aria-label="选择接爱心的角色">
+          <button data-player="tiger" aria-pressed="false"><span class="friend tiger"></span>虎虎</button>
+          <button data-player="bunny" aria-pressed="true"><span class="friend bunny"></span>兔兔</button>
+          <button data-player="dog" aria-pressed="false"><span class="friend dog"></span>狗狗</button>
+        </div>
+        <p id="guide"></p>
+        <button id="go" class="primary">开始接爱心</button>
+      </div>
+      <button id="resume" class="primary" hidden>继续接爱心</button>
+      <div id="result" hidden>
+        <p id="summary"></p>
+        <button id="packet" aria-label="拆开生日红包"><span>开</span></button>
+        <div id="reward" hidden><h2>啃啃宝贝，生日快乐！</h2><strong id="total"></strong><p>凭这一页，找我领生日红包吧 ♡</p></div>
+        <button id="retry" class="plain" hidden>再玩一次</button>
+      </div>
+    </div>
+  </div>
+  <button id="pause" class="plain" hidden>暂停</button>
+</section>
+</main>
+<div id="confetti" aria-hidden="true"></div>
+<script>{% include_relative party.js %}</script>
+<script defer src="engine/three.min.js"></script>
+<script defer src="model.js"></script>
+</body>
+</html>
