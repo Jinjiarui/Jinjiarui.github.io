@@ -1,114 +1,95 @@
-const byId = id => document.getElementById(id);
-const motion = matchMedia('(prefers-reduced-motion: reduce)');
-const messages = [
-  ['啃啃老大，', '可以不生气了嘛？'],
-  ['呜，', '小虎知道错啦！'],
-  ['耳朵竖好啦，', '我认真听你说。'],
-  ['送你一颗心，', '再加一个抱抱？'],
-  ['对不起，', '让你不开心了。'],
-  ['不着急，', '小虎陪着你。']
-];
-let step = 0;
-
-function drawMeadow() {
-  const meadow = byId('meadow');
-  const scale = Math.min(1, innerWidth / 850 + .22);
-  const spots = [
-    ['patch',9,42,1.2], ['patch',76,63,.8], ['patch',26,79,1], ['patch',94,31,.9],
-    ['grass',6,29,.9], ['grass',15,77,1], ['grass',33,91,.8], ['grass',66,84,1],
-    ['grass',97,58,1.2], ['grass',82,23,.7], ['grass',54,34,.7], ['grass',24,26,.75],
-    ['daisy',9,67,1.15], ['daisy',20,88,.76], ['daisy',89,45,.85], ['daisy',82,81,1.25],
-    ['tulip',4,88,1.4], ['tulip',13,41,.78], ['tulip',91,79,1.2], ['tulip',74,90,.62]
-  ];
-  meadow.replaceChildren();
-  for (const [type,x,y,size] of spots) {
-    if (innerWidth < 700 && y < 72 && x > 7 && x < 93) continue;
-    const anchor = document.createElementNS('http://www.w3.org/2000/svg','svg');
-    anchor.setAttribute('x', x + '%');
-    anchor.setAttribute('y', y + '%');
-    anchor.setAttribute('overflow','visible');
-    const use = document.createElementNS(anchor.namespaceURI,'use');
-    use.setAttribute('href','#' + type);
-    use.setAttribute('transform','rotate(' + (x % 2 ? 10 : -9) + ') scale(' + scale * size + ')');
-    use.setAttribute('color', x % 2 ? '#f68f9b' : '#fba184');
-    anchor.append(use);
-    meadow.append(anchor);
+const $ = id => document.getElementById(id);
+const yes = $('yes'), no = $('no'), again = $('again'), mascot = $('mascot');
+const intro = document.querySelector('.intro'), question = $('question');
+const softMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const replies = ['不要','我知道错啦，宝贝','我知道错啦，宝贝','以后都听你的qaq','以后都听你的qaq','下次不这样了T^T'];
+const poses = ['小虎歪头眨眼','小虎张开双手','小虎举起两颗爱心','小虎递上红包','小虎送飞吻','小虎趴在地上哭','小虎开心地抱着爱心','小虎用力抱紧爱心','小虎开心地跳起来'];
+let count=0, done=false, loop, bunny=false, pose=0;
+function frame(n,animate=true) {
+  mascot.style.backgroundPosition = (n%3)*50+'% '+Math.floor(n/3)*50+'%';
+  pose=n;
+  mascot.classList.toggle('low', n===4 || n===5);
+  mascot.setAttribute('aria-label',bunny ? poses[n].replace('小虎','兔兔') : poses[n]);
+  if(animate && !softMotion.matches) mascot.animate([
+    {scale:'.86',rotate:'-6deg'},{scale:'1.045',rotate:'3deg'},{scale:'1',rotate:'0deg'}
+  ],{duration:360,easing:'ease-out'});
+}
+function place(el,x,y,zoom=1) {
+  el.style.setProperty('--x',x+'px');
+  el.style.setProperty('--y',y+'px');
+  el.style.setProperty('--zoom',zoom);
+}
+// Keep the original sideways escape and growing "yes", wrapping onto a new row on small screens.
+function position() {
+  if(done) return;
+  const w=document.documentElement.clientWidth, h=window.innerHeight;
+  const row=yes.parentElement.getBoundingClientRect(), halfway=w/2, pad=18;
+  const offset=yes.offsetWidth/2+Math.min(19,w*.037);
+  const stage=Math.min(count,5);
+  const up=Math.max(0,Math.min(stage*25,intro.offsetTop-12,h*.143));
+  intro.style.setProperty('--up',-up+'px');
+  if(!count){place(yes,-offset,0);place(no,offset,0);return}
+  const bh=yes.offsetHeight;
+  const zoom=Math.min(1+stage*.49,(w-pad*2)/yes.offsetWidth,1+(up+row.top-intro.offsetTop-intro.offsetHeight-7)*2/bh,1+Math.max(0,h-row.bottom-40)*1.4/bh);
+  const half=yes.offsetWidth*zoom/2, radius=no.offsetWidth/2;
+  const max=halfway-pad-radius;
+  const x=Math.max(-offset,pad+half-halfway);
+  const min=x+half+radius+17;
+  if(min<=max && count<=5 && (count===1 || offset+50*(count-1)<max)){
+    place(yes,x,0);
+    place(no,Math.min(max,Math.max(min,offset+50*count)),0);
+  }else{
+    const bottom=h-row.bottom-49;
+    const y=Math.min(bottom,Math.max(0,(zoom-1)*bh/2)+bh+15);
+    const shift=Math.min(0,y-(zoom*bh+bh)/2-21);
+    const size=Math.max(1,Math.min(zoom,1+2*(up+row.top-intro.offsetTop-intro.offsetHeight+shift-7)/bh));
+    place(yes,0,shift,size);
+    place(no,max*[.94,-.92,.41,-.36,.84,-.73][(count-1)%6],y);
   }
 }
-drawMeadow();
-window.addEventListener('resize', drawMeadow);
-
-function bounce(el, height, rotation) {
-  if (motion.matches || !el.animate) return;
-  el.animate([
-    {translate:'0 0', rotate:'0deg'},
-    {translate:'0 3px', rotate:'0deg', offset:.15},
-    {translate:'0 -' + height + 'px', rotate: rotation + 'deg', offset:.48},
-    {translate:'0 0', rotate:'0deg'}
-  ], {duration:530, easing:'ease-in-out'});
-}
-
-function celebrate() {
-  if (motion.matches) return;
-  const shower = byId('confetti');
-  shower.replaceChildren();
-  const colors = ['#ff808e','#ffabb5','#fffdf2','#ffa15f'];
-  for (let i=0; i<37; i++) {
-    const dot = document.createElement('i');
-    dot.textContent = i % 4 ? '♥' : '✦';
-    dot.style.setProperty('--x',Math.random()*100 + '%');
-    dot.style.setProperty('--size',12+Math.random()*24 + 'px');
-    dot.style.setProperty('--color',colors[i%4]);
-    dot.style.setProperty('--wind',Math.random()*150-75 + 'px');
-    dot.style.setProperty('--spin',Math.random()*270-135 + 'deg');
-    dot.style.setProperty('--speed',2.5+Math.random()*2.7 + 's');
-    dot.style.setProperty('--delay',Math.random()*1.7 + 's');
-    dot.addEventListener('animationend', () => dot.remove(), {once:true});
-    shower.append(dot);
+no.onclick=()=>{
+  count++;
+  const n=Math.min(count,5);
+  no.classList.add('long');
+  no.textContent=replies[n];
+  frame(n);position();
+};
+yes.onclick=()=>{
+  done=true;
+  document.body.classList.add('done');
+  intro.style.setProperty('--up','0px');
+  yes.hidden=no.hidden=true;
+  again.hidden=false;
+  question.textContent='最爱啃啃辽！！( >᎑< )♡';
+  frame(6);
+  if(!softMotion.matches){
+    let i=0;
+    loop=setInterval(()=>frame([7,6,8,6][i++%4],false),850);
   }
+  again.focus({preventScroll:true});
+};
+again.onclick=()=>{
+  clearInterval(loop);count=0;done=false;
+  document.body.classList.remove('done');
+  no.classList.remove('long');no.textContent=replies[0];
+  question.textContent='啃啃老大，可以不生气了嘛？';
+  again.hidden=true;yes.hidden=no.hidden=false;
+  frame(0);position();yes.focus({preventScroll:true});
+};
+mascot.onclick=()=>frame(done?8:Math.min(count,5));
+window.addEventListener('resize',position);
+const decor=document.querySelector('.decor');
+for(const [i,[x,y]] of [[7,14],[18,32],[71,10],[87,24],[93,62],[10,73],[24,89],[81,83],[54,91],[30,14],[7,48],[94,42],[76,56],[22,59],[44,6],[67,77]].entries()){
+  const item=document.createElement('i');
+  item.className=i%3===0?'star':'heart';item.textContent=i%3===0?'✦':'♥';
+  item.style.cssText='left:'+x+'%;top:'+y+'%;font-size:'+(16+i%5*5)+'px;animation-delay:-'+i*.71+'s';
+  decor.append(item);
 }
+position();
 
-function showMessage(lines) {
-  byId('message').replaceChildren(...lines.map(text => {
-    const line = document.createElement('span');
-    line.textContent = text;
-    return line;
-  }));
-  bounce(byId('message'), 5, -1);
-}
-
-const tiger = document.querySelector('.tiger');
-const bunny = document.querySelector('.bunny');
-const scene = document.querySelector('.scene');
-tiger.addEventListener('click', () => bounce(tiger,15,-5));
-bunny.addEventListener('click', () => bounce(bunny,18,5));
-byId('no').addEventListener('click', () => {
-  step = step % (messages.length - 1) + 1;
-  document.body.dataset.step = step;
-  document.body.style.setProperty('--grow', step * 8 + 'px');
-  showMessage(messages[step]);
-  bounce(tiger, step === 1 ? 23 : 11, -4);
-  bounce(bunny, 7, 3);
-});
-byId('yes').addEventListener('click', () => {
-  document.body.dataset.step = 'done';
-  showMessage(['最爱啃啃辽！', '抱抱～']);
-  scene.setAttribute('aria-label','小虎和小兔靠在一起，开心地捧着爱心');
-  byId('no').hidden = byId('yes').hidden = true;
-  byId('again').hidden = false;
-  byId('again').focus({preventScroll:true});
-  bounce(tiger,15,-3);
-  bounce(bunny,15,3);
-  celebrate();
-});
-byId('again').addEventListener('click', () => {
-  step = 0;
-  document.body.dataset.step = step;
-  document.body.style.removeProperty('--grow');
-  showMessage(messages[step]);
-  scene.setAttribute('aria-label','小虎捧着一颗爱心，等小兔的回答');
-  byId('confetti').replaceChildren();
-  byId('again').hidden = true;
-  byId('no').hidden = byId('yes').hidden = false;
-  byId('yes').focus({preventScroll:true});
-});
+$('swap').onclick=()=>{
+  bunny=!bunny;
+  mascot.classList.toggle('bunny',bunny);
+  $('swap').querySelector('span').textContent=bunny?'换成小虎':'换成兔兔';
+  frame(pose);
+};
