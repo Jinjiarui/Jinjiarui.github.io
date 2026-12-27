@@ -15,12 +15,16 @@ layout: null
 <body>
 <div class="sky" aria-hidden="true"></div>
 <div class="tablecloth" aria-hidden="true"></div>
+<div id="bokeh" aria-hidden="true"></div>
+<canvas id="fireworks" aria-hidden="true"></canvas>
 <div id="flags" aria-hidden="true"></div>
 <main>
 <nav aria-label="生日活动">
   <button id="bakeTab" aria-pressed="true"><span>01</span>做蛋糕</button>
   <i></i>
   <button id="playTab" aria-pressed="false"><span>02</span>接爱心</button>
+  <i></i>
+  <button id="mergeTab" aria-pressed="false"><span>03</span>合甜点</button>
 </nav>
 <section id="bakery">
   <h1 id="greeting">啃啃宝贝，<em>生日快乐！</em></h1>
@@ -34,7 +38,12 @@ layout: null
   <div id="tools"><button id="view" hidden>切换 2D</button><span id="tip" aria-live="polite"></span></div>
   <div class="tray" id="options">
     <div class="row" id="flavors"><b>口味</b></div>
+    <div class="row" id="fruitRow"><b>水果</b></div>
     <div class="row" id="toppings"><b>装饰</b></div>
+    <div class="row candles"><label for="digits">蜡烛</label>
+      <button id="love" aria-pressed="true">♥ 爱心</button>
+      <input id="digits" aria-label="数字蜡烛" maxlength="4" inputmode="numeric" autocomplete="off" placeholder="输入数字">
+    </div>
     <div class="actions">
       <button id="undo" class="small" aria-label="撤销装饰" title="撤销装饰"><svg viewBox="0 0 24 24"><path d="M4 10L10 4M4 10l6 6M4 10h10a5 5 0 0 1 0 10h-3"/></svg></button>
       <button class="primary" id="light">点亮蜡烛 <span>→</span></button>
@@ -42,6 +51,7 @@ layout: null
     </div>
   </div>
   <div class="tray center" id="wish" hidden>
+    <div class="breath" aria-hidden="true"><i></i></div>
     <button id="blow" class="primary">长按吹蜡烛</button>
     <button id="mic" class="plain">对着手机吹气</button>
     <div id="micStatus" role="status"></div>
@@ -49,7 +59,7 @@ layout: null
   </div>
   <div class="tray center" id="celebrate" hidden>
     <strong>愿你许下的心愿，都慢慢实现。</strong>
-    <button class="primary" id="continue">去接爱心，赢红包 <span>→</span></button>
+    <div class="choices"><button class="primary" id="continue">接爱心</button><button class="primary" id="goMerge">合甜点</button></div>
     <button id="relight" class="sub">再许一次愿</button>
   </div>
 </section>
@@ -75,17 +85,48 @@ layout: null
       <div id="result" hidden>
         <p id="summary"></p>
         <button id="packet" aria-label="拆开生日红包"><span>开</span></button>
-        <div id="reward" hidden><h2>啃啃宝贝，生日快乐！</h2><strong id="total"></strong><p>凭这一页，找我领生日红包吧 ♡</p></div>
+        <div id="reward" hidden><h2>啃啃宝贝，生日快乐！</h2><strong id="total"></strong><p>这是两款游戏的红包合计 ♡</p></div>
         <button id="retry" class="plain" hidden>再玩一次</button>
       </div>
     </div>
   </div>
   <button id="pause" class="plain" hidden>暂停</button>
 </section>
+<section id="merge" hidden>
+  <h1>甜点<em>合合乐</em></h1>
+  <p>滑动合并相同数字，每次合并都加钱</p>
+  <div class="boxGame">
+    <div class="score"><span id="left"></span><span id="combo" aria-live="polite"></span><b id="jar"></b></div>
+    <div id="board" tabindex="0" role="group" aria-label="滑动或按方向键移动甜点"></div>
+    <div id="mergeDone" hidden>
+      <h2 id="mergeTitle"></h2>
+      <p id="payInfo"></p>
+      <strong id="earned"></strong>
+      <button id="newBatch" class="primary">再来一盘</button>
+    </div>
+  </div>
+  <div id="batchActions">
+    <button id="payTable" class="plain">合并奖励</button>
+    <button id="arrange" class="plain" hidden>整理托盘</button>
+    <button id="bank" class="primary">结算本局</button>
+  </div>
+  <dialog id="recipe">
+    <h2>甜点红包</h2>
+    <p id="recipeText"></p>
+    <div id="fees"></div>
+    <button class="primary" id="closeHelp">开始合甜点</button>
+  </dialog>
+</section>
+<aside id="wallet" hidden>
+  <div>生日红包 <strong id="balance" aria-live="polite"></strong><span id="breakdown"></span></div>
+  <small>每款取已结算的最高分，合计最高 ¥2,048</small>
+</aside>
 </main>
 <div id="confetti" aria-hidden="true"></div>
+<script>{% include_relative candle.js %}</script>
 <script>{% include_relative party.js %}</script>
+<script>{% include_relative merge.js %}</script>
 <script defer src="engine/three.min.js"></script>
-<script defer src="model.js"></script>
+<script defer src="model.js?v=3"></script>
 </body>
 </html>

@@ -62,10 +62,17 @@
    put(peg,0xf3bba5,0,-9,0,194,10,194);
    put(peg,0xfff6e4,0,-3,0,199,9,199);
    put(ring,0xf9c980,0,2,0,1.06,1.06,1.06,Math.PI/2);
-   put(peg,crumb,0,56,0,156,108,156);
+   put(peg,flavor===0?0xf89ba5:crumb,0,56,0,156,108,156);
+   // Sugar pearls at the base and tiny, stable sprinkles across the frosting.
+   for(let k=0;k<96;k++){
+     const a=k*2.4,r=133*Math.sqrt((k+.5)/96);
+     const tint=[0xff6b70,0xf8b732,0xb086ee,0x77c199,0xffffff][k%5];
+     ball(tint,r*Math.cos(a),125.6,r*Math.sin(a),3.7,1.15,1.26,0,a*7.2);
+     ball(0xffebcf,Math.cos(a)*156,29,Math.sin(a)*156,3,3,3);
+   }
    put(peg,top,0,57,0,157,24,157);
    put(peg,base,0,105,0,159,22,159);
-   put(icing,base,0,0,0,1,1,1);
+   put(icing,flavor===0?0xffe2dc:base,0,0,0,1,1,1);
    put(peg,top,0,124,0,147,3,147);
    for(let j=0;j<32;j++){
      const a=j*Math.PI/16,x=Math.cos(a),z=Math.sin(a);
@@ -75,7 +82,10 @@
    }
    stickers.forEach(({x,y,i,a},j)=>{
      tag={fruit:j};
-     const u=(x-220)*.94,v=(y-132)*2.32;
+     let u=(x-220)*.94,v=(y-132)*2.32;
+     if(mode!=='options' && Math.abs(v)<33 && Math.abs(u)<candleText.length*35+16){
+       v=v<0?-42:48;
+     }
      if(i===0){
        put(berry,0xf4414b,u,144,v,19,22,19,.17,0,a*.006);
        for(let k=0;k<5;k++){
@@ -90,7 +100,22 @@
        }
      }else if(i===1){
        ball(0x5e65aa,u,140,v,16,15,16);ball(0x343964,u,154,v,6,2,6);
-     }else put(star,0xffc133,u,137,v,1,1,1,-1.08,0,a*.017);
+     }else if(i===2){
+       ball(0xd21f49,u,140,v,15,15,15);
+       ball(0xffb5c1,u-6,148,v+10,3,3,2);
+       put(peg,0x79512d,u+4,162,v,1.2,23,1.2,0,0,-.39);
+       ball(0x77aa42,u,170,v,10,2,4,0,0,.28);
+     }else if(i===3){
+       put(star,0xffc133,u,137,v,1,1,1,-1.08,0,a*.017);
+     }else if(i===4){
+       put(cream,0xfff3d8,u,140,v,20,19,20,0,a*.017);
+     }else{
+       for(let k=0;k<5;k++){
+         const b=k*Math.PI*2/5+a*.017;
+         ball(0xff899c,u+Math.cos(b)*11,132,v+Math.sin(b)*11,10,6,8,0,-b);
+       }
+       ball(0xffc744,u,137,v,8,7,8);
+     }
    });
    tag=null;
  }
@@ -103,33 +128,71 @@
  }
  const halo=document.createElement('canvas');halo.width=halo.height=96;
  const brush=halo.getContext('2d'),fade=brush.createRadialGradient(48,48,0,48,48,48);
- fade.addColorStop(0,'#fff3b0');fade.addColorStop(.23,'#ffbf5190');fade.addColorStop(1,'#ff8a1b00');
+ fade.addColorStop(0,'#fff3b0');fade.addColorStop(.23,'#ffbf5190');fade.addColorStop(.68,'#ffac4120');fade.addColorStop(1,'#ff8a1b00');
  brush.fillStyle=fade;brush.fillRect(0,0,96,96);
  const haloMat=new T.SpriteMaterial({map:new T.CanvasTexture(halo),transparent:true,blending:T.AdditiveBlending,depthWrite:false});
+ const candlesByShape=new Map(),waxMaterials=[];
+ function waxShape(ch){
+   if(candlesByShape.has(ch))return candlesByShape.get(ch);
+   const shape=new T.Shape();
+   outlines[ch].split(' Z').filter(path=>path.trim()).forEach((contour,index)=>{
+     const pen=index?new T.Path():shape;
+     const ops=contour.trim().match(/[A-Z][^A-Z]*/g);
+     for(const op of ops){
+       const v=op.slice(1).trim().split(/\s+/).map((value,k)=>k%2?84-Number(value):Number(value)-30);
+       const method={M:'moveTo',L:'lineTo',C:'bezierCurveTo',Q:'quadraticCurveTo'}[op[0]];
+       pen[method](...v);
+     }
+     pen.closePath();
+     if(index)shape.holes.push(pen);
+   });
+   const geo=new T.ExtrudeGeometry(shape,{depth:11,curveSegments:16,bevelSegments:4,bevelThickness:2,bevelSize:1.7});
+   geo.translate(0,0,-5.5);
+   candlesByShape.set(ch,geo);return geo;
+ }
+ function waxPaint(i){
+   if(waxMaterials[i])return waxMaterials[i];
+   const surface=document.createElement('canvas');surface.width=surface.height=128;
+   const b=surface.getContext('2d');
+   b.fillStyle=wax[i];b.fillRect(0,0,128,128);
+   b.fillStyle='#ffeeda';b.fillRect(0,16,128,40);
+   const tex=new T.CanvasTexture(surface);
+   tex.colorSpace=T.SRGBColorSpace;tex.wrapS=tex.wrapT=T.RepeatWrapping;
+   tex.repeat.set(.067,.067);tex.rotation=.31;
+   const face=new T.MeshStandardMaterial({map:tex,roughness:.41,emissive:wax[i],emissiveIntensity:.135});
+   const edge=new T.MeshStandardMaterial({color:wax[i],roughness:.51,emissive:wax[i],emissiveIntensity:.085});
+   return waxMaterials[i]=[face,edge];
+ }
  function candles(){
    if(mode==='options')return;
-   for(let j=0;j<3;j++){
-     const x=(j-1)*56,z=j===1?-15:16,h=j===1?78:62,y=125+h;
+   candlePlan().forEach(({ch,scale,x,top},j)=>{
+     const z=0,y=125+(84-top)*scale+5;
      tag={wick:j};
-     put(peg,[0xfb6378,0xfcae29,0x6aa0ed][j],x,125+h/2,z,7,h,7);
-     for(let k=9;k<h-3;k+=14)put(peg,0xfff5e6,x,125+k,z,7.25,5,7.25,0,0,-.35);
-     put(peg,0x633822,x,y+4,z,1.3,10,1.3);
+     put(peg,0xffe9bc,x,142,z,4,34,4);
+     const waxBody=new T.Mesh(waxShape(ch),waxPaint(j));
+     waxBody.scale.setScalar(scale);waxBody.position.set(x,130,z);
+     waxBody.userData.wick=j;root.add(waxBody);
+     put(peg,0x523024,x,y+5,z,1.32,12,1.32);
      if(lit[j]){
-       const light=new T.PointLight(0xffaf54,4800,135);
-       light.position.set(x,y+20,z);root.add(light);
+       const light=new T.PointLight(0xffa04b,6600,185);
+       light.position.set(x,y+24,z+6);root.add(light);
        const glow=new T.Sprite(haloMat);
-       glow.position.set(x,y+21,z+9);glow.scale.set(83,83,1);root.add(glow);
-       light.userData.slot=j;flames.push(light);
-       put(fire,0xff8c19,x,y+19,z,8,15,8);
-       put(fire,0xfff88c,x,y+17,z+4,6,10,6);
+       glow.position.set(x,y+24,z+9);glow.scale.set(132,132,1);root.add(glow);
+       const ember=new T.Mesh(fire,flameMat);
+       ember.position.set(x,y+24,z);ember.scale.set(6.2,19,6.2);root.add(ember);
+       const core=new T.Mesh(fire,coreMat);
+       core.position.set(x,y+22,z+4);core.scale.set(3.6,13,3.6);root.add(core);
+       light.userData={slot:j,glow,ember,core};flames.push(light);
      }
      tag=null;
-   }
+   });
  }
+ const flameMat=new T.MeshBasicMaterial({color:0xffae3e}),coreMat=new T.MeshBasicMaterial({color:0xffffdf});
+ let lastMode='options';
  let spin=0,raf=0,last=0,active=true;
- giftTarget=(x,y)=>{
+ giftTarget=(x,y,height=141)=>{
    spin=0;
-   const p=root.localToWorld(new T.Vector3((x-220)*.94,141,(y-132)*2.32)).project(camera);
+   const p=root.localToWorld(new T.Vector3((x-220)*.94,height,(y-132)*2.32)).project(camera);
    return [(1+p.x)/2,(1-p.y)/2];
  };
  const cast=new T.Raycaster();
@@ -138,15 +201,31 @@
    if(!active||$('bakery').hidden||document.hidden)return;
    const dt=Math.min(.05,(now-last)/1000);last=now;
    root.rotation.y+=spin*dt;spin*=Math.exp(-5*dt);
-   for(let j=0;j<flames.length;j++)flames[j].intensity=5300+1400*Math.sin(now*.01+j);
+   const wind=Number($('wish').style.getPropertyValue('--air'))||0;
+   for(const light of flames){
+     const {slot,glow,ember,core}=light.userData;
+     const wobble=quiet.matches?0:Math.sin(now*.014+slot*5)+.5*Math.sin(now*.026+slot*11);
+     const strength=(1-wind*.65)*(1+.055*wobble);
+     light.intensity=7300*strength;
+     glow.scale.setScalar(91*strength);
+     ember.scale.y=19*strength;core.scale.y=13*strength;
+     ember.rotation.z=core.rotation.z=.07*wobble-.85*wind;
+     ember.position.x=core.position.x=light.position.x+wind*10;
+   }
    renderer.render(world,camera);
    if(Math.abs(spin)>.01 || flames.length&&!matchMedia('(prefers-reduced-motion: reduce)').matches)wake();
  }
  function wake(){if(!raf)raf=requestAnimationFrame(render)}
  function rebuild(){
    if(!active)return;
-   ambient.intensity=mode==='wish'?1.02:1.85;
-   key.intensity=mode==='wish'? .82 : 2.05;
+   if(mode==='wish' && lastMode!=='wish'){spin=0;root.rotation.y=0}
+   lastMode=mode;
+   const sceneNight=mode!=='options';
+   camera.position.set(0,sceneNight?418:497,905);
+   camera.lookAt(0,sceneNight?111:84,0);camera.updateMatrixWorld();
+   ambient.intensity=mode==='wish' ? .48 : sceneNight?1.1:1.74;
+   rim.intensity=sceneNight ? .56 : 1.28;
+   key.intensity=mode==='wish'? .48 : sceneNight? 1.34 : 1.86;
    for(const obj of root.children)if(obj.isInstancedMesh)obj.dispose();
    root.clear();batch.clear();flames=[];
    cakeBody();candles();
@@ -161,8 +240,8 @@
  function hit(e){
    const rect=canvas.getBoundingClientRect();
    cast.setFromCamera({x:(e.clientX-rect.left)*2/rect.width-1,y:1-(e.clientY-rect.top)*2/rect.height},camera);
-   const first=cast.intersectObjects(root.children.filter(m=>m.isInstancedMesh),false)[0];
-   const item=first?.object.userData.targets[first.instanceId];
+   const first=cast.intersectObjects(root.children.filter(m=>m.isInstancedMesh || m.userData.wick!==undefined),false)[0];
+   const item=first?.object.userData.targets?.[first.instanceId]??first?.object.userData;
    if(mode==='wish'){
      if(item?.wick!==undefined)blowOne(item.wick);
      else{

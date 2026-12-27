@@ -54,8 +54,8 @@ p{font-size:clamp(14px,1.95svh,18px);color:#8c6052;margin-top:10px}
 .sub{font-size:14px;text-decoration:underline;text-underline-offset:4px;color:#805544}
 #micStatus{font-size:13px;color:#915644}
 #micStatus:empty{display:none}
-#blow{touch-action:none;user-select:none;-webkit-touch-callout:none;background:linear-gradient(90deg,#bf3846 var(--progress,0%),#ee655e 0)}
-body.night .sky{background:radial-gradient(ellipse at center,#694365,#322849 70%)}
+#blow{touch-action:none;user-select:none;-webkit-touch-callout:none}
+body.night .sky{background:#100e21}
 .night .tablecloth{filter:brightness(.55) saturate(.8)}
 .night nav button,.night h1,.night #hint{color:#fff5d9;text-shadow:none}
 .night h1 em,.night nav [aria-pressed=true]{color:#ffbca5}
@@ -151,4 +151,147 @@ body.night .sky{background:radial-gradient(ellipse at center,#694365,#322849 70%
  .scene{max-width:80svh}
  h1{font-size:28px}.row button{height:35px}
  .row+.row,.actions{margin-top:6px}
+}
+
+/* Keep the decorating table bright, and put the focus on the candles at night. */
+.candles label{font-weight:700;letter-spacing:.08em;margin-right:6px}
+.candles input{font:inherit;font-size:16px;font-weight:700;width:0;min-width:0;flex:1.55;text-align:center;height:39px;background:#fff9ed;border:1.5px solid #eed9b9;border-radius:14px;color:#bc423e;letter-spacing:.08em}
+.candles input::placeholder{color:#9c7559;font-weight:500;letter-spacing:0}
+.candles input:not(:placeholder-shown){background:#ffeae2;border-color:#f48677}
+.candles button{height:39px}
+nav{gap:5px;margin-bottom:clamp(10px,2svh,24px)}
+nav i{width:22px}
+nav button{white-space:nowrap}
+#tools{margin-bottom:8px}
+.scene{isolation:isolate}
+.scene:before{content:"";position:absolute;bottom:1%;width:53%;height:18%;border-radius:50%;filter:blur(10px);background:#a8664433;z-index:-1}
+#bokeh,#fireworks{opacity:0;pointer-events:none;position:fixed;inset:0;width:100%;height:100%;overflow:hidden;transition:opacity .65s;z-index:-1}
+#bokeh{background:radial-gradient(ellipse 55% 53% at 50% 52%,#553044 0%,#261730 47%,#100e21 80%,#0c0b17 100%)}
+#bokeh i{position:absolute;aspect-ratio:1;background:radial-gradient(circle at 64% 70%,#ffaa714d,#ffc47629 68%,#ffe09550 72%,transparent 77%);border-radius:50%;filter:blur(1.6px);animation:driftUp 9s infinite ease-in-out alternate}
+#bokeh i:nth-child(3n){filter:blur(4px);background:#fc9ca743}
+#bokeh i:nth-child(5n){background:#ffc976;filter:blur(2px);max-width:4px}
+.night #bokeh,.finale #fireworks{opacity:1}
+.night #flags,.night .tablecloth{opacity:0}
+.night .scene:before{width:76%;bottom:1%;height:24%;background:radial-gradient(ellipse,#fa99794a,transparent 72%)}
+.night .scene .friend{filter:brightness(.72) saturate(.86) drop-shadow(0 0 12px #ffb7692e)}
+.night .scene .friend:active,.finale .scene .friend{filter:brightness(.94) drop-shadow(0 0 12px #ffb76950)}
+.night nav button{color:#cdc2d580}
+.night nav span{color:#ede2ce;background:#fffbff17;box-shadow:none}
+.night nav button[aria-pressed=true]{color:#ffdfb8}
+.night nav [aria-pressed=true] span{background:#ffcea822;color:#ffcea8}
+.night nav i{border-color:#ffe6c93d}
+.night h1{font-family:"Songti SC","STSong",serif;font-weight:600;letter-spacing:.085em;font-size:clamp(24px,4.7svh,46px);color:#fff1dd;text-shadow:0 0 28px #ffaf6944}
+.night h1 em{color:#ffd4a4}
+.night #hint,.night #tools span{color:#e4cec4}
+.night #tools span{background:transparent}
+.night #view,.night .plain,.night .sub{box-shadow:none;border:1px solid #ffeadf35;color:#f3dace;background:#ffffff0d;border-radius:27px;text-decoration:none}
+.night .tray{border:none;box-shadow:none;background:none;min-height:0;gap:10px;padding:10px 0 0}
+.night #wish{grid-template-columns:auto auto;justify-content:center;align-items:center}
+#blow,.breath,#micStatus{grid-column:1/-1}
+.night #micStatus{color:#fcd5bd;font-size:14px;grid-row:3}
+.night #mic,.night #edit{font-size:14px;padding:9px 15px}
+.night .primary{background:linear-gradient(115deg,#ffdbac,#ffa48c);color:#532a32;box-shadow:inset 0 1px #ffe9d6,0 5px 24px #ffab7b26}
+.night #blow{width:min(100%,314px);margin-bottom:5px;background:linear-gradient(105deg,#ffe0b1,#ffa88a)}
+.breath{height:4px;width:min(80%,258px);overflow:hidden;border-radius:10px;background:#ffecd626}
+.breath i{display:block;height:100%;transform-origin:left;transform:scaleX(var(--air,0));background:#ffdb9a}
+.night strong{color:#ffe0b6;font-weight:500}
+.choices{display:flex;justify-content:center;gap:14px}
+.choices .primary{min-width:128px;font-size:17px}
+.smoke{position:fixed;width:12px;height:24px;margin:-10px -6px;pointer-events:none;filter:blur(4px);background:#ffebd4a8;animation:curl 1.4s ease-out forwards;border-radius:50%;opacity:0;z-index:3}
+@keyframes curl{12%{opacity:.48}40%{transform:translate(var(--curl),-33px) scale(1.6) rotate(30deg)}100%{opacity:0;transform:translate(0,-93px) scale(2.6) rotate(-35deg)}}
+@keyframes driftUp{to{transform:translate(17px,-40px)}}
+@media(min-width:681px){
+ body:not(.night) #bakery .scene{width:min(100%,88svh)}
+ body:not(.night) #cake,body:not(.night) #model{width:min(60%,50svh)}
+ #options{padding-block:14px}
+ #options .row button{height:clamp(36px,5svh,48px)}
+ #options .row+.row{margin-top:7px}
+ #options .actions{margin-top:12px}
+ .night #model,.night #cake{width:min(65%,67svh)}
+ .night .scene .friend{width:21%}
+}
+@media(max-width:680px){
+ nav{gap:0}nav i{width:13px}nav button{padding:4px 6px;font-size:14px}
+ .candles input,.candles button{height:37px}
+ .candles label{font-size:14px;margin-right:2px;letter-spacing:0}
+ .night h1{font-size:clamp(22px,7.4vw,34px);letter-spacing:.026em}
+ .night .scene{margin:3svh auto 1svh}
+ .night #cake,.night #model{width:min(100%,57svh)}
+ .night .scene .friend{width:22%;bottom:63%}
+ .night #tools{margin-top:4px}
+ .night #hint{font-size:13px}
+ .scene:before{width:78%}
+}
+@media(max-height:730px) and (min-width:681px){
+ body:not(.night) #model,body:not(.night) #cake{width:min(58%,45svh)}
+ #options .row+.row{margin-top:5px}#options .row button,#options input{height:34px}
+ .night #model,.night #cake{width:min(65%,59svh)}
+}
+@media(max-width:359px){
+ nav button{font-size:13px;padding:4px}
+ nav span{width:21px;line-height:21px;font-size:11px}
+ .candles label{font-size:12px}
+ .night .scene{margin:1svh auto}
+ .night #tools{margin-block:0}
+ .night #hint{font-size:12px}
+ #wish{gap:7px}
+}
+
+
+#merge .boxGame{position:relative;margin:16px auto;width:min(100%,54svh,449px);background:#fff8ea;border:2px solid #eac294;border-radius:26px;overflow:hidden;box-shadow:0 5px #dfb584}
+#merge .score{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;font-size:15px}
+#jar{font-size:20px}
+#board{padding:3%;aspect-ratio:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:2%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:#f6dfbc;cursor:grab;container-type:inline-size}
+#board:focus-visible{outline-offset:-4px}
+#board>div{background:#eccca0;box-shadow:inset 0 3px 4px #a85c322b;border-radius:32%;position:relative;display:grid;place-items:center}
+.macaron{position:absolute;inset:1% 0 8%;background:var(--side);border-radius:44%;box-shadow:0 4px 0 var(--side),0 6px 4px #77381747;display:grid;place-items:center;isolation:isolate;font-size:21px;font-size:6.9cqw;font-weight:900;font-family:ui-rounded,system-ui,sans-serif;letter-spacing:-.04em;color:var(--choc,#683631)}
+.macaron:before,.macaron:after{content:'';position:absolute;inset:0 0 6%;z-index:-1;border-radius:44%}
+.macaron:before{background:#fff7d7;transform:translateY(6%)}
+.macaron:after{background:radial-gradient(ellipse 14% 5% at 29% 15%,#fffb,transparent),linear-gradient(160deg,#fff6,transparent 56%),var(--frost);box-shadow:inset 0 -4px #8c331d17}
+.macaron span{transform:translateY(-6%)}
+.m32{--frost:#ffbeae;--side:#d27959}.m64{--frost:#ffdd85;--side:#cc9149}.m128{--frost:#b0db9f;--side:#659659}.m256{--frost:#98d4eb;--side:#478fb3}.m512{--frost:#c8a3ef;--side:#995dbe}.m1024,.m2048{--frost:#bd405c;--side:#982c4c;--choc:white;font-size:5.7cqw}
+.m2048{--frost:#ac5f00;--side:#713700}
+#board i{position:absolute;top:3px;font:bold 18px system-ui;color:#bf282d;pointer-events:none;white-space:nowrap;text-shadow:0 1px 2px #fff;z-index:2;animation:tipUp .76s ease-out forwards}
+@keyframes tipUp{to{transform:translateY(-25px);opacity:0}}
+.pop{animation:batchPop .23s ease-out}
+@keyframes batchPop{50%{scale:1.13}}
+#mergeDone{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:#fff5e9f2;z-index:3}
+#earned{font-size:42px;color:var(--red)}
+#batchActions{display:flex;justify-content:center;align-items:center;gap:12px}
+#batchActions .primary{font-size:17px;padding:12px 19px}
+#recipe{color:var(--ink);width:min(90%,365px);border:2px solid #f7cfaa;border-radius:26px;padding:21px;background:#fff8ed}
+#recipe::backdrop{background:#321c3166}
+#recipe p{font-size:14px}
+#recipe button{margin:auto;font-size:16px}
+#fees{display:grid;grid-template-columns:auto auto;margin:12px auto;gap:4px}
+#fees b{color:#c24336}
+@media(prefers-reduced-motion:reduce){#board i,.smoke{display:none}}
+@media(max-width:360px){#merge .score{font-size:13px;padding:8px}#jar{font-size:16px}}
+#wallet{margin:20px auto 0;background:#fff9ebee;border-radius:18px;padding:9px 18px;font-size:14px;font-weight:700;box-shadow:0 2px 0 #d9a27645}
+#wallet strong{color:#c63d3c;font-size:18px}
+#breakdown{display:inline-block;margin-left:14px;font-weight:500}
+#wallet small{display:block;color:#916050;font-weight:500;font-size:13px}
+#jar{font-size:16px}
+#payInfo{margin:0}
+@media(max-width:420px){
+ #wallet{padding:8px 10px;font-size:13px}
+ #breakdown{margin-left:8px}
+ #batchActions{gap:6px}
+ #batchActions button.plain{padding-inline:10px;font-size:14px}
+ #game .score,#merge .score{font-size:13px;padding:12px 10px}
+ #jar{font-size:14px}
+}
+@media(max-height:720px){
+ #result{gap:9px}
+ #wallet{margin-top:14px}
+ #reward p{margin:0}
+}
+@media(max-height:820px){
+ #options .row+.row{margin-top:6px}
+ #options .row button,#options input{height:35px}
+ #options .actions{margin-top:11px}
+ #options{padding-block:12px}
+}
+@media(max-width:680px) and (max-height:780px){
+ body:not(.night) #model,body:not(.night) #cake{width:min(82%,39svh)}
 }
