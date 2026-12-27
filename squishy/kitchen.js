@@ -11,8 +11,66 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 // User preference and browser playback permission are separate on mobile.
 const speaker=$('sound'), AudioEngine=window.AudioContext || window.webkitAudioContext;
 let sounds=true, audio, pendingSound;
+// Embedded iPhone browsers can report a running AudioContext with no output.
+// Reuse one inline media player so the user's tap activates the same element
+// for the next squeeze. The clips are short PCM effects, with no downloads.
+const phone=/iPhone|iPad|iPod/.test(navigator.userAgent) ||
+  (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+const inApp=phone && (!/Safari\//.test(navigator.userAgent) || /MicroMessenger|QQ\/|XiaoHongShu/i.test(navigator.userAgent));
+let player=(inApp || !AudioEngine) && window.Audio ? new Audio() : null;
+let playerReady=false, playId=0;
+const clips={};
+function clipURL(kind){
+  const rate=22050, crack=kind==='crack', pop=kind==='release';
+  const n=Math.round(rate*(crack ? .105 : .20)), size=n*2;
+  const wav=new DataView(new ArrayBuffer(44+size));
+  const word=(i,v)=>wav.setUint16(i,v,true), dword=(i,v)=>wav.setUint32(i,v,true);
+  const tag=(i,s)=>{for(let k=0;k<s.length;k++)wav.setUint8(i+k,s.charCodeAt(k))};
+  tag(0,'RIFF');dword(4,36+size);tag(8,'WAVEfmt ');dword(16,16);
+  word(20,1);word(22,1);dword(24,rate);dword(28,rate*2);word(32,2);word(34,16);
+  tag(36,'data');dword(40,size);
+  let phase=0,prev=0;
+  for(let i=0;i<n;i++){
+    const t=i/rate;
+    let v;
+    if(crack){
+      const noise=Math.random()*2-1;
+      v=(noise-prev)*.34*Math.exp(-t*24-(t%.018)*225);
+      prev=noise;
+    }else{
+      phase+=2*Math.PI*(pop?275:420)*Math.pow(pop?640/275:155/420,Math.min(t/.105,1))/rate;
+      v=.32*Math.sin(phase)*Math.min(1,t/.009)*Math.exp(-t*31);
+    }
+    wav.setInt16(44+i*2,Math.round(32767*v),true);
+  }
+  return 'data:audio/wav;base64,'+btoa(String.fromCharCode(...new Uint8Array(wav.buffer)));
+}
+async function playClip(kind){
+  const id=++playId;
+  try{
+    const url=clips[kind] ||= clipURL(kind);
+    if(player.src!==url)player.src=url;
+    else player.currentTime=0;
+    await player.play();
+    if(id!==playId)return;
+    playerReady=true;
+    syncSpeaker();
+  }catch(error){
+    if(id!==playId)return;
+    playerReady=false;
+    syncSpeaker();
+    // An initial touch-down may be blocked. The following release is a gesture.
+    if(error.name==='NotAllowedError' && kind!=='release' && !navigator.userActivation?.isActive)return;
+    player.pause();
+    player=null;
+    sound(kind);
+  }
+}
+function soundReady(){
+  return sounds && (player?playerReady:audio?.state==='running');
+}
 function syncSpeaker(){
-  const active=sounds && audio?.state==='running';
+  const active=soundReady();
   speaker.setAttribute('aria-pressed',String(active));
   speaker.title=active?'关闭音效':'开启音效';
   if(active && pendingSound){
@@ -43,7 +101,10 @@ for(const event of ['pointerup','touchend','click']){
   },{capture:true,passive:true});
 }
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden)pendingSound=null;
+  if(document.hidden){
+    pendingSound=null;
+    if(player){playId++;player.pause();playerReady=false;syncSpeaker()}
+  }
   else if(audio)resumeAudio();
 });
 // Only an explicit speaker tap opts into media playback on supported phones.
@@ -54,9 +115,10 @@ function mediaSession(enable){
   }catch{ /* Some embedded browsers expose a read-only session. */ }
 }
 speaker.onclick=()=>{
-  if(sounds && audio?.state==='running'){
+  if(soundReady()){
     sounds=false;
     pendingSound=null;
+    if(player){playId++;player.pause();playerReady=false}
     mediaSession(false);
     syncSpeaker();
   }else{
@@ -66,7 +128,9 @@ speaker.onclick=()=>{
   }
 };
 function sound(kind) {
-  if(!sounds || document.hidden || !AudioEngine)return;
+  if(!sounds || document.hidden)return;
+  if(player)return playClip(kind);
+  if(!AudioEngine)return;
   if(audio?.state==='running')return playEffect(kind);
   // Don't replay a backlog of cracks once permission is granted.
   pendingSound={kind,time:performance.now()};
