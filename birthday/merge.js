@@ -11,12 +11,19 @@ for(const [n,[name,pose]] of Object.entries(faces)){
  portraits[n]='<span role="img" aria-label="'+name+'" class="portrait '+(snack?'snack ':'friend ')+pose+'"></span>';
 }
 const batchSize=256,portion=8;
-const fees={16:1,32:2,64:4,128:7,256:12,512:23,1024:47,2048:220};
+const fees={16:1,32:2,64:3,128:6,256:10,512:18,1024:39,2048:120};
 const sweetBonus=Object.entries(fees).reduce((sum,[weight,tip])=>sum+batchSize*portion/weight*tip,0);
+const pairMax=matching.pairs*matching.perPair+matching.bonus;
+$('walletLimit').textContent='每款取已结算的最高分，合计最高 ¥'+(prizes.base+heartBonus+sweetBonus+pairMax).toLocaleString('en-US');
 try{
  const saved=JSON.parse(sessionStorage.getItem(walletKey));
- for(const [key,maximum] of Object.entries({hearts:heartBonus,sweets:sweetBonus})){
-   const value=saved?.[key];
+ // Previous rounds only stored amounts, with both games worth 998 each.
+ const legacy=saved?null:JSON.parse(sessionStorage.getItem('birthday-best-v2'));
+ for(const [key,maximum] of Object.entries({hearts:heartBonus,sweets:sweetBonus,pairs:pairMax})){
+   let value=saved?.[key];
+   if(legacy&&key!=='pairs'&&Number.isInteger(legacy[key])&&legacy[key]>=0&&legacy[key]<=998){
+     value=Math.round(legacy[key]*maximum/998);
+   }
    if(Number.isInteger(value)&&value>=0&&value<=maximum)best[key]=value;
  }
 }catch{}

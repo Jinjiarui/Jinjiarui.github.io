@@ -278,18 +278,24 @@ $('mic').onclick=async()=>{
 stage('options');
 
 // One birthday envelope. Each game contributes its best settled round.
-const prizes={base:52,pink:17,gold:42,trap:20};
-const best={hearts:0,sweets:0};
-const walletKey='birthday-best-v2';
+const prizes={base:52,pink:12,gold:39,trap:20};
+const matching={pairs:8,perPair:30,target:16,bonus:160,penalty:20};
+function memoryBonus(steps){
+ const extra=Math.max(0,steps-matching.target);
+ return Math.max(0,matching.bonus-extra*matching.penalty);
+}
+const best={hearts:0,sweets:0,pairs:0};
+const walletKey='birthday-best-v3';
 function showWallet(){
- const balance='¥'+(prizes.base+best.hearts+best.sweets);
+ const balance='¥'+(prizes.base+best.hearts+best.sweets+best.pairs);
  for(const id of ['balance','total','earned'])$(id).textContent=balance;
- $('breakdown').textContent='保底 '+prizes.base+' + 爱心 '+best.hearts+' + 合虎虎 '+best.sweets;
+ $('breakdown').textContent='保底 '+prizes.base+' + 爱心 '+best.hearts+' + 合虎虎 '+best.sweets+' + 翻翻乐 '+best.pairs;
 }
 function settle(key,value){
  best[key]=Math.max(best[key],value);
  try{sessionStorage.setItem(walletKey,JSON.stringify(best))}catch{}
  showWallet();
+ return best[key];
 }
 // The three waves share one clock. A dark heart arrives beside its target,
 // never across its path. Both are judged when they cross the basket rim.
@@ -460,7 +466,7 @@ function activity(page){
  }
  document.body.classList.toggle('night',page==='bakery'&&mode!=='options');
  document.body.classList.toggle('finale',page==='bakery'&&mode==='celebrate');
- $('wallet').hidden=page!=='game'&&page!=='merge';
+ $('wallet').hidden=page!=='game'&&page!=='merge'&&page!=='pairs';
  if(page==='stack')previewTower();
  if(page==='game')moveBasket();
  if(page==='bakery')render3D?.();

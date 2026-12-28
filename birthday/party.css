@@ -262,13 +262,12 @@ nav button{white-space:nowrap}
 @media(max-width:360px){#merge .score{font-size:13px;padding:8px}#jar{font-size:16px}}
 #wallet{margin:20px auto 0;background:#fff9ebee;border-radius:18px;padding:9px 18px;font-size:14px;font-weight:700;box-shadow:0 2px 0 #d9a27645}
 #wallet strong{color:#c63d3c;font-size:18px}
-#breakdown{display:inline-block;margin-left:14px;font-weight:500}
+#breakdown{display:block;font-weight:500;text-wrap:balance;font-variant-numeric:tabular-nums}
 #wallet small{display:block;color:#916050;font-weight:500;font-size:13px}
 #jar{font-size:16px}
 #payInfo{margin:0}
 @media(max-width:420px){
  #wallet{padding:8px 10px;font-size:13px}
- #breakdown{margin-left:8px}
  #batchActions{gap:6px}
  #batchActions button.plain{padding-inline:10px;font-size:14px}
  #game .score,#merge .score{font-size:13px;padding:12px 10px}
@@ -335,6 +334,18 @@ nav button{white-space:nowrap}
 
 .bonus{width:min(100%,53svh,445px);margin:16px auto;background:#fff8ed;border:2px solid #e7bd94;box-shadow:0 5px #dfb584;border-radius:25px;overflow:hidden}
 .bonus .score{font-size:15px;padding:12px}
+#pairs .bonus{width:min(100%,48svh,445px);margin-bottom:10px}
+#pairRules{font-size:clamp(13px,3.6vw,16px);text-wrap:balance}
+.pair-meta{display:flex;justify-content:space-between;width:min(100%,48svh,445px);margin:auto;padding-inline:8px;color:#895b48;font-size:13px}
+#pairCash{color:#c63d3c}
+#pairs #pairStatus{font-size:clamp(12px,3.5vw,15px);margin-block:7px;text-wrap:balance}
+@media(max-height:740px){
+ #pairs .bonus,#pairs .pair-meta{width:min(100%,45svh)}
+ #pairs .bonus{margin-block:8px}
+ #pairRules{margin-top:5px}
+ #pairs .score{font-size:13px;padding:7px}
+ #pairs:not([hidden])~#wallet{margin-top:8px;padding-block:5px}
+}
 #cards{display:grid;grid-template-columns:repeat(4,1fr);padding:3%;gap:2%;aspect-ratio:1}
 #cards button{position:relative;perspective:420px}
 #cards button>span{display:grid;position:absolute;inset:0;place-items:center;border-radius:23%;backface-visibility:hidden;transition:transform .27s}

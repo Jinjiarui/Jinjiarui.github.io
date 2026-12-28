@@ -1,4 +1,4 @@
-// Bonus games deliberately keep their records separate from the birthday envelope.
+// Matching pays once per completed round. Stacking only sets the cake height.
 $('pairsTab').onclick=$('toPairs').onclick=()=>activity('pairs');
 $('stackTab').onclick=$('toStack').onclick=()=>activity('stack');
 $('toBakery').onclick=()=>activity('bakery');
@@ -19,9 +19,14 @@ function record(key,score,better){
 (()=>{
  const grid=$('cards'),bestKey='birthday-pairs';
  let first=null,delay=null,pending=[],turns,found,best=record(bestKey,0,Math.min);
+ const {pairs,perPair,target,bonus,penalty}=matching;
+ $('pairRules').textContent='每对 +¥'+perPair+'，'+target+' 步内集齐再奖 ¥'+bonus+'，最高 ¥'+pairMax;
  function stats(){
    $('moves').textContent=turns+' 步';
-   $('paired').textContent='配对 '+found+' / 8';
+   $('paired').textContent='配对 '+found+' / '+pairs;
+   const speed=memoryBonus(turns);
+   $('pairCash').textContent='本局 +¥'+(found*perPair+(found===pairs?speed:0));
+   $('pairBonus').textContent=(found===pairs?'步数奖励 ':'可获步数奖 ')+'¥'+speed;
    $('pairBest').textContent='最佳 '+(best?best+' 步':'—');
  }
  function flip(card,up){
@@ -42,11 +47,13 @@ function record(key,score,better){
    if(other.dataset.face===card.dataset.face){
      found++;
      for(const c of [other,card]){c.classList.add('matched');c.disabled=true}
-     $('pairStatus').textContent=faces[card.dataset.face][0]+' 配对成功！';
-     if(found===8){
+     $('pairStatus').textContent=faces[card.dataset.face][0]+' 配对成功，+¥'+perPair+'！';
+     if(found===pairs){
        $('toBakery').hidden=false;
        best=record(bestKey,turns,Math.min);
-       $('pairStatus').textContent=turns+' 步集齐啦！'+(turns<=16?'记忆挑战成功 ♡':'再试试 16 步挑战吧');
+       const payout=found*perPair+memoryBonus(turns);
+       const bestPrize=settle('pairs',payout);
+       $('pairStatus').textContent=(payout===pairMax?'满分！':'集齐啦！')+'本局 +¥'+payout+(payout<bestPrize?'，保留最佳 ¥'+bestPrize:'，已计入红包 ♡');
        shower();
      }
    }else{
@@ -57,7 +64,7 @@ function record(key,score,better){
  }
  function shuffle(){
    conceal();first=null;turns=found=0;$('toBakery').hidden=true;
-   const choices=Object.keys(faces).slice(0,8);
+   const choices=Object.keys(faces).slice(0,pairs);
    const pack=choices.concat(choices);
    for(let i=pack.length-1;i>0;i--){
      const j=Math.floor(Math.random()*(i+1));
@@ -70,7 +77,7 @@ function record(key,score,better){
      card.innerHTML='<span class="back" aria-hidden="true"><svg viewBox="0 0 60 54"><path fill="#fff5d8" d="M30 48C26 46 6 33 6 19C6 5 22 2 30 13C38 2 54 5 54 19C54 33 34 46 30 48Z"/><path fill="none" stroke="#ffd09e" stroke-width="4" stroke-linecap="round" d="M14 19Q15 13 20 14"/></svg></span><span class="front" aria-hidden="true">'+portraits[n]+'</span>';
      card.onclick=()=>reveal(card);flip(card,false);grid.append(card);
    });
-   stats();$('pairStatus').textContent='点两张卡片，看看谁藏在里面';
+   stats();$('pairStatus').textContent='翻两张算一步，超过 '+target+' 步每步少奖 ¥'+penalty+'，集齐结算';
  }
  $('shuffle').onclick=shuffle;shuffle();
 })();

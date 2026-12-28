@@ -105,7 +105,7 @@ layout: null
       <div id="result" hidden>
         <p id="summary"></p>
         <button id="packet" aria-label="拆开生日红包"><span>开</span></button>
-        <div id="reward" hidden><h2>啃啃宝贝，生日快乐！</h2><strong id="total"></strong><p>这是两款游戏的红包合计 ♡</p></div>
+        <div id="reward" hidden><h2>啃啃宝贝，生日快乐！</h2><strong id="total"></strong><p>这是三款游戏的红包合计 ♡</p></div>
         <div id="heartNext" class="route" hidden><button id="retry" class="plain">再玩一次</button><button id="toMerge" class="primary">合虎虎 →</button></div>
       </div>
     </div>
@@ -139,11 +139,12 @@ layout: null
 </section>
 <section id="pairs" hidden>
   <h1>表情<em>翻翻乐</em></h1>
-  <p>找出 8 对一样的表情，试试 16 步内完成</p>
+  <p id="pairRules"></p>
   <div class="bonus">
-    <div class="score"><span id="moves"></span><b id="paired"></b><span id="pairBest"></span></div>
+    <div class="score"><span id="moves"></span><b id="paired"></b><span id="pairCash"></span></div>
     <div id="cards"></div>
   </div>
+  <div class="pair-meta"><span id="pairBest"></span><span id="pairBonus"></span></div>
   <div id="pairStatus" role="status"></div>
   <div class="route"><button class="plain" id="shuffle">重新洗牌</button><button id="toBakery" class="primary" hidden>回到蛋糕 →</button></div>
 </section>
@@ -159,7 +160,7 @@ layout: null
 </section>
 <aside id="wallet" hidden>
   <div>生日红包 <strong id="balance" aria-live="polite"></strong><span id="breakdown"></span></div>
-  <small>每款取已结算的最高分，合计最高 ¥2,048</small>
+  <small id="walletLimit"></small>
 </aside>
 </main>
 <div id="confetti" aria-hidden="true"></div>
