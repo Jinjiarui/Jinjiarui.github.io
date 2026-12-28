@@ -78,7 +78,7 @@ body.night .sky{background:#100e21}
 #guide,#summary{margin:0;white-space:pre-line;line-height:1.8}
 #resume{position:absolute;top:45%;left:50%;translate:-50%;white-space:nowrap}
 .prize{font:90px/.9 system-ui;color:#f66777;text-shadow:0 5px #c44355;transform:rotate(-10deg)}
-#catcher{position:absolute;bottom:10px;width:23%;max-width:101px;pointer-events:none}
+#catcher{position:absolute;bottom:10px;width:17%;max-width:84px;pointer-events:none}
 #catcher .friend{background-position:50% 0;margin-bottom:-27%}
 .basket{background:repeating-linear-gradient(70deg,#efae60 0 8px,#ffc67e 8px 16px);font-size:24px;line-height:1.24;color:#ef5257;border:3px solid #b86b41;border-radius:7px 7px 22px 22px;box-shadow:0 -5px #dc8e46}
 .drop{position:absolute;left:0;top:0;font:900 44px/1 Arial;color:#f06476;text-shadow:0 3px #c43856,0 0 5px white;pointer-events:none}
@@ -295,3 +295,17 @@ nav button{white-space:nowrap}
 @media(max-width:680px) and (max-height:780px){
  body:not(.night) #model,body:not(.night) #cake{width:min(82%,39svh)}
 }
+
+/* Challenge rounds */
+#drops{position:absolute;inset:0;z-index:1;pointer-events:none}
+#resume{z-index:2}
+.catchTip{position:absolute;bottom:64px;translate:-50%;font-weight:900;color:#c63545;text-shadow:0 1px 3px white;animation:tipUp .45s ease-out forwards}
+.catchTip.trap{color:#422846}
+.drop.trap{color:#423454;text-shadow:0 3px #251835,0 0 5px white}
+.drop.trap:after{content:'×';position:absolute;color:white;font:800 19px/1 system-ui;top:50%;left:50%;transform:translate(-50%,-45%)}
+#live{display:flex;gap:20px;align-items:center;justify-content:center;margin-top:16px}
+#wave,#combo.rush{color:#ba393e}
+#combo.rush{background:#ffe3d1;padding:1px 6px;border-radius:10px}
+.m8{--frost:#fff2c8;--side:#d9a860}
+.m16{--frost:#ffb8da;--side:#cf7593}
+#recipe{max-height:90svh;overflow:auto}

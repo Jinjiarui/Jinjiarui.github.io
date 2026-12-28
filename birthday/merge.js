@@ -1,7 +1,7 @@
 // Each bake doubles the weight of two matching macarons. Once the box
 // runs out of ingredients, only the sweets on the tray can be merged.
-const batchSize=64,portion=32;
-const fees={64:8,128:11,256:17,512:28,1024:49,2048:220};
+const batchSize=256,portion=8;
+const fees={16:1,32:2,64:4,128:7,256:12,512:23,1024:47,2048:220};
 const sweetBonus=Object.entries(fees).reduce((sum,[weight,tip])=>sum+batchSize*portion/weight*tip,0);
 try{
  const saved=JSON.parse(sessionStorage.getItem(walletKey));
@@ -33,7 +33,10 @@ function slide(cells,axis){
  return {next,combos,moves,changed:moves.some(m=>m.from!==m.to)};
 }
 const board=$('board'),axes=['left','right','up','down'];
-let cells,remaining,jar,merged,finished,gesture;
+let cells,remaining,jar,merged,finished,gesture,turn;
+function nextBatch(){
+ return Math.min(remaining,turn%3===2?2:1);
+}
 function serve(){
  if(!remaining)return;
  const empty=cells.map((n,k)=>n?-1:k).filter(k=>k>=0);
@@ -60,13 +63,15 @@ function drawTray(result){
    }
  });
  $('left').textContent='剩余 '+remaining+' 块';
- $('combo').textContent='合并 '+merged+' 次';
+ const next=nextBatch();
+ $('combo').textContent=next?'下步 +'+next+' 块':'合并 '+merged+' 次';
+ $('combo').classList.toggle('rush',next===2);
  $('jar').textContent='本局 +¥'+jar;
  $('arrange').hidden=remaining>0||cells.includes(batchSize*portion)||axes.some(axis=>slide(cells,axis).combos.length);
 }
 function freshBatch(){
  cells=Array(16).fill(0);cells[5]=cells[9]=cells[10]=portion;
- remaining=batchSize-3;jar=0;merged=0;finished=false;
+ remaining=batchSize-3;jar=0;merged=0;turn=0;finished=false;gesture=null;
  $('mergeDone').hidden=true;$('bank').disabled=true;drawTray();
 }
 function collect(title){
@@ -83,9 +88,12 @@ function bakeMove(dir){
  cells=res.next;
  for(const combo of res.combos){jar+=combo.tip;merged++}
  $('bank').disabled=merged===0;
- serve();drawTray(res);
+ const count=nextBatch();
+ turn++;
+ for(let j=0;j<count;j++)serve();
+ drawTray(res);
  if(cells.includes(batchSize*portion))collect('合成了 2048 生日甜点！');
- else if(!axes.some(axis=>slide(cells,axis).changed))collect('甜点装满啦！');
+ else if(remaining>0&&!axes.some(axis=>slide(cells,axis).changed))collect('甜点装满啦！');
 }
 board.onpointerdown=e=>{
  if(finished||gesture||e.button!==0)return;
@@ -106,7 +114,7 @@ window.addEventListener('keydown',e=>{
  if(!axes.includes(axis))return;
  e.preventDefault();if(!e.repeat)bakeMove(axis);
 });
-$('recipeText').textContent='每盘共 '+batchSize+' 块 32 克甜点。上下左右滑动，合成 2048 克共奖励 ¥'+sweetBonus+'。可以提前结算。甜点出完后，如果没有能直接合并的甜点，可以整理托盘。';
+$('recipeText').textContent='每盘共 '+batchSize+' 块 '+portion+' 克甜点。每移动三步，依次补 1、1、2 块，空位不足时只补满空位。合成 2048 克共得 ¥'+sweetBonus+'。出完后若无法直接合并，可整理托盘。';
 $('fees').innerHTML=Object.entries(fees).map(([weight,value])=>'<span>合成 '+weight+'</span><b>+ ¥'+value+'</b>').join('');
 $('payTable').onclick=()=>$('recipe').showModal();
 $('closeHelp').onclick=()=>$('recipe').close();

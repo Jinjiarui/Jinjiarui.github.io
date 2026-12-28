@@ -220,7 +220,7 @@ $('mic').onclick=async()=>{
 stage('options');
 
 // One birthday envelope. Each game contributes its best settled round.
-const prizes={base:52,pink:29,gold:68};
+const prizes={base:52,pink:17,gold:42,trap:20};
 const best={hearts:0,sweets:0};
 const walletKey='birthday-best-v2';
 function showWallet(){
@@ -233,14 +233,22 @@ function settle(key,value){
  try{sessionStorage.setItem(walletKey,JSON.stringify(best))}catch{}
  showWallet();
 }
-const goldSlots=new Set([3,7,11,15,18,21,24]);
-const deck=Array.from({length:25},(_,i)=>goldSlots.has(i)?'gold':'pink');
-const heartBonus=deck.reduce((sum,type)=>sum+prizes[type],0);
+// The three waves share one clock. A dark heart arrives beside its target,
+// never across its path. Both are judged when they cross the basket rim.
+const waves=[
+ {name:'热身',count:12,gap:.73,flight:1.85},
+ {name:'加速',count:14,gap:.52,flight:1.35},
+ {name:'冲刺',count:18,gap:.395,flight:1.05}
+];
+const goldSlots=new Set([3,7,11,15,19,24,28,33,38,43]);
+const deck=waves.flatMap((wave,level)=>Array(wave.count).fill(level))
+ .map((level,i)=>({level,type:goldSlots.has(i)?'gold':'pink'}));
+const heartBonus=deck.reduce((sum,card)=>sum+prizes[card.type],0);
 const field=$('field'), catcher=$('catcher');
 let gameState='ready',clock=0,previous=0,ticker=0,round=[],amount=0,points=0,basketX=.5,aim=.5,direction=0;
 const duration=25;
-$('rules').textContent='粉心 +¥'+prizes.pink+'　金心 +¥'+prizes.gold;
-$('guide').textContent='选个小伙伴，左右拖动接爱心\n'+duration+' 秒内接住全部 '+deck.length+' 颗，奖励 ¥'+heartBonus;
+$('rules').textContent='粉心 +¥'+prizes.pink+'　金心 +¥'+prizes.gold+'　黑心 −¥'+prizes.trap;
+$('guide').textContent='左右拖动，躲开黑心。三轮越来越快！\n'+duration+' 秒接齐 '+deck.length+' 颗彩心，最高 +¥'+heartBonus;
 for(const btn of $('players').children)btn.onclick=()=>{
  for(const other of $('players').children)other.setAttribute('aria-pressed',btn===other);
  const friend=catcher.querySelector('.friend');
@@ -258,6 +266,7 @@ function moveBasket(){
  catcher.style.transform='translateX('+(basketX*field.clientWidth-catcher.offsetWidth/2)+'px)';
 }
 function ready(){
+ $('live').hidden=true;
  gameState='ready';clock=0;points=0;amount=0;
  $('start').hidden=false;
  $('result').hidden=$('pause').hidden=$('resume').hidden=true;
@@ -268,16 +277,27 @@ function beginGame(){
  cancelAnimationFrame(ticker);ready();
  gameState='playing';$('start').hidden=true;$('pause').hidden=false;
  aim=.5;direction=0;moveBasket();
- let x=.5;
- round=deck.map((type,i)=>{
-   const speed=i/(deck.length-1);
-   const delta=(.19+Math.random()*.26)*(Math.random()<.5?-1:1);
-   x+=x+delta>.875||x+delta<.125?-delta:delta;
-   x=Math.max(.125,Math.min(.875,x));
+ $('live').hidden=false;
+ $('wave').textContent='1 / 3　热身';
+ let x=.5,arrival=2;
+ round=[];
+ function drop(type,level,x,drift){
    const node=document.createElement('span');
-   node.className='drop '+type;node.textContent='♥';node.hidden=true;$('drops').append(node);
-   const arrival=2.55+i*(duration-3.1)/(deck.length-1);
-   return {type,x,node,arrival,flight:2.4-1.08*speed,over:false};
+   node.className='drop '+type;node.textContent='♥';node.hidden=true;
+   $('drops').append(node);
+   round.push({type,level,x,drift,node,arrival,flight:waves[level].flight,over:false});
+ }
+ deck.forEach(({type,level},i)=>{
+   if(i)arrival+=waves[level].gap;
+   const distance=.24+Math.random()*.31;
+   const sign=Math.random()<.5?-1:1;
+   const target=x+sign*distance;
+   x=Math.max(.11,Math.min(.89,target<.11||target>.89?x-sign*distance:target));
+   const drift=level?(Math.random()<.5?-1:1)*level*.085:0;
+   drop(type,level,x,drift);
+   if(level && i%(level===1?3:2)===0){
+     drop('trap',level,x+(x>.5?-.32:.32),drift);
+   }
  });
  previous=performance.now();ticker=requestAnimationFrame(play);
 }
@@ -285,25 +305,48 @@ function play(now){
  if(gameState!=='playing')return;
  const dt=Math.min(.1,Math.max(0,(now-previous)/1000));
  previous=now;clock+=dt;
- if(direction)aim=Math.max(0,Math.min(1,aim+dt*direction*1.06));
+ if(direction)aim=basketX+dt*direction*2.05;
  moveBasket();
  const h=field.clientHeight,w=field.clientWidth,edge=h-44;
  for(const piece of round){
    if(piece.over)continue;
-   const {node,x,arrival,flight,type}=piece;
+   const {node,x,drift,arrival,flight,type,level}=piece;
    const progress=(clock-arrival)/flight+1;
    if(progress<0)continue;
    node.hidden=false;
    const y=-20+(edge+20)*progress;
-   node.style.transform='translate('+(x*w)+'px,'+y+'px) translate(-50%,-50%)';
-   if(y>=edge-36 && y<=edge+18 && Math.abs(x-basketX)*w<catcher.offsetWidth*.5+10){
-     piece.over=true;piece.caught=true;node.remove();amount+=prizes[type];points++;
-     if(catcher.animate)catcher.querySelector('.basket').animate([{transform:'scale(1.15)'},{transform:'scale(1)'}],{duration:230});
-   }else if(y>h+24){piece.over=true;node.remove()}
+   const u=x+drift*Math.sin(Math.PI*Math.min(1,progress));
+   node.style.transform='translate('+Math.max(17,Math.min(w-17,u*w))+'px,'+y+'px) translate(-50%,-50%)';
+   if(clock<arrival)continue;
+   piece.over=true;node.remove();
+   const next=waves[level+1];
+   if(next && type!=='trap' && round.find(p=>!p.over&&p.type!=='trap')?.level===level+1){
+     $('wave').textContent=(level+2)+' / 3　'+next.name;
+   }
+   if(Math.abs(x-basketX)*w>catcher.offsetWidth*.5+3)continue;
+   piece.caught=true;
+   const before=amount;
+   if(type==='trap'){
+     amount=Math.max(0,amount-prizes.trap);
+   }else{
+     amount+=prizes[type];points++;
+   }
+   if(!quiet.matches){
+     const note=document.createElement('span');
+     note.className='catchTip '+type;
+     note.style.left=(x*100)+'%';
+     note.textContent=amount===before?'小心！':(amount<before?'−':'+')+'¥'+Math.abs(amount-before);
+     note.onanimationend=()=>note.remove();
+     $('drops').append(note);
+   }
+   const basket=catcher.querySelector('.basket');
+   if(basket.animate&&!quiet.matches)basket.animate(type==='trap'
+     ?[{background:'#534164'},{transform:'translateX(-6px)'},{transform:'translateX(5px)'},{transform:'none'}]
+     :[{transform:'scale(1.15)'},{transform:'scale(1)'}],{duration:220});
  }
  updateScore();
  if(clock>=duration){
-   gameState='result';settle('hearts',amount);$('drops').replaceChildren();$('pause').hidden=true;
+   $('live').hidden=true;gameState='result';settle('hearts',amount);$('drops').replaceChildren();$('pause').hidden=true;
    $('result').hidden=false;$('packet').hidden=false;
    $('retry').hidden=$('reward').hidden=true;
    $('summary').textContent='接到了 '+points+' 颗爱心，拆开你的生日红包吧！';
@@ -325,7 +368,8 @@ $('resume').onclick=()=>{
 $('packet').onclick=()=>{
  $('packet').hidden=true;$('reward').hidden=$('retry').hidden=false;
  const gold=round.filter(p=>p.caught&&p.type==='gold').length;
- $('summary').textContent=(points===deck.length?'全部接住啦！':'接到了 '+points+' 颗爱心')+'\n粉心 × '+(points-gold)+'　金心 × '+gold+'　本局 +¥'+amount;
+ const traps=round.filter(p=>p.caught&&p.type==='trap').length;
+ $('summary').textContent=(amount===heartBonus?'完美通关！':'本局 +¥'+amount)+'\n粉心 × '+(points-gold)+'　金心 × '+gold+'　黑心 × '+traps;
  shower();
 };
 $('go').onclick=beginGame;
