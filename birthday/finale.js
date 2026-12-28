@@ -17,7 +17,7 @@ function tierCloud(){
  const plan=tierPlan();
  const tiers=[...plan.lower,{r:158,y:0}];
  for(const {r,y} of tiers){
-   const radius=r*plan.scale,base=y*plan.scale,height=(y===0?125:plan.height)*plan.scale;
+   const radius=r*plan.scale,base=y*plan.scale,height=(y===0?plan.topHeight:plan.height)*plan.scale;
    for(let j=0;j<5400/tiers.length;j++){
      const angle=Math.random()*Math.PI*2;
      const v=j%4===0?0:j%4===1?1:Math.random();
@@ -28,7 +28,7 @@ function tierCloud(){
    const path=new Path2D(outlines[ch]);
    const pen=document.createElement('canvas').getContext('2d');
    for(let u=0;u<60;u+=2)for(let v=0;v<85;v+=2){
-     if(pen.isPointInPath(path,u,v,'evenodd'))points.push([plan.scale*(x+(u-30)*scale),plan.scale*(130+(84-v)*scale),0,2]);
+     if(pen.isPointInPath(path,u,v,'evenodd'))points.push([plan.scale*(x+(u-30)*scale),plan.scale*(plan.topHeight+5+(84-v)*scale),0,2]);
    }
  }
  return {points,yaw:0};

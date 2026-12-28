@@ -1,7 +1,6 @@
 // Matching pays once per completed round. Stacking only sets the cake height.
 $('pairsTab').onclick=$('toPairs').onclick=()=>activity('pairs');
 $('stackTab').onclick=$('toStack').onclick=()=>activity('stack');
-$('toBakery').onclick=()=>activity('bakery');
 $('light').onclick=()=>{
  if(layers.length<2||fall)return;
  cakeTiers=layers.length-1;
@@ -49,7 +48,7 @@ function record(key,score,better){
      for(const c of [other,card]){c.classList.add('matched');c.disabled=true}
      $('pairStatus').textContent=faces[card.dataset.face][0]+' 配对成功，+¥'+perPair+'！';
      if(found===pairs){
-       $('toBakery').hidden=false;
+       $('toAlbum').hidden=false;
        best=record(bestKey,turns,Math.min);
        const payout=found*perPair+memoryBonus(turns);
        const bestPrize=settle('pairs',payout);
@@ -63,7 +62,7 @@ function record(key,score,better){
    stats();
  }
  function shuffle(){
-   conceal();first=null;turns=found=0;$('toBakery').hidden=true;
+   conceal();first=null;turns=found=0;$('toAlbum').hidden=true;
    const choices=Object.keys(faces).slice(0,pairs);
    const pack=choices.concat(choices);
    for(let i=pack.length-1;i>0;i--){

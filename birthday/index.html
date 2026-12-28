@@ -11,7 +11,8 @@ layout: null
 <link rel="preload" as="image" href="tiger-snacks.webp">
 <title>啃啃宝贝，生日快乐！</title>
 <style>{% include_relative friends.css %}
-{% include_relative party.css %}</style>
+{% include_relative party.css %}
+{% include_relative album.css %}</style>
 </head>
 <body>
 <div class="sky" aria-hidden="true"></div>
@@ -84,7 +85,7 @@ layout: null
   </div>
 </section>
 <section id="game" hidden>
-  <h1>接住<em>我的心！</em></h1>
+  <h1>接住<em>我的心</em></h1>
   <p id="rules"></p>
   <div class="arena">
     <div class="score"><span id="time"></span><b id="hearts"></b><span id="cash"></span></div>
@@ -146,7 +147,7 @@ layout: null
   </div>
   <div class="pair-meta"><span id="pairBest"></span><span id="pairBonus"></span></div>
   <div id="pairStatus" role="status"></div>
-  <div class="route"><button class="plain" id="shuffle">重新洗牌</button><button id="toBakery" class="primary" hidden>回到蛋糕 →</button></div>
+  <div class="route"><button class="plain" id="shuffle">重新洗牌</button><button id="toAlbum" class="primary" hidden>打开时光相册 →</button></div>
 </section>
 <section id="stack" hidden>
   <h1>奶油<em>叠叠高</em></h1>
@@ -163,13 +164,17 @@ layout: null
   <small id="walletLimit"></small>
 </aside>
 </main>
+{% include_relative album.html %}
 <div id="confetti" aria-hidden="true"></div>
 <script>{% include_relative candle.js %}</script>
 <script>{% include_relative party.js %}</script>
 <script>{% include_relative finale.js %}</script>
 <script>{% include_relative merge.js %}</script>
 <script>{% include_relative bonus.js %}</script>
+<script>{% include_relative sparks.js %}</script>
+<script>{% include_relative album-audio.js %}</script>
+<script>{% include_relative album.js %}</script>
 <script defer src="engine/three.min.js"></script>
-<script defer src="model.js?v=8"></script>
+<script defer src="model.js?v=11"></script>
 </body>
 </html>

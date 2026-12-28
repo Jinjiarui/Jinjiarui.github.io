@@ -22,9 +22,23 @@ const icons=[
 ];
 const decoration=(i,x,y,s=1,a=0)=>'<g transform="translate('+x+' '+y+') rotate('+a+') scale('+s+')">'+icons[i]+'</g>';
 let flavor=0,topping=0,mode='options',lit=[],stickers=[],historyStack=[],render3D,giftTarget,sampleCake;
-// Keep the fruit choice when the active placement tool switches to decorations.
-let tigerFruit=0;
+// Each helper remembers its own choice. Direct taps use the last selected tool.
+let tigerFruit=0,bunnyDecoration=fruitNames.length;
 const incoming=new Set();
+// Both renderers use the same piping positions, separate from the 36 extra toppings.
+const piping=[];
+for(let j=0;j<32;j++){
+ const angle=j*Math.PI/16;
+ piping.push({id:'base'+j,angle,top:false});
+ if(j%2)piping.push({id:'top'+j,angle,top:true});
+}
+let dollops=piping;
+function removeDollop(id){
+ if(mode!=='options'||!dollops.some(d=>d.id===id))return;
+ remember();
+ dollops=dollops.filter(d=>d.id!==id);
+ draw();
+}
 function defaultFruit(){
  return [[109,137,-26],[155,109,-14],[217,99,9],[281,109,21],[331,137,29],[271,168,22],[151,167,-25]].map(([x,y,a])=>({i:topping,x,y,a}));
 }
@@ -41,18 +55,24 @@ function choose(group,items,cb,offset=0){
  });
 }
 choose('flavors',flavors.map(f=>f[0]),i=>flavor=i);
-function remember(){historyStack.push({stickers:stickers.slice(),topping,tigerFruit});if(historyStack.length>50)historyStack.shift()}
+function remember(){historyStack.push({stickers:stickers.slice(),dollops,topping,tigerFruit,bunnyDecoration});if(historyStack.length>50)historyStack.shift()}
 choose('fruitRow',fruitNames,i=>{topping=i;tigerFruit=i});
-choose('toppings',decorations,i=>{topping=i},fruitNames.length);
-$('clear').onclick=()=>{remember();stickers=[];draw()};
-$('undo').onclick=()=>{if(historyStack.length){({stickers,topping,tigerFruit}=historyStack.pop());draw()}};
+choose('toppings',decorations,i=>{
+ bunnyDecoration=bunnyDecoration===i?null:i;
+ topping=bunnyDecoration??tigerFruit;
+},fruitNames.length);
+$('clear').onclick=()=>{
+ for(const gift of incoming)gift.deliver();
+ remember();stickers=[];dollops=[];draw();
+};
+$('undo').onclick=()=>{if(historyStack.length){({stickers,dollops,topping,tigerFruit,bunnyDecoration}=historyStack.pop());draw()}};
 function add(x,y,i=topping){
  if(stickers.length>=36){$('hint').textContent='装饰放满啦，点一下已有的装饰可以拿掉';return}
  remember();stickers.push({i,x,y,a:Math.random()*54-27});draw();
 }
 const oval=(x,y,w,h,fill)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+w+'" ry="'+h+'" fill="'+fill+'"/>';
-function band(top,bottom,color){
- return '<path fill="'+color+'" d="M57 '+top+'v'+(bottom-top)+'a163 63 0 0 0 326 0v-'+(bottom-top)+'a163 63 0 0 1-326 0Z"/>';
+function band(top,bottom,color,ry){
+ return '<path fill="'+color+'" d="M57 '+top+'v'+(bottom-top)+'a163 '+ry+' 0 0 0 326 0v-'+(bottom-top)+'a163 '+ry+' 0 0 1-326 0Z"/>';
 }
 // Keep the decorated tier at y=0 and fit all earned tiers below it.
 let cakeTiers=1;
@@ -62,19 +82,23 @@ function tierPlan(){
  const height=Math.min(84,310/Math.max(1,count));
  const lower=Array.from({length:count},(_,i)=>({r:158+(i+1)*step,y:-(i+1)*height}));
  const plate=158+count*step+42,depth=count*height;
+ // Keep a little extra frosting on short cakes. Tall cakes use uniform tiers.
+ const topHeight=Math.max(30,Math.min(125,height+Math.max(0,4-count)*14));
+ const crown=topHeight+157;
  const bottom=depth+22+plate*.204;
- const scale=Math.min(193/plate,314/(282+bottom));
- return {lower,plate,depth,height,scale,center:(282-bottom)*scale/2};
+ const scale=Math.min(193/plate,314/(crown+bottom));
+ return {lower,plate,depth,height,topHeight,scale,center:(crown-bottom)*scale/2};
 }
 function flatTiers(base){
- const {lower,plate,height,depth}=tierPlan();
- const scale=Math.min(.9,196/plate,286/(323+depth));
- const topY=28+(286-(323+depth)*scale)/2;
- const trayY=topY+(243+depth)*scale;
+ const {lower,plate,height,depth,topHeight}=tierPlan();
+ const join=132+(lower.length?topHeight:111);
+ const scale=Math.min(.9,196/plate,286/(join+80+depth));
+ const topY=28+(286-(join+80+depth)*scale)/2;
+ const trayY=topY+(join+depth)*scale;
  const trayRadius=plate*scale*(lower.length ? .21 : .4);
  let art=oval(220,trayY+5,plate*scale,trayRadius,'#b27736')+oval(220,trayY,plate*scale,trayRadius,'#ffe4b8');
  for(const {r,y} of lower.reverse()){
-   const radius=r*scale,top=topY+(243-y-height)*scale,h=height*scale,ry=radius*.2;
+   const radius=r*scale,top=topY+(join-y-height)*scale,h=height*scale,ry=radius*.2;
    art+='<g class="tier"><rect x="'+(220-radius)+'" y="'+top+'" width="'+radius*2+'" height="'+h+'" fill="'+base+'"/>';
    art+=oval(220,top+h,radius,ry,base)+oval(220,top+h*.84,radius,ry,'#ffe0bd');
    art+=oval(220,top+h*.67,radius,ry,base)+oval(220,top,radius,ry,'#fff6dc');
@@ -87,44 +111,46 @@ function flatTiers(base){
  }
  return art+'<g class="tier" transform="translate('+(220-220*scale)+' '+topY+') scale('+scale+')">';
 }
-function bunnyGift(occupied){
- if(topping>=fruitNames.length)return topping;
- const count=occupied.filter(s=>s.i>=fruitNames.length).length;
- return fruitNames.length+count%decorations.length;
-}
 function draw(){
  if(mode==='options'){
-   const next=bunnyGift(stickers)-fruitNames.length;
-   $('tip').textContent='点虎虎递'+fruitNames[tigerFruit]+'，点兔兔'+['撒星星','挤奶油','放小花'][next];
+   const gift=bunnyDecoration===null?'选好装饰再点兔兔':'点兔兔'+['撒星星','挤奶油','放小花'][bunnyDecoration-fruitNames.length];
+   $('tip').textContent='点虎虎递'+fruitNames[tigerFruit]+'，'+gift;
  }
  if(mode==='options' && stickers.length<36)$('hint').textContent=$('model').hidden?'选好装饰，点蛋糕放上去，再点一下就能取下':'左右滑动旋转蛋糕，轻点添加或取下装饰';
  const [,light,base,dark,crumb,edge]=flavors[flavor];
- for(const [id,active] of [['flavors',flavor],['fruitRow',topping],['toppings',topping-fruitNames.length]])Array.from($(id).querySelectorAll('button')).forEach((b,i)=>b.setAttribute('aria-pressed',i===active));
- $('undo').disabled=!historyStack.length;$('clear').disabled=!stickers.length;
+ for(const [id,active] of [['flavors',flavor],['fruitRow',tigerFruit],['toppings',bunnyDecoration===null?-1:bunnyDecoration-fruitNames.length]])Array.from($(id).querySelectorAll('button')).forEach((b,i)=>b.setAttribute('aria-pressed',i===active));
+ $('undo').disabled=!historyStack.length;$('clear').disabled=!stickers.length&&!dollops.length;
  let svg='<defs><linearGradient id="icing" x2="0" y2="1"><stop stop-color="'+light+'"/><stop offset="1" stop-color="'+base+'"/></linearGradient><linearGradient id="shade"><stop stop-color="#842915" stop-opacity=".17"/><stop offset=".35" stop-color="#fff" stop-opacity=".07"/><stop offset=".66" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#722500" stop-opacity=".22"/></linearGradient><radialGradient id="glow"><stop stop-color="#ffe079" stop-opacity=".85"/><stop offset="1" stop-color="#ffbc41" stop-opacity="0"/></radialGradient></defs>';
  if(mode!=='options')svg+=flatTiers(base);
  else svg+=oval(220,275,201,68,'#87492324')+oval(220,262,202,74,'#cd9775')+oval(220,256,202,74,'#fff8e6')+oval(220,255,190,66,'#f3ceb0')+oval(220,254,186,63,'#ffefdf');
- svg+=oval(220,243,164,63,edge)+band(133,241,crumb)+band(133,210,'#fff1da')+band(133,192,crumb)+band(133,241,'url(#shade)');
+ // Use the same viewing angle for all tiers, keeping the original single cake.
+ const stacked=mode!=='options'&&cakeTiers>1;
+ const ratio=stacked?tierPlan().topHeight/111:1;
+ const rim=stacked?163*.2:63;
+ const projectY=y=>132+(y-132)*rim/63;
+ const side=y=>132+(y-132)*ratio;
+ svg+=oval(220,side(243),164,rim,edge)+band(133,side(241),crumb,rim)+band(133,side(210),'#fff1da',rim)+band(133,side(192),crumb,rim)+band(133,side(241),'url(#shade)',rim);
  for(let i=0;i<11;i++){
-  const x=68+i*30,y=196+63*Math.sqrt(1-((x-220)/163)**2);
+  const x=68+i*30,y=side(196)+rim*Math.sqrt(1-((x-220)/163)**2);
   svg+=oval(x,y,7.5,6.3,dark)+oval(x-2,y-2,2.3,1.6,light);
  }
- svg+=band(132,158,base);
+ svg+=band(132,side(158),base,rim);
  for(let i=0;i<13;i++){
-   const x=68+i*25.3,y=151+63*Math.sqrt(1-((x-220)/163)**2);
-   svg+=oval(x,y,i===0||i===12?11:15,12+7*(i%3),base);
+   const x=68+i*25.3,y=side(151)+rim*Math.sqrt(1-((x-220)/163)**2);
+   svg+=oval(x,y,i===0||i===12?11:15,(12+7*(i%3))*ratio,base);
  }
- svg+=oval(220,137,166,66,dark)+oval(220,133,166,66,'url(#icing)')+oval(220,132,151,54,light);
- for(let i=0;i<14;i++){
-   let a=i*Math.PI/7;
-   svg+='<g transform="translate('+(220+140*Math.cos(a))+' '+(130+49*Math.sin(a))+') scale(.88)">'+dollop+'</g>';
- }
- for(let i=0;i<11;i++){
-   let x=80+28*i,y=239+60*Math.sqrt(1-((x-220)/163)**2);
-   svg+='<g transform="translate('+x+' '+y+') scale(.82)">'+dollop+'</g>';
- }
+ svg+=oval(220,projectY(137),166,rim+3,dark)+oval(220,133,166,rim+3,'url(#icing)')+oval(220,132,151,rim*54/63,light);
  if(mode==='options')svg+='<ellipse class="hit" cx="220" cy="132" rx="164" ry="65" fill="transparent" tabindex="0" role="button" aria-label="加装饰"/>';
- stickers.forEach(({i,x,y,a},j)=>{svg+='<g data-id="'+j+'" style="cursor:pointer">'+oval(x,y+10,16,6,'#9e47322a')+decoration(i,x,y,1,a)+'</g>'});
+ for(const {id,angle,top} of dollops){
+   // The far half of the base is hidden behind the cake in the flat view.
+   if(!top&&(angle<=0||angle>=Math.PI))continue;
+   const x=220+(top?140:158)*Math.cos(angle);
+   const y=top?projectY(130+49*Math.sin(angle)):side(239)+(rim-3)*Math.sin(angle);
+   const size=top ? .88 : Math.min(.82,ratio)*(.66+.34*Math.sin(angle));
+   const action=mode==='options'?'data-cream="'+id+'" style="cursor:pointer"':'';
+   svg+='<g '+action+' transform="translate('+x+' '+y+') scale('+size+')">'+dollop+'</g>';
+ }
+ stickers.forEach(({i,x,y,a},j)=>{y=projectY(y);svg+='<g data-id="'+j+'" style="cursor:pointer">'+oval(x,y+10,16,6,'#9e47322a')+decoration(i,x,y,1,a)+'</g>'});
  if(mode!=='options')svg+=flatCandles()+'</g>';
  const title=mode==='options'?'生日蛋糕':cakeTiers+' 层生日蛋糕';
  $('cake').setAttribute('aria-label',title);
@@ -133,10 +159,11 @@ function draw(){
  render3D?.();
 }
 $('cake').onclick=e=>{
- const el=e.target.closest('[data-wick],[data-id],.hit');
+ const el=e.target.closest('[data-wick],[data-id],[data-cream],.hit');
  if(!el)return;
  if(mode==='wish' && el.dataset.wick!==undefined){blowOne(+el.dataset.wick);return}
  if(mode!=='options')return;
+ if(el.dataset.cream!==undefined){removeDollop(el.dataset.cream);return}
  if(el.dataset.id!==undefined){remember();stickers.splice(+el.dataset.id,1);draw();return}
  const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('cake').getScreenCTM().inverse());
  add(p.x,p.y);
@@ -199,8 +226,9 @@ function helpCake(who){
  friend.resetPose=setTimeout(()=>friend.style.removeProperty('background-position'),950);
  if(mode==='celebrate'){playFinale();return}
  if(mode==='wish'){blowOne(tiger?lit.indexOf(true):lit.lastIndexOf(true));return}
+ const i=tiger?tigerFruit:bunnyDecoration;
+ if(i===null)return;
  const occupied=[...stickers,...incoming];
- const i=tiger?tigerFruit:bunnyGift(occupied);
  let best=-1,tx=220,ty=132;
  for(let j=0;j<90;j++){
    const a=Math.random()*2*Math.PI,r=Math.sqrt(Math.random());
@@ -496,9 +524,14 @@ function puff(i){
  if(quiet.matches)return;
  const candle=candlePlan()[i];
  const box=$('cake').getBoundingClientRect();
- let u=(220+candle.x)/440,v=(135-(86-candle.top)*candle.scale*.86)/350;
- if($('model').hidden){u=.2+u*.6;v=28/350+v*.54}
- else [u,v]=giftTarget(candle.x/.94+220,132,125+(84-candle.top)*candle.scale+15);
+ let u,v;
+ if($('model').hidden){
+   const flame=$('cake').querySelector('[data-wick="'+i+'"]')?.getBoundingClientRect();
+   if(!flame||!box.width||!box.height)return;
+   u=(flame.left+flame.width/2-box.left)/box.width;
+   v=(flame.top+flame.height/2-box.top)/box.height;
+ }
+ else [u,v]=giftTarget(candle.x/.94+220,132,tierPlan().topHeight+(84-candle.top)*candle.scale+15);
  for(let j=0;j<4;j++){
    const p=document.createElement('i');
    p.className='smoke';

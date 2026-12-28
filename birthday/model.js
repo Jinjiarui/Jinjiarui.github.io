@@ -50,10 +50,10 @@
  }
  icing.computeVertexNormals();
  const batch=new Map(),helper=new T.Object3D();
- let tag=null;
+ let tag=null,surfaceOffset=0;
  function put(geo,c,x,y,z,w,h,d,rx=0,ry=0,rz=0){
    if(!batch.has(geo))batch.set(geo,[]);
-   helper.position.set(x,y,z);helper.scale.set(w,h,d);helper.rotation.set(rx,ry,rz);helper.updateMatrix();
+   helper.position.set(x,y+surfaceOffset,z);helper.scale.set(w,h,d);helper.rotation.set(rx,ry,rz);helper.updateMatrix();
    batch.get(geo).push([helper.matrix.clone(),new T.Color(c),tag]);
  }
  const ball=(...args)=>put(sphere,...args);
@@ -84,31 +84,39 @@
      }
    }
  }
- function cakeBody(){
+ function cakeBody(topHeight){
+   const ratio=topHeight/125;
    const [,top,base,sauce,crumb]=flavors[flavor];
    if(mode==='options'){
      put(peg,0xf3bba5,0,-9,0,194,10,194);
      put(peg,0xfff6e4,0,-3,0,199,9,199);
      put(ring,0xf9c980,0,2,0,1.06,1.06,1.06,Math.PI/2);
    }else patisserie(top,base,sauce);
-   put(peg,flavor===0?0xf89ba5:crumb,0,56,0,156,108,156);
+   put(peg,flavor===0?0xf89ba5:crumb,0,56*ratio,0,156,108*ratio,156);
    // Sugar pearls at the base and tiny, stable sprinkles across the frosting.
    for(let k=0;k<96;k++){
      const a=k*2.4,r=133*Math.sqrt((k+.5)/96);
      const tint=[0xff6b70,0xf8b732,0xb086ee,0x77c199,0xffffff][k%5];
-     ball(tint,r*Math.cos(a),125.6,r*Math.sin(a),3.7,1.15,1.26,0,a*7.2);
-     ball(0xffebcf,Math.cos(a)*156,29,Math.sin(a)*156,3,3,3);
+     ball(tint,r*Math.cos(a),topHeight+.6,r*Math.sin(a),3.7,1.15,1.26,0,a*7.2);
+     ball(0xffebcf,Math.cos(a)*156,29*ratio,Math.sin(a)*156,3,3,3);
    }
-   put(peg,top,0,57,0,157,24,157);
-   put(peg,base,0,105,0,159,22,159);
-   put(icing,flavor===0?0xffe2dc:base,0,0,0,1,1,1);
-   put(peg,top,0,124,0,147,3,147);
+   put(peg,top,0,57*ratio,0,157,24*ratio,157);
+   put(peg,base,0,105*ratio,0,159,22*ratio,159);
+   put(icing,flavor===0?0xffe2dc:base,0,0,0,1,ratio,1);
+   put(peg,top,0,topHeight-ratio,0,147,3*ratio,147);
    for(let j=0;j<32;j++){
      const a=j*Math.PI/16,x=Math.cos(a),z=Math.sin(a);
-     ball(sauce,x*155,57,z*155,8,8,8);
-     put(cream,0xfff2da,x*158,12,z*158,15,12,15,0,-a);
-     if(j%2===1)put(cream,0xfff8e7,x*140,135,z*140,17,16,17,0,-a);
+     ball(sauce,x*155,57*ratio,z*155,8,8*ratio,8);
    }
+   for(const {id,angle,top:upper} of dollops){
+     const x=Math.cos(angle),z=Math.sin(angle);
+     tag=mode==='options'?{cream:id}:null;
+     if(upper)put(cream,0xfff8e7,x*140,topHeight+10,z*140,17,16,17,0,-angle);
+     else put(cream,0xfff2da,x*158,12*ratio,z*158,15,12*ratio,15,0,-angle);
+   }
+   tag=null;
+   // Translate the toppings as a unit, preserving fruit and candle proportions.
+   surfaceOffset=topHeight-125;
    stickers.forEach(({x,y,i,a},j)=>{
      tag={fruit:j};
      let u=(x-220)*.94,v=(y-132)*2.32;
@@ -146,7 +154,7 @@
        ball(0xffc744,u,137,v,8,7,8);
      }
    });
-   tag=null;
+   tag=null;surfaceOffset=0;
  }
  let flames=[];
  const fire=new T.SphereGeometry(1,16,12);
@@ -192,14 +200,14 @@
    const edge=new T.MeshStandardMaterial({color:wax[i],roughness:.51,emissive:wax[i],emissiveIntensity:.085});
    return waxMaterials[i]=[face,edge];
  }
- function candles(){
+ function candles(topHeight){
    if(mode==='options')return;
    candlePlan().forEach(({ch,scale,x,top},j)=>{
-     const z=0,y=125+(84-top)*scale+5;
+     const z=0,y=topHeight+(84-top)*scale+5;
      tag={wick:j};
-     put(peg,0xffe9bc,x,142,z,4,34,4);
+     put(peg,0xffe9bc,x,topHeight+17,z,4,34,4);
      const waxBody=new T.Mesh(waxShape(ch),waxPaint(j));
-     waxBody.scale.setScalar(scale);waxBody.position.set(x,130,z);
+     waxBody.scale.setScalar(scale);waxBody.position.set(x,topHeight+5,z);
      waxBody.userData.wick=j;root.add(waxBody);
      put(peg,0x523024,x,y+5,z,1.32,12,1.32);
      if(lit[j]){
@@ -298,7 +306,7 @@
    if(mode==='wish' && lastMode!=='wish'){spin=0;root.rotation.y=0}
    lastMode=mode;
    const sceneNight=mode!=='options';
-   const {scale,center}=tierPlan();
+   const {scale,center,topHeight}=tierPlan();
    root.scale.setScalar(sceneNight?scale:1);
    camera.position.set(0,sceneNight?center+185:497,905);
    camera.lookAt(0,sceneNight?center:84,0);camera.updateMatrixWorld();
@@ -307,7 +315,7 @@
    key.intensity=mode==='wish'? .93 : sceneNight? 1.34 : 1.86;
    for(const obj of root.children)if(obj.isInstancedMesh)obj.dispose();
    root.clear();batch.clear();flames=[];
-   cakeBody();candles();
+   cakeBody(sceneNight?topHeight:125);candles(topHeight);
    for(const [geometry,instances] of batch){
      const mesh=new T.InstancedMesh(geometry,geometry===trim?gilt:geometry===fire?flat:matte,instances.length);
      mesh.userData.targets=[];
@@ -332,6 +340,7 @@
        }
      }
    }else if(mode==='options'){
+     if(item?.cream!==undefined){removeDollop(item.cream);return}
      if(item?.fruit!==undefined){remember();stickers.splice(item.fruit,1);draw();return}
      const p=cast.ray.intersectPlane(new T.Plane(new T.Vector3(0,1,0),-125),new T.Vector3());
      if(p && Math.hypot(p.x,p.z)<154){

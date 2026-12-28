@@ -1,0 +1,52 @@
+body:has(#album[open]){overflow:hidden}
+#album{
+ position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;
+ padding:0;border:0;isolation:isolate;overscroll-behavior:contain;overflow:auto;
+ background:radial-gradient(ellipse at 10% 40%,#40688180,transparent 54%),radial-gradient(ellipse at 95% 100%,#a7675259,transparent 58%),linear-gradient(164deg,#12233c,#233854 54%,#392f47);
+ color:#fff6dd;font-family:"Songti SC","STSong","Noto Serif CJK SC",serif
+}
+#album::backdrop{background:#142339}
+.album-sky{position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(1.5px 1.5px at 13% 24%,#ffdf9d,transparent) 0 0 / 143px 201px,
+ radial-gradient(2px 2px at 80% 18%,#ffffd5,transparent) 0 0/247px 195px,
+ radial-gradient(1px 1px at 63% 64%,#fff4dd,transparent) 0 0/94px 127px,
+ radial-gradient(3px 3px at 86% 84%,#ffecaabd,transparent) 0 0 / 333px 397px}
+.album-sky:before,.album-sky:after{content:"✧";position:absolute;font:24px Georgia,serif;color:#ffe6ab;text-shadow:0 0 12px #ffc16880}
+.album-sky:before{top:17%;left:9%}
+.album-sky:after{bottom:20%;right:8%;font-size:18px}
+#closeAlbum{position:absolute;z-index:5;top:max(env(safe-area-inset-top),10px);right:12px;font:28px/44px system-ui;width:44px;color:#fff4dacf}
+.album-inner{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:clamp(26px,4.7svh,50px);min-height:100%;padding:max(50px,env(safe-area-inset-top)) 0 max(30px,env(safe-area-inset-bottom))}
+.album-label{font:500 13px/1.6 system-ui;color:#ffdc9f;letter-spacing:.2em}
+.album-label:before,.album-label:after{content:"";display:inline-block;height:1px;width:25px;vertical-align:middle;background:#ffdc9f80;margin:0 13px}
+#albumTitle{font-size:clamp(24px,min(7vw,4.25svh),40px);letter-spacing:.09em;margin-top:.27em;font-weight:600;line-height:1.4}
+#printStack{position:relative;isolation:isolate;width:min(86vw,68svh,710px);touch-action:pan-y pinch-zoom;user-select:none}
+#printStack:before,#printStack:after{content:"";position:absolute;inset:0;background:#f4ddba;z-index:-1;transform:rotate(-3.5deg);box-shadow:0 15px 38px #090e1c70;border-radius:3px}
+#printStack:after{background:#fbead3;transform:rotate(2.35deg)}
+#albumPages{position:relative;box-shadow:0 7px 22px #3b1f1238;background:#fff8e9;color:#5f3a29;border-radius:3px}
+#albumPages:before{content:"";position:absolute;left:35%;width:30%;top:-11px;height:clamp(22px,3.4svh,35px);background:repeating-linear-gradient(120deg,#ffc994d9 0 8px,#ffe5bad9 8px 16px);transform:rotate(-3deg);z-index:1}
+#albumPages figure{margin:0;padding:2.6% 2.6% 0}
+#albumPages img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;pointer-events:none}
+#albumPages figcaption{font-family:"Kaiti SC","STKaiti","KaiTi","Songti SC",serif;font-size:clamp(14px,min(4.15vw,2.4svh),23px);line-height:1.7;padding:.85em 0 .95em;letter-spacing:.015em}
+.plane{position:absolute;width:24%;right:-5%;top:-9%;z-index:2;filter:drop-shadow(0 2px 2px #77380025);pointer-events:none}
+.album-nav{display:flex;justify-content:space-between;align-items:center;width:min(86vw,58svh,460px)}
+.album-nav button,#cakeReturn{min-width:94px;padding:0 12px;line-height:44px;font-size:15px;font-weight:500;color:#fff5df}
+.album-nav button:disabled{opacity:.35}
+#albumNext{color:#4d2d27;background:#ffe0af;border-radius:24px;box-shadow:0 3px 16px #1821305c;font-weight:700}
+#albumCount{color:#ffdeb0;font:italic 16px Georgia,serif;letter-spacing:.08em}
+#cakeReturn{margin-top:-24px;text-decoration:underline;text-underline-offset:5px}
+#albumLetter{padding:11% 9% 8%;text-align:left;background:linear-gradient(90deg,transparent 5%,#edbda7a6 5% calc(5% + 1px),transparent 0),repeating-linear-gradient(transparent 0 calc(2em - 1px),#b2b8b733 calc(2em - 1px) 2em);font-size:clamp(15px,min(4.25vw,2.25svh),22px);line-height:2}
+#albumLetter h3{margin:0 0 .7em;font-size:1.16em;color:#a94f40}
+#albumLetter p{font:inherit;margin:.7em 0 0;color:inherit;text-align:left}
+#albumLetter .signed{text-align:right}
+#albumLetter .signed span{color:#ce695b}
+@media(max-height:600px) and (orientation:landscape){
+ .album-inner{padding:24px 0;gap:24px}
+ #printStack{width:min(78vw,490px)}
+}
+
+#albumLetter p{text-wrap:pretty}
+#album:focus{outline:none}
+#albumSound{position:absolute;z-index:5;left:14px;top:max(10px,env(safe-area-inset-top));display:flex;align-items:center;gap:6px;min-height:44px;font:500 13px system-ui;color:#ffe7c0;padding:0 9px}
+#albumSound[aria-pressed=true] svg{animation:album-note 2.6s ease-in-out infinite}
+@keyframes album-note{50%{transform:rotate(-14deg) translateY(-2px)}}
+.tap-sparks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}

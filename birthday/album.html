@@ -1,0 +1,50 @@
+<dialog id="album" aria-labelledby="albumTitle">
+  <div class="album-sky" aria-hidden="true"></div>
+  <audio id="albumMusic" loop preload="none" playsinline></audio>
+  <button id="albumSound" aria-label="相册音乐与音效" aria-pressed="false">
+    <svg width="17" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="currentColor"><path d="M6 3 16 1v11a2.8 2.2 0 1 1-1.7-2V5L7.7 6.4V14A2.8 2.2 0 1 1 6 12Z"/></svg>
+    <span>开启声音</span>
+  </button>
+  <button id="closeAlbum" aria-label="关闭相册">×</button>
+  <div class="album-inner">
+    <header>
+      <div class="album-label">啃啃与咬咬的时光相册</div>
+      <h2 id="albumTitle">如果小时候就认识你</h2>
+    </header>
+    <div id="printStack">
+      <svg class="plane" viewBox="0 0 145 85" fill="none" aria-hidden="true">
+        <path d="M2 77C47 83 67 29 43 29C21 29 40 77 92 37" stroke="#ffe6b4" stroke-width="1.8" stroke-dasharray="4 6" stroke-linecap="round"/>
+        <path d="M77 22L142 2L110 55L101 33Z" fill="#fff4d4"/>
+        <path d="M101 33L142 2L96 27L89 48Z" fill="#d09a6d"/>
+        <path d="M89 48L101 33L104 40Z" fill="#fbc589"/>
+      </svg>
+      <div id="albumPages" aria-live="polite">
+        <figure>
+          <img data-src="memories/classroom.webp" alt="教室里，穿黄衣服的小啃啃拿着蛋糕，小咬咬端端正正坐在旁边">
+          <figcaption>我会搬着小板凳，坐到你旁边。<br>你吃你的蛋糕，我等你分我一小口。</figcaption>
+        </figure>
+        <figure hidden>
+          <img data-sound="plane" data-src="memories/plane.webp" alt="操场边，咬咬把纸飞机递给啃啃">
+          <figcaption>下课了，我教你折纸飞机。<br>我们把愿望藏在翅膀里，一起飞出去。</figcaption>
+        </figure>
+        <figure hidden>
+          <img data-sound="candle" data-src="memories/candle.webp" alt="啃啃戴着小皇冠，和咬咬在教室里过生日">
+          <figcaption>等你闭上眼睛许愿的时候，<br>我也偷偷许一个，明年还要坐你旁边。</figcaption>
+        </figure>
+        <article id="albumLetter" hidden>
+          <h3>啃啃宝贝，生日快乐！</h3>
+          <p>看到你小时候的照片，我盯着你手里那块蛋糕看了好久。</p>
+          <p>那时的你还不知道，有个叫咬咬的小朋友，长大后特别想坐在你旁边。</p>
+          <p>小时候的合照，我画给你。<br>以后每年都一起拍，好不好？</p>
+          <p class="signed">爱你的咬咬 <span>♥</span></p>
+        </article>
+      </div>
+    </div>
+    <div class="album-nav">
+      <button id="albumPrev">← 上一张</button>
+      <span id="albumCount"></span>
+      <button id="albumNext" autofocus>下一张 →</button>
+    </div>
+    <button id="cakeReturn" hidden>回到蛋糕</button>
+  </div>
+</dialog>
