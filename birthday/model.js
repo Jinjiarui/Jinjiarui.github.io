@@ -61,31 +61,25 @@
  const gilt=new T.MeshStandardMaterial({roughness:.28,metalness:.36,emissive:0x673009,emissiveIntensity:.28});
  const trim=new T.TorusGeometry(1,.009,8,112);
  function patisserie(top,base,sauce){
-   put(peg,0xae693b,0,-182,0,312,13,312);
-   put(peg,0xffefcd,0,-172,0,320,9,320);
-   for(const rad of [297,316])put(trim,0xffc864,0,-167,0,rad,rad,rad,Math.PI/2);
-   for(const [r,y,count] of [[276,-168,18],[217,-84,14]]){
-     put(peg,top,0,y+42,0,r,84,r);
-     put(peg,base,0,y+24,0,r+1,25,r+1);
-     put(peg,0xfff2db,0,y+82,0,r+1,6,r+1);
-     for(const h of [13,36])put(trim,0xffcb67,0,y+h,0,r+2,r+2,r+2,Math.PI/2);
+   const {lower,plate,depth,height:h}=tierPlan();
+   put(peg,0xae693b,0,-depth-14,0,plate-8,13,plate-8);
+   put(peg,0xffefcd,0,-depth-4,0,plate,9,plate);
+   for(const rad of [plate-23,plate-4])put(trim,0xffc864,0,-depth+1,0,rad,rad,rad,Math.PI/2);
+   for(const {r,y} of lower){
+     put(peg,top,0,y+h*.5,0,r,h,r);
+     put(peg,base,0,y+h*.29,0,r+1,h*.3,r+1);
+     put(peg,0xfff2db,0,y+h*.96,0,r+1,h*.08,r+1);
+     if(h<24)continue;
+     const count=Math.round(r/16),size=Math.min(1,h/84,3/lower.length);
+     put(trim,0xffcb67,0,y+h*.43,0,r+2,r+2,r+2,Math.PI/2);
      for(let j=0;j<count;j++){
        const a=j*2*Math.PI/count,cs=Math.cos(a),sn=Math.sin(a);
-       const x=(r-26)*cs,z=(r-26)*sn;
-       if(j%2===0){
-         put(berry,0xe7324a,x,y+100,z,15,19,15,0,0,.19);
-         for(let k=0;k<3;k++)ball(0x80a646,x,y+117,z,11,2,4,0,k*1.04);
-       }else ball(0x444275,x,y+96,z,13,12,13);
-       const b=a+Math.PI/count;
-       put(cream,0xffeed3,(r-24)*Math.cos(b),y+99,(r-24)*Math.sin(b),20,18,20,0,-b);
+       const radius=r-25*size;
+       put(cream,0xffeed3,radius*cs,y+h+14*size,radius*sn,18*size,16*size,18*size,0,-a);
        // Scalloped pearl garlands with a gold sugar bead at each pin.
        for(let k=0;k<9;k++){
-         const angle=a+k*2*Math.PI/(count*9),sz=k?4.3:7;
-         ball(k?0xffdf9f:sauce,(r+2)*Math.cos(angle),y+70-19*Math.sin(Math.PI*k/9),(r+2)*Math.sin(angle),sz,sz,sz);
-       }
-       for(let k=0;k<3;k++){
-         const angle=a+k*2*Math.PI/(count*3);
-         put(cream,0xffebd9,r*Math.cos(angle),y+8,r*Math.sin(angle),13,10,13,0,-angle);
+         const angle=a+k*2*Math.PI/(count*9),sz=(k?4.3:7)*Math.min(1,h/58);
+         ball(k?0xffdf9f:sauce,(r+2)*Math.cos(angle),y+h*(.83-.23*Math.sin(Math.PI*k/9)),(r+2)*Math.sin(angle),sz,sz,sz);
        }
      }
    }
@@ -304,9 +298,10 @@
    if(mode==='wish' && lastMode!=='wish'){spin=0;root.rotation.y=0}
    lastMode=mode;
    const sceneNight=mode!=='options';
-   root.scale.setScalar(sceneNight ? .61 : 1);
-   camera.position.set(0,sceneNight?207:497,905);
-   camera.lookAt(0,sceneNight?22:84,0);camera.updateMatrixWorld();
+   const {scale,center}=tierPlan();
+   root.scale.setScalar(sceneNight?scale:1);
+   camera.position.set(0,sceneNight?center+185:497,905);
+   camera.lookAt(0,sceneNight?center:84,0);camera.updateMatrixWorld();
    ambient.intensity=mode==='wish' ? .76 : sceneNight?1.1:1.74;
    rim.intensity=sceneNight ? .56 : 1.28;
    key.intensity=mode==='wish'? .93 : sceneNight? 1.34 : 1.86;

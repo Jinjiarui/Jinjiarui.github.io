@@ -54,20 +54,38 @@ const oval=(x,y,w,h,fill)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+w+'" ry="'+h+'"
 function band(top,bottom,color){
  return '<path fill="'+color+'" d="M57 '+top+'v'+(bottom-top)+'a163 63 0 0 0 326 0v-'+(bottom-top)+'a163 63 0 0 1-326 0Z"/>';
 }
+// Keep the decorated tier at y=0 and fit all earned tiers below it.
+let cakeTiers=1;
+function tierPlan(){
+ const count=cakeTiers-1;
+ const step=Math.min(59,156/Math.max(1,count));
+ const height=Math.min(84,310/Math.max(1,count));
+ const lower=Array.from({length:count},(_,i)=>({r:158+(i+1)*step,y:-(i+1)*height}));
+ const plate=158+count*step+42,depth=count*height;
+ const bottom=depth+22+plate*.204;
+ const scale=Math.min(193/plate,314/(282+bottom));
+ return {lower,plate,depth,height,scale,center:(282-bottom)*scale/2};
+}
 function flatTiers(base){
- let art=oval(220,304,194,35,'#b27736')+oval(220,299,196,35,'#ffe4b8');
- for(const [radius,y] of [[166,248],[132,189]]){
-   art+='<rect x="'+(220-radius)+'" y="'+y+'" width="'+radius*2+'" height="58" fill="#ffe0bd"/>';
-   art+=oval(220,y+52,radius,26,'#ffe0bd');
-   for(let i=0;i<9;i++)art+=oval(220,y+43-i,radius,26,base);
-   art+=oval(220,y+30,radius,26,'#ffe0bd')+oval(220,y,radius,26,'#fff6dc');
-   for(let j=0;j<15;j++){
-     const a=j*Math.PI/14,x=220+(radius-10)*Math.cos(a),v=y+25*Math.sin(a);
-     art+=j%2?decoration(0,x,v,.54):decoration(4,x,v,.63);
-     art+=oval(x,v+30,3,3,'#bd8337');
+ const {lower,plate,height,depth}=tierPlan();
+ const scale=Math.min(.9,196/plate,286/(323+depth));
+ const topY=28+(286-(323+depth)*scale)/2;
+ const trayY=topY+(243+depth)*scale;
+ const trayRadius=plate*scale*(lower.length ? .21 : .4);
+ let art=oval(220,trayY+5,plate*scale,trayRadius,'#b27736')+oval(220,trayY,plate*scale,trayRadius,'#ffe4b8');
+ for(const {r,y} of lower.reverse()){
+   const radius=r*scale,top=topY+(243-y-height)*scale,h=height*scale,ry=radius*.2;
+   art+='<g class="tier"><rect x="'+(220-radius)+'" y="'+top+'" width="'+radius*2+'" height="'+h+'" fill="'+base+'"/>';
+   art+=oval(220,top+h,radius,ry,base)+oval(220,top+h*.84,radius,ry,'#ffe0bd');
+   art+=oval(220,top+h*.67,radius,ry,base)+oval(220,top,radius,ry,'#fff6dc');
+   if(h>23)for(let j=0;j<15;j++){
+     const a=j*Math.PI/14,x=220+(radius-10)*Math.cos(a),v=top+ry*Math.sin(a);
+     art+=decoration(j%2?tigerFruit:4,x,v,Math.min(.61,h/64));
+     art+=oval(x,v+h*.38,2.2,2.2,'#bd8337');
    }
+   art+='</g>';
  }
- return art;
+ return art+'<g class="tier" transform="translate('+(220-220*scale)+' '+topY+') scale('+scale+')">';
 }
 function bunnyGift(occupied){
  if(topping>=fruitNames.length)return topping;
@@ -84,7 +102,7 @@ function draw(){
  for(const [id,active] of [['flavors',flavor],['fruitRow',topping],['toppings',topping-fruitNames.length]])Array.from($(id).querySelectorAll('button')).forEach((b,i)=>b.setAttribute('aria-pressed',i===active));
  $('undo').disabled=!historyStack.length;$('clear').disabled=!stickers.length;
  let svg='<defs><linearGradient id="icing" x2="0" y2="1"><stop stop-color="'+light+'"/><stop offset="1" stop-color="'+base+'"/></linearGradient><linearGradient id="shade"><stop stop-color="#842915" stop-opacity=".17"/><stop offset=".35" stop-color="#fff" stop-opacity=".07"/><stop offset=".66" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#722500" stop-opacity=".22"/></linearGradient><radialGradient id="glow"><stop stop-color="#ffe079" stop-opacity=".85"/><stop offset="1" stop-color="#ffbc41" stop-opacity="0"/></radialGradient></defs>';
- if(mode!=='options')svg+=flatTiers(base)+'<g transform="translate(88 28) scale(.6 .54)">';
+ if(mode!=='options')svg+=flatTiers(base);
  else svg+=oval(220,275,201,68,'#87492324')+oval(220,262,202,74,'#cd9775')+oval(220,256,202,74,'#fff8e6')+oval(220,255,190,66,'#f3ceb0')+oval(220,254,186,63,'#ffefdf');
  svg+=oval(220,243,164,63,edge)+band(133,241,crumb)+band(133,210,'#fff1da')+band(133,192,crumb)+band(133,241,'url(#shade)');
  for(let i=0;i<11;i++){
@@ -108,6 +126,9 @@ function draw(){
  if(mode==='options')svg+='<ellipse class="hit" cx="220" cy="132" rx="164" ry="65" fill="transparent" tabindex="0" role="button" aria-label="加装饰"/>';
  stickers.forEach(({i,x,y,a},j)=>{svg+='<g data-id="'+j+'" style="cursor:pointer">'+oval(x,y+10,16,6,'#9e47322a')+decoration(i,x,y,1,a)+'</g>'});
  if(mode!=='options')svg+=flatCandles()+'</g>';
+ const title=mode==='options'?'生日蛋糕':cakeTiers+' 层生日蛋糕';
+ $('cake').setAttribute('aria-label',title);
+ $('model').setAttribute('aria-label',title+'，按左右方向键旋转'+(mode==='options'?'，回车添加装饰':mode==='wish'?'，回车吹灭蜡烛':''));
  $('cake').innerHTML=svg;
  render3D?.();
 }
@@ -161,7 +182,7 @@ function stage(next){
  document.body.classList.toggle('finale',mode==='celebrate');
  lit=candlePlan().map(()=>mode==='wish');
  $('greeting').innerHTML=mode==='wish'?'闭上眼睛，<em>许个愿吧！</em>':'啃啃宝贝，<em>生日快乐！</em>';
- $('hint').textContent=mode==='options'?'选好装饰，点蛋糕放上去，再点一下就能取下':mode==='wish'?'点灭火苗，或长按下方按钮一口气吹灭':'今天的每一颗爱心，都是送给你的。';
+ $('hint').textContent=mode==='options'?'选好装饰，点蛋糕放上去，再点一下就能取下':mode==='wish'?cakeTiers+' 层生日蛋糕，轻点火苗或长按按钮吹灭':'今天的每一颗爱心，都是送给你的。';
  draw();
 }
 function finishWish(){stage('celebrate');playFinale()}
@@ -194,12 +215,15 @@ function helpCake(who){
  const target={x:tx,y:ty,i};incoming.add(target);
  const [u,v]=$('model').hidden?[tx/440,ty/350]:giftTarget(tx,ty);
  const dx=to.x+to.width*u-from.x-from.width*.5,dy=to.y+to.height*v-from.y-from.height*.5;
- const placeGift=()=>{incoming.delete(target);gift.remove();if(mode==='options'&&!$('bakery').hidden)add(tx,ty,i)};
- if(!gift.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)placeGift();
- else gift.animate([{transform:'scale(.4)'},{transform:'translate('+dx*.5+'px,'+(dy*.5-76)+'px) rotate(160deg)'},{transform:'translate('+dx+'px,'+dy+'px) rotate(360deg)'}],{duration:490,easing:'ease-in-out'}).onfinish=placeGift;
+ target.deliver=()=>{
+   if(!incoming.delete(target))return;
+   gift.remove();add(tx,ty,i);
+ };
+ if(!gift.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)target.deliver();
+ else gift.animate([{transform:'scale(.4)'},{transform:'translate('+dx*.5+'px,'+(dy*.5-76)+'px) rotate(160deg)'},{transform:'translate('+dx+'px,'+dy+'px) rotate(360deg)'}],{duration:490,easing:'ease-in-out'}).onfinish=target.deliver;
 }
 for(const who of ['tiger','bunny'])$(who).onclick=()=>helpCake(who);
-$('light').onclick=$('relight').onclick=()=>stage('wish');
+$('relight').onclick=()=>stage('wish');
 $('edit').onclick=()=>stage('options');
 function startHold(){
  if(hold||mode!=='wish')return;
@@ -428,6 +452,7 @@ window.addEventListener('pagehide',leaveGame);
 window.addEventListener('blur',leaveGame);
 function activity(page){
  if(!$(page).hidden)return;
+ for(const gift of incoming)gift.deliver();
  if(mode==='celebrate')stopFinale();
  leaveGame();$('confetti').replaceChildren();
  for(const [section,tab] of [['bakery','bakeTab'],['game','playTab'],['merge','mergeTab'],['pairs','pairsTab'],['stack','stackTab']]){
@@ -450,11 +475,10 @@ function selectCandle(){
  input.value=input.value.replace(/[^0-9]/g,'').slice(0,4);
  candleText=input.value||'♥';
  $('love').setAttribute('aria-pressed',!input.value);
- $('light').innerHTML='点亮'+(input.value?' '+input.value+' ':'')+'蜡烛 <span>→</span>';
 }
 $('digits').oninput=selectCandle;
 $('love').onclick=()=>{$('digits').value='';selectCandle()};
-$('digits').onkeydown=e=>{if(e.key==='Enter'){$('digits').blur();stage('wish')}};
+$('digits').onkeydown=e=>{if(e.key==='Enter'){$('digits').blur();$('toStack').click()}};
 selectCandle();
 const quiet=matchMedia('(prefers-reduced-motion: reduce)');
 for(let i=0;i<42;i++){

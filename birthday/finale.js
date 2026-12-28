@@ -14,8 +14,11 @@ function stopFinale(){
 }
 function tierCloud(){
  const points=[];
- for(const [radius,base,height] of [[168,-102,51],[132,-51,51],[96,0,76]]){
-   for(let j=0;j<1800;j++){
+ const plan=tierPlan();
+ const tiers=[...plan.lower,{r:158,y:0}];
+ for(const {r,y} of tiers){
+   const radius=r*plan.scale,base=y*plan.scale,height=(y===0?125:plan.height)*plan.scale;
+   for(let j=0;j<5400/tiers.length;j++){
      const angle=Math.random()*Math.PI*2;
      const v=j%4===0?0:j%4===1?1:Math.random();
      points.push([radius*Math.cos(angle),base+v*height,radius*Math.sin(angle),v<.3?2:0]);
@@ -25,7 +28,7 @@ function tierCloud(){
    const path=new Path2D(outlines[ch]);
    const pen=document.createElement('canvas').getContext('2d');
    for(let u=0;u<60;u+=2)for(let v=0;v<85;v+=2){
-     if(pen.isPointInPath(path,u,v,'evenodd'))points.push([.61*(x+(u-30)*scale),78+(84-v)*scale*.61,0,2]);
+     if(pen.isPointInPath(path,u,v,'evenodd'))points.push([plan.scale*(x+(u-30)*scale),plan.scale*(130+(84-v)*scale),0,2]);
    }
  }
  return {points,yaw:0};
@@ -64,6 +67,7 @@ function playFinale(){
  const c=dust.getContext('2d');
  if(!c){shower();fireworkShow();return}
  const {points,yaw}=!$('model').hidden&&sampleCake?sampleCake():tierCloud();
+ const {center}=tierPlan();
  const targets=greetingDots();
  if(!targets.length||!points.length){shower();fireworkShow();return}
  const sprites=['#ffe5b4','#ffb548','#ff6b79','#ff9fae','#bdbbff','#adf9a8'].map(glowSprite);
@@ -102,7 +106,7 @@ function playFinale(){
    const flyTime=Math.max(0,t-1.4);
    for(const p of cloud){
      const depth=p.z*ca-p.x*sa;
-     const x=p.x*ca+p.z*sa,y=(22-p.y)*.98+depth*.2;
+     const x=p.x*ca+p.z*sa,y=(center-p.y)*.98+depth*.2;
      const dt=Math.max(0,flyTime-p.seed*.25);
      const blast=1-Math.exp(-dt*2.6);
      const gather=ease(unit((t-2.46-p.seed*.54)/1.42));

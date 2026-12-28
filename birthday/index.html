@@ -8,6 +8,7 @@ layout: null
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#fff5df">
+<link rel="preload" as="image" href="tiger-snacks.webp">
 <title>啃啃宝贝，生日快乐！</title>
 <style>{% include_relative friends.css %}
 {% include_relative party.css %}</style>
@@ -22,13 +23,13 @@ layout: null
 <nav aria-label="生日活动">
   <button id="bakeTab" aria-pressed="true"><span>01</span>做蛋糕</button>
   <i></i>
-  <button id="playTab" aria-pressed="false"><span>02</span>接爱心</button>
+  <button id="stackTab" aria-pressed="false"><span>02</span>叠蛋糕</button>
   <i></i>
-  <button id="mergeTab" aria-pressed="false"><span>03</span>合虎虎</button>
+  <button id="playTab" aria-pressed="false"><span>03</span>接爱心</button>
   <i></i>
-  <button id="pairsTab" aria-pressed="false"><span>04</span>翻翻乐</button>
+  <button id="mergeTab" aria-pressed="false"><span>04</span>合虎虎</button>
   <i></i>
-  <button id="stackTab" aria-pressed="false"><span>05</span>叠蛋糕</button>
+  <button id="pairsTab" aria-pressed="false"><span>05</span>翻翻乐</button>
 </nav>
 <section id="bakery">
   <div class="salon">✦　Pâtisserie de Minuit　✦</div>
@@ -65,7 +66,7 @@ layout: null
     </div>
     <div class="actions">
       <button id="undo" class="small" aria-label="撤销装饰" title="撤销装饰"><svg viewBox="0 0 24 24"><path d="M4 10L10 4M4 10l6 6M4 10h10a5 5 0 0 1 0 10h-3"/></svg></button>
-      <button class="primary" id="light">点亮蜡烛 <span>→</span></button>
+      <button class="primary" id="toStack">去叠蛋糕 <span>→</span></button>
       <button id="clear" class="small" aria-label="清空装饰" title="清空装饰"><svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg></button>
     </div>
   </div>
@@ -144,16 +145,16 @@ layout: null
     <div id="cards"></div>
   </div>
   <div id="pairStatus" role="status"></div>
-  <div class="route"><button class="plain" id="shuffle">重新洗牌</button><button id="toStack" class="primary" hidden>叠蛋糕 →</button></div>
+  <div class="route"><button class="plain" id="shuffle">重新洗牌</button><button id="toBakery" class="primary" hidden>回到蛋糕 →</button></div>
 </section>
 <section id="stack" hidden>
   <h1>奶油<em>叠叠高</em></h1>
-  <p>点一下落下蛋糕，只有对齐的部分能留下</p>
+  <p>对准虚线，点一下落下。叠几层，就用几层许愿！</p>
   <div class="bonus">
     <div class="score"><span id="floors"></span><b id="streak"></b><span id="high"></span></div>
     <button id="tower" aria-label="点画面开始或放下蛋糕"><canvas id="kitchen" width="800" height="820"></canvas></button>
   </div>
-  <div class="route"><button class="primary" id="dropLayer">开始叠蛋糕</button><button class="plain" id="toFinale" hidden>生日祝福 →</button></div>
+  <div class="route"><button class="primary" id="dropLayer">开始叠蛋糕</button><button class="plain" id="light" hidden>点亮蜡烛 →</button></div>
   <div id="stackStatus" role="status"></div>
 </section>
 <aside id="wallet" hidden>
@@ -168,6 +169,6 @@ layout: null
 <script>{% include_relative merge.js %}</script>
 <script>{% include_relative bonus.js %}</script>
 <script defer src="engine/three.min.js"></script>
-<script defer src="model.js?v=6"></script>
+<script defer src="model.js?v=8"></script>
 </body>
 </html>

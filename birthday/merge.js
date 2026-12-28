@@ -5,23 +5,10 @@ const faces={
  256:['双心虎虎','double'],512:['飞吻虎虎','kiss'],
  1024:['抱心虎虎','hug'],2048:['生日虎虎','crown']
 };
-function snackFace(nibble){
- const eyes=nibble?'<path d="m25 39 8 4-8 4m50-8-8 4 8 4" fill="none"/>'
- :'<g fill="#704e43" stroke="none"><circle cx="29" cy="43" r="4"/><circle cx="71" cy="43" r="4"/></g>';
- const food=nibble?'<path d="M43 61Q46 69 53 65Q57 73 65 69Q76 91 51 94C24 93 26 65 43 61" fill="#d9944b"/><path d="m43 74 2 1m10 9 2-2m-10 4h1m11-25h1m7-6h1"/>'
- :'<path d="M48 89Q17 53 49 62Q85 50 54 89Q51 93 48 89" fill="#ff5361"/><path fill="#97c766" d="m38 61 4-4 7 2 6-5 6 7-10 5Z"/><path stroke="#ffedac" stroke-width="3" d="M44 71h.1m12 0h.1m-6 8h.1"/>';
- return '<svg aria-hidden="true" viewBox="0 0 100 100" fill="#ffd58a" stroke="#704e43" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">'+
- '<path d="M15 29C3 11 27-1 35 16Q50 13 65 16C74 0 95 12 85 28Q92 35 94 48Q106 68 73 72Q74 94 50 91Q24 95 27 72Q-3 70 6 49Q7 38 15 29Z"/>'+
- '<path fill="#ffecc0" stroke="none" d="M19 23Q12 13 23 13L30 18ZM72 18Q90 8 81 24Z"/>'+
- '<path d="M46 22H54M50 22V33M47 27H53M44 33H56M6 48l7 4m-7 5 8 4m80-13-7 4m7 5-8 4M48 45h4"/>'+
- '<g fill="#ffad52" stroke="none"><circle cx="22" cy="52" r="8"/><circle cx="78" cy="52" r="8"/></g>'+eyes+
- (nibble?'<path d="M44 53q7-4 7 1t6 0" fill="none"/>':'<path d="M43 52Q50 71 57 52Z" fill="#ec8072"/>')+
- '<g class="snack">'+food+'<ellipse cx="30" cy="77" rx="8" ry="7"/><ellipse cx="70" cy="77" rx="8" ry="7"/></g></svg>';
-}
 const portraits={};
 for(const [n,[name,pose]] of Object.entries(faces)){
  const snack=pose==='bite'||pose==='nibble';
- portraits[n]='<span role="img" aria-label="'+name+'" class="portrait '+(snack?'':'friend ')+pose+'">'+(snack?snackFace(pose==='nibble'):'')+'</span>';
+ portraits[n]='<span role="img" aria-label="'+name+'" class="portrait '+(snack?'snack ':'friend ')+pose+'"></span>';
 }
 const batchSize=256,portion=8;
 const fees={16:1,32:2,64:4,128:7,256:12,512:23,1024:47,2048:220};
