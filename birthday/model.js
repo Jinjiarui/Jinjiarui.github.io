@@ -57,11 +57,46 @@
    batch.get(geo).push([helper.matrix.clone(),new T.Color(c),tag]);
  }
  const ball=(...args)=>put(sphere,...args);
+ // Build the lower tiers below the decorated top so all user placements survive.
+ const gilt=new T.MeshStandardMaterial({roughness:.28,metalness:.36,emissive:0x673009,emissiveIntensity:.28});
+ const trim=new T.TorusGeometry(1,.009,8,112);
+ function patisserie(top,base,sauce){
+   put(peg,0xae693b,0,-182,0,312,13,312);
+   put(peg,0xffefcd,0,-172,0,320,9,320);
+   for(const rad of [297,316])put(trim,0xffc864,0,-167,0,rad,rad,rad,Math.PI/2);
+   for(const [r,y,count] of [[276,-168,18],[217,-84,14]]){
+     put(peg,top,0,y+42,0,r,84,r);
+     put(peg,base,0,y+24,0,r+1,25,r+1);
+     put(peg,0xfff2db,0,y+82,0,r+1,6,r+1);
+     for(const h of [13,36])put(trim,0xffcb67,0,y+h,0,r+2,r+2,r+2,Math.PI/2);
+     for(let j=0;j<count;j++){
+       const a=j*2*Math.PI/count,cs=Math.cos(a),sn=Math.sin(a);
+       const x=(r-26)*cs,z=(r-26)*sn;
+       if(j%2===0){
+         put(berry,0xe7324a,x,y+100,z,15,19,15,0,0,.19);
+         for(let k=0;k<3;k++)ball(0x80a646,x,y+117,z,11,2,4,0,k*1.04);
+       }else ball(0x444275,x,y+96,z,13,12,13);
+       const b=a+Math.PI/count;
+       put(cream,0xffeed3,(r-24)*Math.cos(b),y+99,(r-24)*Math.sin(b),20,18,20,0,-b);
+       // Scalloped pearl garlands with a gold sugar bead at each pin.
+       for(let k=0;k<9;k++){
+         const angle=a+k*2*Math.PI/(count*9),sz=k?4.3:7;
+         ball(k?0xffdf9f:sauce,(r+2)*Math.cos(angle),y+70-19*Math.sin(Math.PI*k/9),(r+2)*Math.sin(angle),sz,sz,sz);
+       }
+       for(let k=0;k<3;k++){
+         const angle=a+k*2*Math.PI/(count*3);
+         put(cream,0xffebd9,r*Math.cos(angle),y+8,r*Math.sin(angle),13,10,13,0,-angle);
+       }
+     }
+   }
+ }
  function cakeBody(){
    const [,top,base,sauce,crumb]=flavors[flavor];
-   put(peg,0xf3bba5,0,-9,0,194,10,194);
-   put(peg,0xfff6e4,0,-3,0,199,9,199);
-   put(ring,0xf9c980,0,2,0,1.06,1.06,1.06,Math.PI/2);
+   if(mode==='options'){
+     put(peg,0xf3bba5,0,-9,0,194,10,194);
+     put(peg,0xfff6e4,0,-3,0,199,9,199);
+     put(ring,0xf9c980,0,2,0,1.06,1.06,1.06,Math.PI/2);
+   }else patisserie(top,base,sauce);
    put(peg,flavor===0?0xf89ba5:crumb,0,56,0,156,108,156);
    // Sugar pearls at the base and tiny, stable sprinkles across the frosting.
    for(let k=0;k<96;k++){
@@ -84,7 +119,7 @@
      tag={fruit:j};
      let u=(x-220)*.94,v=(y-132)*2.32;
      if(mode!=='options' && Math.abs(v)<33 && Math.abs(u)<candleText.length*35+16){
-       v=v<0?-42:48;
+       v=-42;
      }
      if(i===0){
        put(berry,0xf4414b,u,144,v,19,22,19,.17,0,a*.006);
@@ -174,7 +209,7 @@
      waxBody.userData.wick=j;root.add(waxBody);
      put(peg,0x523024,x,y+5,z,1.32,12,1.32);
      if(lit[j]){
-       const light=new T.PointLight(0xffa04b,6600,185);
+       const light=new T.PointLight(0xffa04b,3600,160);
        light.position.set(x,y+24,z+6);root.add(light);
        const glow=new T.Sprite(haloMat);
        glow.position.set(x,y+24,z+9);glow.scale.set(132,132,1);root.add(glow);
@@ -221,16 +256,17 @@
    if(mode==='wish' && lastMode!=='wish'){spin=0;root.rotation.y=0}
    lastMode=mode;
    const sceneNight=mode!=='options';
-   camera.position.set(0,sceneNight?418:497,905);
-   camera.lookAt(0,sceneNight?111:84,0);camera.updateMatrixWorld();
-   ambient.intensity=mode==='wish' ? .48 : sceneNight?1.1:1.74;
+   root.scale.setScalar(sceneNight ? .61 : 1);
+   camera.position.set(0,sceneNight?207:497,905);
+   camera.lookAt(0,sceneNight?22:84,0);camera.updateMatrixWorld();
+   ambient.intensity=mode==='wish' ? .76 : sceneNight?1.1:1.74;
    rim.intensity=sceneNight ? .56 : 1.28;
-   key.intensity=mode==='wish'? .48 : sceneNight? 1.34 : 1.86;
+   key.intensity=mode==='wish'? .93 : sceneNight? 1.34 : 1.86;
    for(const obj of root.children)if(obj.isInstancedMesh)obj.dispose();
    root.clear();batch.clear();flames=[];
    cakeBody();candles();
    for(const [geometry,instances] of batch){
-     const mesh=new T.InstancedMesh(geometry,geometry===fire?flat:matte,instances.length);
+     const mesh=new T.InstancedMesh(geometry,geometry===trim?gilt:geometry===fire?flat:matte,instances.length);
      mesh.userData.targets=[];
      instances.forEach(([m,c,id],k)=>{mesh.setMatrixAt(k,m);mesh.setColorAt(k,c);mesh.userData.targets.push(id)});
      root.add(mesh);

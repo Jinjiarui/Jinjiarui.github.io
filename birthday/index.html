@@ -24,15 +24,31 @@ layout: null
   <i></i>
   <button id="playTab" aria-pressed="false"><span>02</span>接爱心</button>
   <i></i>
-  <button id="mergeTab" aria-pressed="false"><span>03</span>合甜点</button>
+  <button id="mergeTab" aria-pressed="false"><span>03</span>合虎虎</button>
+  <i></i>
+  <button id="pairsTab" aria-pressed="false"><span>04</span>翻翻乐</button>
+  <i></i>
+  <button id="stackTab" aria-pressed="false"><span>05</span>叠蛋糕</button>
 </nav>
 <section id="bakery">
+  <div class="salon">✦　Pâtisserie de Minuit　✦</div>
   <h1 id="greeting">啃啃宝贝，<em>生日快乐！</em></h1>
   <p id="hint">选个口味，点一下蛋糕放上喜欢的装饰</p>
   <div class="scene">
     <button id="tiger" class="friend tiger" aria-label="请虎虎帮忙"></button>
     <button id="bunny" class="friend bunny" aria-label="请兔兔帮忙"></button>
     <svg id="cake" viewBox="0 0 440 350" role="group" aria-label="生日蛋糕"></svg>
+    <svg id="cloche" aria-hidden="true" viewBox="0 0 440 350">
+      <defs>
+        <linearGradient id="brass"><stop stop-color="#a3622b"/><stop offset=".17" stop-color="#ffedac"/><stop offset=".35" stop-color="#b67033"/><stop offset=".73" stop-color="#ffe2a0"/><stop offset="1" stop-color="#a46222"/></linearGradient>
+        <linearGradient id="glass"><stop stop-color="#fde3c7" stop-opacity=".58"/><stop offset=".09" stop-color="#fff6da" stop-opacity=".18"/><stop offset=".4" stop-color="#ffe3c2" stop-opacity=".03"/><stop offset=".8" stop-color="#c3acb4" stop-opacity=".12"/><stop offset="1" stop-color="#fff1ce" stop-opacity=".48"/></linearGradient>
+      </defs>
+      <path d="M26 300V175C28 80 94 12 220 12S412 80 414 175V300A194 34 0 0 1 26 300Z" fill="url(#glass)" stroke="#ffeabf" stroke-width="2"/>
+      <path d="M28 300a192 34 0 0 0 384 0" fill="none" stroke="url(#brass)" stroke-width="9"/>
+      <path d="M56 186Q51 79 160 40M384 222v38" fill="none" stroke="#fffcf3" stroke-opacity=".43" stroke-width="11" stroke-linecap="round"/>
+      <path d="M69 116Q81 77 125 59M384 112q14 28 12 92" fill="none" stroke="#fffce7" stroke-width="3" stroke-linecap="round"/>
+      <g fill="url(#brass)"><ellipse cx="220" cy="14" rx="26" ry="6"/><circle cx="220" cy="2" r="14"/></g>
+    </svg>
     <canvas id="model" hidden aria-label="生日蛋糕，按左右方向键旋转，回车添加装饰" tabindex="0"></canvas>
   </div>
   <div id="tools"><button id="view" hidden>切换 2D</button><span id="tip" aria-live="polite"></span></div>
@@ -59,7 +75,7 @@ layout: null
   </div>
   <div class="tray center" id="celebrate" hidden>
     <strong>愿你许下的心愿，都慢慢实现。</strong>
-    <div class="choices"><button class="primary" id="continue">接爱心</button><button class="primary" id="goMerge">合甜点</button></div>
+    <div class="choices"><button class="primary" id="continue">接爱心</button><button class="primary" id="goMerge">合虎虎</button></div>
     <button id="relight" class="sub">再许一次愿</button>
   </div>
 </section>
@@ -93,29 +109,49 @@ layout: null
   <div id="live" hidden><b id="wave"></b><button id="pause" class="plain" hidden>暂停</button></div>
 </section>
 <section id="merge" hidden>
-  <h1>甜点<em>合合乐</em></h1>
-  <p>从 8 合到 2048，每三步多出一块</p>
+  <h1>虎虎<em>合合乐</em></h1>
+  <p>滑动合并相同表情，每三步多出一只</p>
   <div class="boxGame">
     <div class="score"><span id="left"></span><span id="combo" aria-live="polite"></span><b id="jar"></b></div>
-    <div id="board" tabindex="0" role="group" aria-label="滑动或按方向键移动甜点"></div>
+    <div id="board" tabindex="0" role="group" aria-label="滑动或按方向键合并相同角色"></div>
     <div id="mergeDone" hidden>
       <h2 id="mergeTitle"></h2>
       <p id="payInfo"></p>
       <strong id="earned"></strong>
-      <button id="newBatch" class="primary">再来一盘</button>
+      <button id="newBatch" class="primary">再来一局</button>
     </div>
   </div>
   <div id="batchActions">
-    <button id="payTable" class="plain">合并奖励</button>
-    <button id="arrange" class="plain" hidden>整理托盘</button>
+    <button id="payTable" class="plain">表情图鉴</button>
+    <button id="arrange" class="plain" hidden>整理棋盘</button>
     <button id="bank" class="primary">结算本局</button>
   </div>
   <dialog id="recipe">
-    <h2>甜点红包</h2>
+    <h2>表情图鉴</h2>
     <p id="recipeText"></p>
     <div id="fees"></div>
-    <button class="primary" id="closeHelp">开始合甜点</button>
+    <button class="primary" id="closeHelp">知道啦</button>
   </dialog>
+</section>
+<section id="pairs" hidden>
+  <h1>表情<em>翻翻乐</em></h1>
+  <p>找出 8 对一样的表情，试试 16 步内完成</p>
+  <div class="bonus">
+    <div class="score"><span id="moves"></span><b id="paired"></b><span id="pairBest"></span></div>
+    <div id="cards"></div>
+  </div>
+  <div id="pairStatus" role="status"></div>
+  <button class="plain" id="shuffle">重新洗牌</button>
+</section>
+<section id="stack" hidden>
+  <h1>奶油<em>叠叠高</em></h1>
+  <p>点一下落下蛋糕，只有对齐的部分能留下</p>
+  <div class="bonus">
+    <div class="score"><span id="floors"></span><b id="streak"></b><span id="high"></span></div>
+    <button id="tower" aria-label="点画面开始或放下蛋糕"><canvas id="kitchen" width="800" height="820"></canvas></button>
+  </div>
+  <button class="primary" id="dropLayer">开始叠蛋糕</button>
+  <div id="stackStatus" role="status"></div>
 </section>
 <aside id="wallet" hidden>
   <div>生日红包 <strong id="balance" aria-live="polite"></strong><span id="breakdown"></span></div>
@@ -126,7 +162,8 @@ layout: null
 <script>{% include_relative candle.js %}</script>
 <script>{% include_relative party.js %}</script>
 <script>{% include_relative merge.js %}</script>
+<script>{% include_relative bonus.js %}</script>
 <script defer src="engine/three.min.js"></script>
-<script defer src="model.js?v=3"></script>
+<script defer src="model.js?v=5"></script>
 </body>
 </html>
