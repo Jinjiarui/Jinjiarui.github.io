@@ -230,6 +230,54 @@
    const p=root.localToWorld(new T.Vector3((x-220)*.94,height,(y-132)*2.32)).project(camera);
    return [(1+p.x)/2,(1-p.y)/2];
  };
+ // Sample local surfaces, including the real toppings, before projecting the
+ // rotating point cloud. Avoid a WebGL readback on mobile.
+ sampleCake=()=>{
+   spin=0;
+   const points=[],p=new T.Vector3();
+   const emit=(x,y,z,m,tint)=>{
+     p.set(x,y,z).applyMatrix4(m).multiplyScalar(root.scale.x);
+     points.push([p.x,p.y,p.z,tint]);
+   };
+   for(const [geo,instances] of batch){
+     for(const [m,color,tag] of instances){
+       const {r,g,b}=color;
+       const tint=b>r&&b>g?4:g>r?5:r>g*2?2:b<.28?1:0;
+       if(geo===peg){
+         const rad=Math.hypot(...m.elements.slice(0,3)),h=m.elements[5];
+         if(rad<5&&!tag)continue;
+         // Rings of icing and the exposed sides of the sponge.
+         const n=Math.round(rad*2.5+h);
+         for(let k=0;k<n;k++){
+           const a=k*2.399963,edge=k%4;
+           emit(Math.cos(a),edge===0 ? .5 :edge===1?-.5:Math.random()-.5,Math.sin(a),m,tint);
+         }
+       }else if(geo===trim){
+         for(let k=0;k<210;k++){
+           const a=k*Math.PI/105;
+           emit(Math.cos(a),Math.sin(a),0,m,1);
+         }
+       }else{
+         const pos=geo.attributes.position;
+         const size=Math.hypot(...m.elements.slice(0,3));
+         const n=geo===icing?600:tag&&size>6?42:geo===cream||geo===berry?14:2;
+         for(let k=0;k<n;k++){
+           const j=Math.floor(Math.random()*pos.count);
+           emit(pos.getX(j),pos.getY(j),pos.getZ(j),m,tint);
+         }
+       }
+     }
+   }
+   for(const obj of root.children){
+     if(obj.userData.wick===undefined)continue;
+     obj.updateMatrix();
+     const v=obj.geometry.attributes.position;
+     for(let j=0;j<v.count;j+=Math.max(1,Math.floor(v.count/440))){
+       emit(v.getX(j),v.getY(j),v.getZ(j),obj.matrix,2);
+     }
+   }
+   return {points,yaw:root.rotation.y};
+ };
  const cast=new T.Raycaster();
  function render(now){
    raf=0;

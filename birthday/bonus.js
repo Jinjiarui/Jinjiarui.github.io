@@ -1,6 +1,11 @@
 // Bonus games deliberately keep their records separate from the birthday envelope.
-$('pairsTab').onclick=()=>activity('pairs');
-$('stackTab').onclick=()=>activity('stack');
+$('pairsTab').onclick=$('toPairs').onclick=()=>activity('pairs');
+$('stackTab').onclick=$('toStack').onclick=()=>activity('stack');
+$('toFinale').onclick=()=>{
+ activity('bakery');
+ stage('celebrate');
+ playFinale();
+};
 function record(key,score,better){
  try{
    const previous=Number(sessionStorage.getItem(key));
@@ -37,6 +42,7 @@ function record(key,score,better){
      for(const c of [other,card]){c.classList.add('matched');c.disabled=true}
      $('pairStatus').textContent=faces[card.dataset.face][0]+' 配对成功！';
      if(found===8){
+       $('toStack').hidden=false;
        best=record(bestKey,turns,Math.min);
        $('pairStatus').textContent=turns+' 步集齐啦！'+(turns<=16?'记忆挑战成功 ♡':'再试试 16 步挑战吧');
        shower();
@@ -48,7 +54,7 @@ function record(key,score,better){
    stats();
  }
  function shuffle(){
-   conceal();first=null;turns=found=0;
+   conceal();first=null;turns=found=0;$('toStack').hidden=true;
    const choices=Object.keys(faces).slice(0,8);
    const pack=choices.concat(choices);
    for(let i=pack.length-1;i>0;i--){
@@ -59,7 +65,7 @@ function record(key,score,better){
    pack.forEach((n,i)=>{
      const card=document.createElement('button');
      card.dataset.face=n;card.dataset.place=i+1;
-     card.innerHTML='<span class="back" aria-hidden="true">♥</span><span class="front" aria-hidden="true">'+portraits[n]+'</span>';
+     card.innerHTML='<span class="back" aria-hidden="true"><svg viewBox="0 0 60 54"><path fill="#fff5d8" d="M30 48C26 46 6 33 6 19C6 5 22 2 30 13C38 2 54 5 54 19C54 33 34 46 30 48Z"/><path fill="none" stroke="#ffd09e" stroke-width="4" stroke-linecap="round" d="M14 19Q15 13 20 14"/></svg></span><span class="front" aria-hidden="true">'+portraits[n]+'</span>';
      card.onclick=()=>reveal(card);flip(card,false);grid.append(card);
    });
    stats();$('pairStatus').textContent='点两张卡片，看看谁藏在里面';
@@ -147,7 +153,7 @@ function previewTower(){
 function placeLayer(){
  const status=$('stackStatus'),button=$('dropLayer');
  if(stackState!=='running'){
-   if(stackState==='over')newTower();
+   if(stackState==='over'){newTower();$('toFinale').hidden=true}
    stackState='running';lastFrame=performance.now();
    button.textContent='落下蛋糕';status.textContent='看准时机，点蛋糕也能落下';
    if(!frame)frame=requestAnimationFrame(towerLoop);
@@ -175,12 +181,12 @@ function landLayer(){
    status.textContent='剩下 '+Math.max(0,Math.round(w/208*100))+'% 宽度';
  }
  if(w<1){
-   stackState='over';button.textContent='再来一次';
+   $('toFinale').hidden=false;stackState='over';button.textContent='再来一次';
    status.textContent='叠了 '+(layers.length-1)+' 层！再来挑战一下吧';
  }else{
    layers.push({x,w});phase=layers.length%2?0:Math.PI;
    tallest=record('birthday-tower',layers.length-1,Math.max);
-   if(layers.length===13){shower();status.textContent='十二层生日蛋糕！继续挑战纪录吧'}
+   if(layers.length===13){$('toFinale').hidden=false;shower();status.textContent='十二层生日蛋糕！继续挑战纪录吧'}
  }
  towerStats();paintStack();
 }

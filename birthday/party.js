@@ -21,7 +21,7 @@ const icons=[
  Array.from({length:5},(_,i)=>'<ellipse cy="-11" rx="9" ry="11" transform="rotate('+i*72+')" fill="#ff98a3"/>').join('')+'<circle r="8" fill="#ffc948"/>'
 ];
 const decoration=(i,x,y,s=1,a=0)=>'<g transform="translate('+x+' '+y+') rotate('+a+') scale('+s+')">'+icons[i]+'</g>';
-let flavor=0,topping=0,mode='options',lit=[],stickers=[],historyStack=[],render3D,giftTarget;
+let flavor=0,topping=0,mode='options',lit=[],stickers=[],historyStack=[],render3D,giftTarget,sampleCake;
 const incoming=new Set();
 function defaultFruit(){
  return [[109,137,-26],[155,109,-14],[217,99,9],[281,109,21],[331,137,29],[271,168,22],[151,167,-25]].map(([x,y,a])=>({i:topping,x,y,a}));
@@ -67,7 +67,16 @@ function flatTiers(base){
  }
  return art;
 }
+function bunnyGift(occupied){
+ if(topping>=fruitNames.length)return topping;
+ const count=occupied.filter(s=>s.i>=fruitNames.length).length;
+ return fruitNames.length+count%decorations.length;
+}
 function draw(){
+ if(mode==='options'){
+   const next=bunnyGift(stickers)-fruitNames.length;
+   $('tip').textContent='点虎虎递水果，点兔兔'+['撒星星','挤奶油','放小花'][next];
+ }
  if(mode==='options' && stickers.length<36)$('hint').textContent=$('model').hidden?'选好装饰，点蛋糕放上去，再点一下就能取下':'左右滑动旋转蛋糕，轻点添加或取下装饰';
  const [,light,base,dark,crumb,edge]=flavors[flavor];
  for(const [id,active] of [['flavors',flavor],['fruitRow',topping],['toppings',topping-fruitNames.length]])Array.from($(id).querySelectorAll('button')).forEach((b,i)=>b.setAttribute('aria-pressed',i===active));
@@ -137,13 +146,14 @@ function stopHold(){
  cancelAnimationFrame(hold);hold=0;$('wish').style.removeProperty('--air');
 }
 function stage(next){
+ if(mode==='celebrate')stopFinale();
  stopMic();stopHold();mode=next;
  $('cloche').classList.remove('reveal');
  if(next==='wish'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
    void $('cloche').offsetWidth;
    $('cloche').classList.add('reveal');
  }
- $('tip').textContent=mode==='options'?'点虎虎递水果，点兔兔撒星星':mode==='wish'?'点虎虎或兔兔，一起吹蜡烛':'点小伙伴，再放一次烟花';
+ if(mode!=='options')$('tip').textContent=mode==='wish'?'点虎虎或兔兔，一起吹蜡烛':'点小伙伴重播粒子烟花';
  for(const name of ['options','wish','celebrate'])$(name).hidden=name!==mode;
  document.body.classList.toggle('night',mode!=='options');
  document.body.classList.toggle('finale',mode==='celebrate');
@@ -152,7 +162,7 @@ function stage(next){
  $('hint').textContent=mode==='options'?'选好装饰，点蛋糕放上去，再点一下就能取下':mode==='wish'?'点灭火苗，或长按下方按钮一口气吹灭':'今天的每一颗爱心，都是送给你的。';
  draw();
 }
-function finishWish(){stage('celebrate');shower();fireworkShow()}
+function finishWish(){stage('celebrate');playFinale()}
 function blowOne(i){
  if(mode!=='wish'||!lit[i])return;
  puff(i);
@@ -164,10 +174,10 @@ function helpCake(who){
  friend.style.backgroundPosition=mode==='celebrate'?'100% 100%':mode==='wish'?'50% 50%':'0 100%';
  clearTimeout(friend.resetPose);
  friend.resetPose=setTimeout(()=>friend.style.removeProperty('background-position'),950);
- if(mode==='celebrate'){shower();fireworkShow();return}
+ if(mode==='celebrate'){playFinale();return}
  if(mode==='wish'){blowOne(tiger?lit.indexOf(true):lit.lastIndexOf(true));return}
  const occupied=[...stickers,...incoming];
- const i=tiger?(occupied.filter(s=>s.i<fruitNames.length).length%fruitNames.length):fruitNames.length;
+ const i=tiger?(occupied.filter(s=>s.i<fruitNames.length).length%fruitNames.length):bunnyGift(occupied);
  let best=-1,tx=220,ty=132;
  for(let j=0;j<90;j++){
    const a=Math.random()*2*Math.PI,r=Math.sqrt(Math.random());
@@ -370,7 +380,7 @@ function play(now){
  if(clock>=duration){
    $('live').hidden=true;gameState='result';settle('hearts',amount);$('drops').replaceChildren();$('pause').hidden=true;
    $('result').hidden=false;$('packet').hidden=false;
-   $('retry').hidden=$('reward').hidden=true;
+   $('heartNext').hidden=$('reward').hidden=true;
    $('summary').textContent='接到了 '+points+' 颗爱心，拆开你的生日红包吧！';
    $('packet').focus({preventScroll:true});return;
  }
@@ -388,7 +398,7 @@ $('resume').onclick=()=>{
  ticker=requestAnimationFrame(play);
 };
 $('packet').onclick=()=>{
- $('packet').hidden=true;$('reward').hidden=$('retry').hidden=false;
+ $('packet').hidden=true;$('reward').hidden=$('heartNext').hidden=false;
  const gold=round.filter(p=>p.caught&&p.type==='gold').length;
  const traps=round.filter(p=>p.caught&&p.type==='trap').length;
  $('summary').textContent=(amount===heartBonus?'完美通关！':'本局 +¥'+amount)+'\n粉心 × '+(points-gold)+'　金心 × '+gold+'　黑心 × '+traps;
@@ -416,6 +426,7 @@ window.addEventListener('pagehide',leaveGame);
 window.addEventListener('blur',leaveGame);
 function activity(page){
  if(!$(page).hidden)return;
+ if(mode==='celebrate')stopFinale();
  leaveGame();$('confetti').replaceChildren();
  for(const [section,tab] of [['bakery','bakeTab'],['game','playTab'],['merge','mergeTab'],['pairs','pairsTab'],['stack','stackTab']]){
    $(section).hidden=section!==page;$(tab).setAttribute('aria-pressed',section===page);
@@ -429,7 +440,7 @@ function activity(page){
 }
 $('bakeTab').onclick=()=>activity('bakery');
 $('playTab').onclick=$('continue').onclick=()=>activity('game');
-$('mergeTab').onclick=$('goMerge').onclick=()=>activity('merge');
+$('mergeTab').onclick=$('goMerge').onclick=$('toMerge').onclick=()=>activity('merge');
 ready();
 
 function selectCandle(){

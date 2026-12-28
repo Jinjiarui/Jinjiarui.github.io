@@ -110,7 +110,7 @@ body.night .sky{background:#100e21}
 @media(max-height:680px){nav{margin-bottom:10px}.scene{margin-block:0}#cake{width:min(83%,43svh)}.row button{height:36px}.center{min-height:0;gap:6px}#field{height:max(298px,49svh)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-.friend.dog{background-image:url('../apology/image/1.png');background-position:center;background-size:145%}
+.friend.dog{background-position:center;background-size:122%}
 #players{display:flex;gap:10px}
 #players button{width:clamp(76px,22vw,102px);background:#fff9ed;border:2px solid #f3d2b6;border-radius:20px;padding:4px 0 6px;font-size:15px}
 #players button[aria-pressed=true]{background:#ffede1;border-color:var(--red);box-shadow:0 3px 0 #ec8073;color:#ba3c3c}
@@ -375,3 +375,34 @@ nav button{white-space:nowrap}
 #bokeh{transition:opacity .22s}
 #cloche.reveal{animation-delay:.14s}
 @media(prefers-reduced-motion:reduce){#cloche.reveal{display:none}}
+
+/* The particle stage shares the cake's coordinate system, with a bleed for sparks. */
+#stardust{position:absolute;z-index:1;pointer-events:none;width:min(91%,93.8svh);aspect-ratio:616/490}
+@media(max-width:680px){#stardust{width:min(140%,79.8svh)}}
+@media(max-height:730px) and (min-width:681px){#stardust{width:min(91%,82.6svh)}}
+.starlit #cake,.starlit #model{opacity:0;pointer-events:none;transition:opacity .62s}
+.starlit #view,.starlit #tip{display:none}
+.starlit .scene:before{opacity:0}
+#replay,#backCake{font-size:14px;padding:7px 16px}
+#replay{color:#ffdfa9;border-color:#ffdfa97a}
+.starlit .scene button.friend{bottom:73%;width:17%;transition:bottom .5s,width .5s}
+@media(max-width:680px){.starlit .scene button.friend{bottom:78%}}
+
+.route{display:flex;align-items:center;justify-content:center;gap:10px}
+.route .primary{font-size:16px;padding:12px 18px}
+.route .plain{font-size:15px;padding:10px 16px}
+#stack .route{margin:20px auto 16px}
+#stack .route #dropLayer{margin:0;min-width:120px}
+#cards .back{background:linear-gradient(150deg,#ffd3bb,#ffa292);box-shadow:inset 0 0 0 3px #ffedda,0 3px #df836e;border-color:#ed957d}
+#cards .back svg{width:61%;filter:drop-shadow(0 2px 0 #d579677a)}
+#cards .front{overflow:hidden;background:#fff6e5;border-color:#ffca9c}
+#cards .front .portrait{width:83%;align-self:center;justify-self:center}
+#cards .front .bite,#cards .front .nibble{width:74%}
+#cards .front .kiss{width:96%}
+#cards .front .dog{background-size:112%}
+#cards .matched:after{right:2px;bottom:2px;font-size:10px;width:15px;line-height:15px}
+@media(max-width:360px){.route .plain,.route .primary{font-size:14px;padding:9px 12px}}
+.starlit main{overflow:clip}
+.starlit #tools{position:relative;z-index:2}
+.starlit #tools .plain{background:#381d28ed}
+#stardust{mask-image:linear-gradient(transparent 9%,black 24%,black 82%,transparent 88%);-webkit-mask-image:linear-gradient(transparent 9%,black 24%,black 82%,transparent 88%)}
