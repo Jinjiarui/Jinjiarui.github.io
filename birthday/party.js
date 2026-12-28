@@ -22,6 +22,8 @@ const icons=[
 ];
 const decoration=(i,x,y,s=1,a=0)=>'<g transform="translate('+x+' '+y+') rotate('+a+') scale('+s+')">'+icons[i]+'</g>';
 let flavor=0,topping=0,mode='options',lit=[],stickers=[],historyStack=[],render3D,giftTarget,sampleCake;
+// Keep the fruit choice when the active placement tool switches to decorations.
+let tigerFruit=0;
 const incoming=new Set();
 function defaultFruit(){
  return [[109,137,-26],[155,109,-14],[217,99,9],[281,109,21],[331,137,29],[271,168,22],[151,167,-25]].map(([x,y,a])=>({i:topping,x,y,a}));
@@ -39,11 +41,11 @@ function choose(group,items,cb,offset=0){
  });
 }
 choose('flavors',flavors.map(f=>f[0]),i=>flavor=i);
-function remember(){historyStack.push({stickers:stickers.slice(),topping});if(historyStack.length>50)historyStack.shift()}
-choose('fruitRow',fruitNames,i=>{topping=i});
+function remember(){historyStack.push({stickers:stickers.slice(),topping,tigerFruit});if(historyStack.length>50)historyStack.shift()}
+choose('fruitRow',fruitNames,i=>{topping=i;tigerFruit=i});
 choose('toppings',decorations,i=>{topping=i},fruitNames.length);
 $('clear').onclick=()=>{remember();stickers=[];draw()};
-$('undo').onclick=()=>{if(historyStack.length){({stickers,topping}=historyStack.pop());draw()}};
+$('undo').onclick=()=>{if(historyStack.length){({stickers,topping,tigerFruit}=historyStack.pop());draw()}};
 function add(x,y,i=topping){
  if(stickers.length>=36){$('hint').textContent='装饰放满啦，点一下已有的装饰可以拿掉';return}
  remember();stickers.push({i,x,y,a:Math.random()*54-27});draw();
@@ -75,7 +77,7 @@ function bunnyGift(occupied){
 function draw(){
  if(mode==='options'){
    const next=bunnyGift(stickers)-fruitNames.length;
-   $('tip').textContent='点虎虎递水果，点兔兔'+['撒星星','挤奶油','放小花'][next];
+   $('tip').textContent='点虎虎递'+fruitNames[tigerFruit]+'，点兔兔'+['撒星星','挤奶油','放小花'][next];
  }
  if(mode==='options' && stickers.length<36)$('hint').textContent=$('model').hidden?'选好装饰，点蛋糕放上去，再点一下就能取下':'左右滑动旋转蛋糕，轻点添加或取下装饰';
  const [,light,base,dark,crumb,edge]=flavors[flavor];
@@ -177,7 +179,7 @@ function helpCake(who){
  if(mode==='celebrate'){playFinale();return}
  if(mode==='wish'){blowOne(tiger?lit.indexOf(true):lit.lastIndexOf(true));return}
  const occupied=[...stickers,...incoming];
- const i=tiger?(occupied.filter(s=>s.i<fruitNames.length).length%fruitNames.length):bunnyGift(occupied);
+ const i=tiger?tigerFruit:bunnyGift(occupied);
  let best=-1,tx=220,ty=132;
  for(let j=0;j<90;j++){
    const a=Math.random()*2*Math.PI,r=Math.sqrt(Math.random());
