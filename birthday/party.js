@@ -495,6 +495,7 @@ function activity(page){
  document.body.classList.toggle('night',page==='bakery'&&mode!=='options');
  document.body.classList.toggle('finale',page==='bakery'&&mode==='celebrate');
  $('wallet').hidden=page!=='game'&&page!=='merge'&&page!=='pairs';
+ if(page==='pairs')warmAlbum();
  if(page==='stack')previewTower();
  if(page==='game')moveBasket();
  if(page==='bakery')render3D?.();

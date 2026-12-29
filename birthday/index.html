@@ -8,9 +8,19 @@ layout: null
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#fff5df">
-<link rel="preload" as="image" href="tiger-snacks.webp">
+<script>
+ // An album link should not compete with the game art or WebGL engine.
+ const albumEntry=location.hash==='#album';
+ function loadFriends(){
+   const sheet=document.createElement('link');
+   sheet.rel='stylesheet';
+   sheet.href='friends.css';
+   document.head.append(sheet);
+ }
+ if(!albumEntry)loadFriends();
+</script>
 <title>啃啃宝贝，生日快乐！</title>
-<style>{% include_relative friends.css %}
+<style>
 {% include_relative party.css %}
 {% include_relative album.css %}</style>
 </head>
@@ -174,7 +184,18 @@ layout: null
 <script>{% include_relative sparks.js %}</script>
 <script>{% include_relative album-audio.js %}</script>
 <script>{% include_relative album.js %}</script>
-<script defer src="engine/three.min.js"></script>
-<script defer src="model.js?v=11"></script>
+<script>
+ function loadGame(){
+   if(albumEntry)loadFriends();
+   for(const src of ['engine/three.min.js','model.js?v=11']){
+     const script=document.createElement('script');
+     script.async=false;
+     script.src=src;
+     document.head.append(script);
+   }
+ }
+ if(albumEntry)$('album').addEventListener('close',loadGame,{once:true});
+ else loadGame();
+</script>
 </body>
 </html>

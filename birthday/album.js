@@ -1,8 +1,39 @@
-(()=>{
+const warmAlbum=(()=>{
  const album=$('album'),pages=[...$('albumPages').children];
  const prev=$('albumPrev'),next=$('albumNext'),last=pages.length-1;
  const sound=albumSound(album);
  let index=0,swipe;
+ const photos=[...album.querySelectorAll('img[data-src]')];
+ const pending=new Map();
+ // Keep the embedded preview visible even on slow or interrupted connections.
+ function loadPhoto(i,priority){
+   const img=photos[i];
+   if(!img||!img.dataset.src)return Promise.resolve();
+   const current=pending.get(img);
+   if(current){
+     if(priority==='high')current.photo.fetchPriority='high';
+     return current.ready;
+   }
+   const photo=new Image();
+   photo.fetchPriority=priority;
+   const ready=new Promise(resolve=>{
+     photo.onload=async()=>{
+       try{await photo.decode()}catch{}
+       img.src=photo.src;
+       delete img.dataset.src;
+       resolve();
+     };
+     photo.onerror=()=>resolve();
+   }).finally(()=>pending.delete(img));
+   pending.set(img,{photo,ready});
+   photo.src=img.dataset.src;
+   return ready;
+ }
+ // Warm one photo at a time during the matching game. A fast swipe skips ahead.
+ async function warm(){
+   if(navigator.connection?.saveData)return;
+   for(let i=0;i<photos.length;i++)await loadPhoto(i,'low');
+ }
  function flip(page){
    sound.start();
    sound.cue(page>index?pages[page].querySelector('img')?.dataset.sound||'paper':'paper');
@@ -11,6 +42,15 @@
  function turn(page){
    const backwards=page<index;
    index=page;
+   function refine(){
+     if(!album.open||index!==page)return;
+     loadPhoto(page,'high').then(()=>{
+       if(album.open&&index===page&&!navigator.connection?.saveData)loadPhoto(page+1,'low');
+     });
+   }
+   // Some in-app browsers keep the loading indicator up until the load event.
+   if(document.readyState==='complete')refine();
+   else window.addEventListener('load',refine,{once:true});
    pages.forEach((sheet,i)=>sheet.hidden=i!==page);
    prev.disabled=!page;
    next.textContent=page===last?'再看一遍 ↻':page===last-1?'读信 →':'下一张 →';
@@ -23,14 +63,9 @@
  }
  function openAlbum(event){
    if(album.open)return;
-   for(const img of album.querySelectorAll('img[data-src]')){
-     img.src=img.dataset.src;
-     img.removeAttribute('data-src');
-   }
    album.showModal();
-   sound.prepare();
-   if(event)sound.start();
    turn(0);
+   if(event)sound.start();
  }
  $('toAlbum').onclick=openAlbum;
  $('closeAlbum').onclick=()=>album.close();
@@ -54,5 +89,6 @@
    swipe=null;
    if(Math.abs(dx)>Math.max(36,Math.abs(dy)*1.3))(dx<0?next:prev).click();
  };
- if(location.hash==='#album')openAlbum();
+ if(albumEntry)openAlbum();
+ return warm;
 })();

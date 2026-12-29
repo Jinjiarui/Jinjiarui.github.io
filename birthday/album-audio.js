@@ -24,8 +24,15 @@ function albumSound(dialog){
    const AudioEngine=window.AudioContext||window.webkitAudioContext;
    if(!AudioEngine)return;
    try{context=new AudioEngine()}catch{return}
-   for(const [id,url] of Object.entries(clips)){
-     sounds[id]=fetch(url).then(r=>r.arrayBuffer()).then(b=>context.decodeAudioData(b)).catch(()=>null);
+ }
+ function clip(name){
+   return sounds[name]??=fetch(clips[name],{priority:'low'}).then(r=>r.arrayBuffer())
+     .then(b=>context.decodeAudioData(b)).catch(()=>{delete sounds[name];return null});
+ }
+ async function warmClips(){
+   for(const name of ['plane','candle','paper']){
+     if(!context||!playing||navigator.connection?.saveData)return;
+     await clip(name);
    }
  }
  function start(){
@@ -35,7 +42,7 @@ function albumSound(dialog){
    if(playing&&!track.paused)return;
    const run=++version;
    playing=true;status();
-   track.play().catch(()=>{if(version===run)stop()});
+   track.play().then(()=>{if(version===run)warmClips()}).catch(()=>{if(version===run)stop()});
  }
  function cue(name){
    if(!playing||!dialog.open)return;
@@ -47,7 +54,7 @@ function albumSound(dialog){
      effect={stop:()=>a.pause()};a.play().catch(()=>{});return;
    }
    const then=performance.now();
-   sounds[name].then(buffer=>{
+   clip(name).then(buffer=>{
      if(!buffer||run!==cueVersion||!playing||performance.now()-then>500)return;
      const s=context.createBufferSource(),gain=context.createGain();
      s.buffer=buffer;gain.gain.value=volume;
@@ -68,5 +75,5 @@ function albumSound(dialog){
  });
  window.addEventListener('pagehide',stop);
  status();
- return {start,prepare,cue};
+ return {start,cue};
 }
